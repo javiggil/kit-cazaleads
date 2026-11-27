@@ -1,0 +1,624 @@
+{
+ "totalResults": 3,
+ "companies": [
+  {
+   "businessId": {
+    "value": "0674621-7",
+    "registrationDate": "1987-10-29",
+    "source": "3"
+   },
+   "euId": {
+    "value": "FIFPRO.0674621-7",
+    "source": "1"
+   },
+   "names": [
+    {
+     "name": "Ejemplo Kampaamo Oy",
+     "type": "1",
+     "registrationDate": "2004-10-13",
+     "version": 1,
+     "source": "1"
+    },
+    {
+     "name": "Ejemplo Kampaamo Oy",
+     "type": "1",
+     "registrationDate": "1987-07-22",
+     "endDate": "2004-10-12",
+     "version": 2,
+     "source": "1"
+    }
+   ],
+   "mainBusinessLine": {
+    "type": "96210",
+    "descriptions": [
+     {
+      "languageCode": "2",
+      "description": "Frisörer och barberare"
+     },
+     {
+      "languageCode": "3",
+      "description": "Hairdressing and barber activities"
+     },
+     {
+      "languageCode": "1",
+      "description": "Kampaamo- ja parturipalvelut"
+     }
+    ],
+    "typeCodeSet": "TOIMI4",
+    "registrationDate": "2026-01-01",
+    "source": "2"
+   },
+   "companyForms": [
+    {
+     "type": "16",
+     "descriptions": [
+      {
+       "languageCode": "2",
+       "description": "Aktiebolag"
+      },
+      {
+       "languageCode": "3",
+       "description": "Limited company"
+      },
+      {
+       "languageCode": "1",
+       "description": "Osakeyhtiö"
+      }
+     ],
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "companySituations": [],
+   "registeredEntries": [
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1987-07-22",
+     "register": "1",
+     "authority": "2"
+    },
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1987-10-29",
+     "register": "4",
+     "authority": "1"
+    },
+    {
+     "type": "55",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "2004-10-05",
+     "register": "5",
+     "authority": "1"
+    },
+    {
+     "type": "80",
+     "descriptions": [
+      {
+       "languageCode": "1",
+       "description": "Liiketoiminnasta arvonlisäverovelvollinen"
+      },
+      {
+       "languageCode": "2",
+       "description": "Momsskyldig för rörelseverksamhet"
+      },
+      {
+       "languageCode": "3",
+       "description": "VAT-liable for business activity"
+      }
+     ],
+     "registrationDate": "2004-11-01",
+     "register": "6",
+     "authority": "1"
+    }
+   ],
+   "addresses": [
+    {
+     "type": 2,
+     "street": "Kivikonkaari",
+     "postCode": "00940",
+     "postOffices": [
+      {
+       "city": "HELSINGFORS",
+       "languageCode": "2",
+       "municipalityCode": "091"
+      },
+      {
+       "city": "HELSINKI",
+       "languageCode": "1",
+       "municipalityCode": "091"
+      }
+     ],
+     "postOfficeBox": "",
+     "buildingNumber": "5",
+     "entrance": "",
+     "apartmentNumber": "",
+     "apartmentIdSuffix": "",
+     "co": "",
+     "registrationDate": "2006-03-03",
+     "source": "0"
+    }
+   ],
+   "tradeRegisterStatus": "1",
+   "status": "2",
+   "registrationDate": "1987-07-22",
+   "lastModified": "2026-11-11T09:18:11"
+  },
+  {
+   "businessId": {
+    "value": "0523777-9",
+    "registrationDate": "1983-10-05",
+    "source": "3"
+   },
+   "euId": {
+    "value": "FIFPRO.0523777-9",
+    "source": "1"
+   },
+   "names": [
+    {
+     "name": "Estudio Muestra Oy",
+     "type": "1",
+     "registrationDate": "2008-12-02",
+     "version": 1,
+     "source": "1"
+    },
+    {
+     "name": "Estudio Muestra Oy",
+     "type": "1",
+     "registrationDate": "1982-02-04",
+     "endDate": "2008-12-01",
+     "version": 2,
+     "source": "1"
+    },
+    {
+     "name": "Estudio Muestra Oy",
+     "type": "3",
+     "registrationDate": "2008-12-02",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "mainBusinessLine": {
+    "type": "96210",
+    "descriptions": [
+     {
+      "languageCode": "2",
+      "description": "Frisörer och barberare"
+     },
+     {
+      "languageCode": "3",
+      "description": "Hairdressing and barber activities"
+     },
+     {
+      "languageCode": "1",
+      "description": "Kampaamo- ja parturipalvelut"
+     }
+    ],
+    "typeCodeSet": "TOIMI4",
+    "registrationDate": "2026-01-01",
+    "source": "2"
+   },
+   "website": {
+    "url": "www.example.fi",
+    "registrationDate": "2020-01-01",
+    "source": "0"
+   },
+   "companyForms": [
+    {
+     "type": "16",
+     "descriptions": [
+      {
+       "languageCode": "2",
+       "description": "Aktiebolag"
+      },
+      {
+       "languageCode": "3",
+       "description": "Limited company"
+      },
+      {
+       "languageCode": "1",
+       "description": "Osakeyhtiö"
+      }
+     ],
+     "registrationDate": "1982-02-04",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "companySituations": [],
+   "registeredEntries": [
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1982-02-04",
+     "register": "1",
+     "authority": "2"
+    },
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1983-10-05",
+     "register": "4",
+     "authority": "1"
+    },
+    {
+     "type": "55",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1995-03-01",
+     "register": "5",
+     "authority": "1"
+    },
+    {
+     "type": "80",
+     "descriptions": [
+      {
+       "languageCode": "1",
+       "description": "Liiketoiminnasta arvonlisäverovelvollinen"
+      },
+      {
+       "languageCode": "2",
+       "description": "Momsskyldig för rörelseverksamhet"
+      },
+      {
+       "languageCode": "3",
+       "description": "VAT-liable for business activity"
+      }
+     ],
+     "registrationDate": "2008-11-01",
+     "register": "6",
+     "authority": "1"
+    },
+    {
+     "type": "41",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1985-05-01",
+     "endDate": "1989-12-31",
+     "register": "7",
+     "authority": "1"
+    }
+   ],
+   "addresses": [
+    {
+     "type": 1,
+     "street": "Artturi Kanniston Tie",
+     "postCode": "00320",
+     "postOffices": [
+      {
+       "city": "HELSINGFORS",
+       "languageCode": "2",
+       "municipalityCode": "091"
+      },
+      {
+       "city": "HELSINKI",
+       "languageCode": "1",
+       "municipalityCode": "091"
+      }
+     ],
+     "buildingNumber": "10",
+     "entrance": "",
+     "apartmentNumber": "",
+     "apartmentIdSuffix": "",
+     "co": "",
+     "registrationDate": "2020-04-29",
+     "source": "0"
+    },
+    {
+     "type": 2,
+     "street": "Ahokuja",
+     "postCode": "01690",
+     "postOffices": [
+      {
+       "city": "VANDA",
+       "languageCode": "2",
+       "municipalityCode": "092"
+      },
+      {
+       "city": "VANTAA",
+       "languageCode": "1",
+       "municipalityCode": "092"
+      }
+     ],
+     "postOfficeBox": "",
+     "buildingNumber": "4",
+     "entrance": "C",
+     "apartmentNumber": "1",
+     "apartmentIdSuffix": "",
+     "co": "",
+     "registrationDate": "2014-11-22",
+     "source": "0"
+    }
+   ],
+   "tradeRegisterStatus": "1",
+   "status": "2",
+   "registrationDate": "1982-02-04",
+   "lastModified": "2026-11-09T18:56:08"
+  },
+  {
+   "businessId": {
+    "value": "0863083-2",
+    "registrationDate": "1991-11-03",
+    "source": "3"
+   },
+   "names": [
+    {
+     "name": "Salon Cerrado Oy",
+     "type": "1",
+     "registrationDate": "1991-04-17",
+     "endDate": "2026-02-24",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "mainBusinessLine": {
+    "type": "96210",
+    "descriptions": [
+     {
+      "languageCode": "2",
+      "description": "Frisörer och barberare"
+     },
+     {
+      "languageCode": "3",
+      "description": "Hairdressing and barber activities"
+     },
+     {
+      "languageCode": "1",
+      "description": "Kampaamo- ja parturipalvelut"
+     }
+    ],
+    "typeCodeSet": "TOIMI4",
+    "registrationDate": "2026-01-01",
+    "source": "2"
+   },
+   "companyForms": [
+    {
+     "type": "16",
+     "descriptions": [
+      {
+       "languageCode": "2",
+       "description": "Aktiebolag"
+      },
+      {
+       "languageCode": "3",
+       "description": "Limited company"
+      },
+      {
+       "languageCode": "1",
+       "description": "Osakeyhtiö"
+      }
+     ],
+     "registrationDate": "1991-04-17",
+     "endDate": "2026-02-24",
+     "version": 1,
+     "source": "1"
+    }
+   ],
+   "companySituations": [],
+   "registeredEntries": [
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1991-04-17",
+     "endDate": "2026-02-23",
+     "register": "1",
+     "authority": "2"
+    },
+    {
+     "type": "4",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Ceased"
+      },
+      {
+       "languageCode": "1",
+       "description": "Lakannut"
+      },
+      {
+       "languageCode": "2",
+       "description": "Upphört"
+      }
+     ],
+     "registrationDate": "2026-02-24",
+     "register": "1",
+     "authority": "2"
+    },
+    {
+     "type": "1",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1991-11-03",
+     "endDate": "2026-02-24",
+     "register": "4",
+     "authority": "1"
+    },
+    {
+     "type": "55",
+     "descriptions": [
+      {
+       "languageCode": "3",
+       "description": "Registered"
+      },
+      {
+       "languageCode": "2",
+       "description": "Registrerad"
+      },
+      {
+       "languageCode": "1",
+       "description": "Rekisterissä"
+      }
+     ],
+     "registrationDate": "1995-03-01",
+     "endDate": "2026-02-24",
+     "register": "5",
+     "authority": "1"
+    },
+    {
+     "type": "80",
+     "descriptions": [
+      {
+       "languageCode": "1",
+       "description": "Liiketoiminnasta arvonlisäverovelvollinen"
+      },
+      {
+       "languageCode": "2",
+       "description": "Momsskyldig för rörelseverksamhet"
+      },
+      {
+       "languageCode": "3",
+       "description": "VAT-liable for business activity"
+      }
+     ],
+     "registrationDate": "1994-06-01",
+     "endDate": "2025-08-20",
+     "register": "6",
+     "authority": "1"
+    }
+   ],
+   "addresses": [
+    {
+     "type": 2,
+     "street": "Hämeentie",
+     "postCode": "00550",
+     "postOffices": [
+      {
+       "city": "HELSINGFORS",
+       "languageCode": "2",
+       "municipalityCode": "091"
+      },
+      {
+       "city": "HELSINKI",
+       "languageCode": "1",
+       "municipalityCode": "091"
+      }
+     ],
+     "buildingNumber": "81-83",
+     "registrationDate": "2025-10-20",
+     "source": "0",
+     "co": ""
+    }
+   ],
+   "tradeRegisterStatus": "4",
+   "status": "2",
+   "registrationDate": "1991-04-17",
+   "endDate": "2026-02-24",
+   "lastModified": "2026-04-29T07:42:28"
+  }
+ ]
+}

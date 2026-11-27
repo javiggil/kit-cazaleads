@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">
+  <id>tag:www.producthunt.com,2005:/feed?category=e-commerce</id>
+  <link rel="alternate" type="text/html" href="https://www.producthunt.com"/>
+  <link rel="self" type="application/atom+xml" href="https://www.producthunt.com/feed?category=e-commerce"/>
+  <title>Product Hunt — The best new products, every day</title>
+  <updated>2026-11-20T00:01:00-08:00</updated>
+  <entry>
+    <id>tag:www.producthunt.com,2005:Post/1322672</id>
+    <published>2026-11-19T00:29:12-08:00</published>
+    <updated>2026-11-22T03:52:55-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/saparo"/>
+    <title>Saparo</title>
+    <content type="html">          &lt;p&gt;
+            Muse for shopping with deals stacks
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/saparo?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1322672?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1305473</id>
+    <published>2026-11-05T05:25:09-08:00</published>
+    <updated>2026-11-21T02:15:33-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/meilisearch-cloud"/>
+    <title>Meilisearch Searchandising</title>
+    <content type="html">          &lt;p&gt;
+            Pin, boost, hide and personalize search results
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/meilisearch-cloud?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1305473?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    </entry>
+<entry>
+    <id>tag:www.producthunt.com,2005:Post/1318923</id>
+    <published>2026-11-16T06:16:03-08:00</published>
+    <updated>2026-11-19T06:00:47-08:00</updated>
+    <link rel="alternate" type="text/html" href="https://www.producthunt.com/products/base-studio"/>
+    <title>BASE Studio</title>
+    <content type="html">          &lt;p&gt;
+            Turn product photos into 3D and AR, automatically
+          &lt;/p&gt;
+          &lt;p&gt;
+            &lt;a href="https://www.producthunt.com/products/base-studio?utm_campaign=producthunt-atom-posts-feed&amp;amp;utm_medium=rss-feed&amp;amp;utm_source=producthunt-atom-posts-feed"&gt;Discussion&lt;/a&gt;
+            |
+            &lt;a href="https://www.producthunt.com/r/p/1318923?app_id=339"&gt;Link&lt;/a&gt;
+          &lt;/p&gt;
+</content>
+    </entry>
+</feed>

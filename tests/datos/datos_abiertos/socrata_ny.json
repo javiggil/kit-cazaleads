@@ -1,0 +1,29 @@
+[
+ {
+  "dos_id": "4429092",
+  "current_entity_name": "100 COFFEE AND BAKERY LLC",
+  "initial_dos_filing_date": "2013-07-10T00:00:00.000",
+  "county": "New York",
+  "jurisdiction": "New York",
+  "entity_type": "DOMESTIC LIMITED LIABILITY COMPANY",
+  "dos_process_name": "WHITE AND WILLIAMS LLP",
+  "dos_process_address_1": "Attention: Carl Koerner",
+  "dos_process_address_2": "810 Seventh Avenue, Suite 500",
+  "dos_process_city": "NEW YORK",
+  "dos_process_state": "NY",
+  "dos_process_zip": "10019"
+ },
+ {
+  "dos_id": "4318142",
+  "current_entity_name": "105 FREEMAN, INC.",
+  "initial_dos_filing_date": "2012-11-08T00:00:00.000",
+  "county": "Kings",
+  "jurisdiction": "New York",
+  "entity_type": "DOMESTIC BUSINESS CORPORATION",
+  "dos_process_name": "C/O BAKERI FREEMEN",
+  "dos_process_address_1": "105 NORTH 6TH STREET",
+  "dos_process_city": "BROOKLYN",
+  "dos_process_state": "NY",
+  "dos_process_zip": "11249"
+ }
+]

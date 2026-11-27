@@ -1,0 +1,22 @@
+{
+ "id": 79644360997,
+ "name": "Tienda A",
+ "city": "Alberic",
+ "province": "Valencia",
+ "country": "ES",
+ "currency": "EUR",
+ "domain": "tienda-a.es",
+ "url": "https://tienda-a.es",
+ "myshopify_domain": "tienda-a.myshopify.com",
+ "description": "Plantas artificiales",
+ "money_format": "{{amount_with_comma_separator}} €",
+ "published_collections_count": 115,
+ "published_products_count": 76,
+ "shopify_pay_enabled_card_brands": [
+  "visa",
+  "maestro",
+  "master",
+  "american_express"
+ ],
+ "offers_shop_pay_installments": false
+}

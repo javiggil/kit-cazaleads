@@ -1,0 +1,75 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API (recortada y anonimizada)",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-22T12:31:57Z",
+  "timestamp_areas_base": "2026-11-22T06:41:06Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 5588042622,
+   "lat": 40.9501766,
+   "lon": -4.1189945,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Clínica dental Ejemplo Uno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9558236974,
+   "lat": 40.9425205,
+   "lon": -4.1193381,
+   "tags": {
+    "amenity": "dentist",
+    "check_date": "2024-07-24",
+    "healthcare": "dentist",
+    "name": "Clínica dental Castilla y León"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11874579348,
+   "lat": 40.94532,
+   "lon": -4.1189562,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Sanitas"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12641399765,
+   "lat": 40.945917,
+   "lon": -4.1046258,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Clínica dental Ejemplo Dos"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14352126301,
+   "lat": 40.9406622,
+   "lon": -4.1157333,
+   "tags": {
+    "addr:city": "Segovia",
+    "addr:housenumber": "54",
+    "addr:postcode": "40002",
+    "addr:street": "Calle José Zorrilla",
+    "alt_name": "Clínica Doctor Asenjo",
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "healthcare:speciality": "orthodontics;endodontics;periodoncia;dental_oral_maxillo_facial_surgery",
+    "name": "Clínica dental Ejemplo Tres",
+    "opening_hours": "Lu-Vi 09:30-19:00",
+    "wheelchair": "yes"
+   }
+  }
+ ]
+}

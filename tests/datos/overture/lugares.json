@@ -1,0 +1,148 @@
+{
+ "z": 14,
+ "x": 8175,
+ "y": 6233,
+ "extent": 4096,
+ "lugares": [
+  {
+   "props": {
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 1\", \"locality\": \"Valencia\", \"postcode\": \"46021\"}]",
+    "sources": "[{\"resource\": \"meta\", \"confidence\": 0.8866934776306152, \"version\": \"2026-11-02\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-02T00:00:00.000Z\", \"provider\": \"meta\", \"property\": \"\", \"dataset\": \"meta\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "confidence": 0.9830040216445923,
+    "phones": "[\"+34905550110\"]",
+    "taxonomy": "{\"primary\":\"dental_clinic\",\"hierarchy\":[\"health_care\",\"outpatient_care_facility\",\"dental_clinic\"]}",
+    "version": 10,
+    "emails": "[\"contacto1@ejemplo1.example\"]",
+    "@name": "Negocio de Ejemplo 1",
+    "names": "{\"primary\": \"Negocio de Ejemplo 1\"}",
+    "basic_category": "dental_clinic",
+    "websites": "[\"https://www.ejemplo1.example/\"]",
+    "id": "dfcfb4ca-84ff-4b5e-b058-42d81062c8e1",
+    "socials": "[\"https://www.facebook.com/ejemplo1\"]"
+   },
+   "xy": [
+    3927,
+    2181
+   ]
+  },
+  {
+   "props": {
+    "@name": "Negocio de Ejemplo 2",
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 2\", \"locality\": \"Valencia\", \"postcode\": \"46021\", \"region\": \"ES-V\"}]",
+    "names": "{\"primary\": \"Negocio de Ejemplo 2\"}",
+    "sources": "[{\"resource\": \"brightquery\", \"confidence\": 0.5, \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"brightquery\", \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"/properties/operating_status\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "operating_status": "permanently_closed",
+    "confidence": 0.5,
+    "basic_category": "restaurant",
+    "websites": "[\"https://www.ejemplo2.example/\"]",
+    "id": "08fe8e56-5e68-47bc-a74c-2fd0548f89e6",
+    "taxonomy": "{\"primary\":\"mediterranean_restaurant\",\"hierarchy\":[\"food_and_drink\",\"restaurant\",\"european_restaurant\",\"mediterranean_restaurant\"]}",
+    "version": 2
+   },
+   "xy": [
+    3020,
+    3986
+   ]
+  },
+  {
+   "props": {
+    "@name": "Negocio de Ejemplo 3",
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 3\", \"locality\": \"Valencia\", \"postcode\": \"46020\", \"region\": \"ES-V\"}]",
+    "names": "{\"primary\": \"Negocio de Ejemplo 3\"}",
+    "sources": "[{\"resource\": \"brightquery\", \"confidence\": 0.5, \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"brightquery\", \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"/properties/operating_status\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "operating_status": "open",
+    "confidence": 0.5,
+    "phones": "[\"+34605550130\"]",
+    "basic_category": "animal_and_pet_store",
+    "id": "ad2feb17-120a-4d97-b200-e43ae19101b6",
+    "taxonomy": "{\"primary\":\"pet_store\",\"hierarchy\":[\"shopping\",\"specialty_store\",\"animal_and_pet_store\",\"pet_store\"]}",
+    "version": 2
+   },
+   "xy": [
+    2257,
+    765
+   ]
+  },
+  {
+   "props": {
+    "@name": "Negocio de Ejemplo 4",
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 4\", \"locality\": \"Valencia\", \"postcode\": \"46009\", \"region\": \"ES-V\"}]",
+    "names": "{\"primary\": \"Negocio de Ejemplo 4\"}",
+    "sources": "[{\"resource\": \"brightquery\", \"confidence\": 0.5, \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"brightquery\", \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"/properties/operating_status\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "operating_status": "open",
+    "confidence": 0.5,
+    "phones": "[\"+34605550140\"]",
+    "basic_category": "personal_or_beauty_service",
+    "id": "482be354-b12d-4e17-8929-4f77661c17d2",
+    "taxonomy": "{\"primary\":\"hair_salon\",\"hierarchy\":[\"lifestyle_services\",\"personal_or_beauty_service\",\"hair_salon\"]}",
+    "version": 2
+   },
+   "xy": [
+    37,
+    1502
+   ]
+  },
+  {
+   "props": {
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 5\", \"locality\": \"Valencia\", \"postcode\": \"46010\"}]",
+    "sources": "[{\"resource\": \"meta\", \"confidence\": 0.8802328109741211, \"version\": \"2026-11-02\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-02T00:00:00.000Z\", \"provider\": \"meta\", \"property\": \"\", \"dataset\": \"meta\"}, {\"resource\": \"brightquery\", \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"/properties/operating_status\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "confidence": 0.9862267732620239,
+    "phones": "[\"+34605550150\"]",
+    "taxonomy": "{\"primary\":\"real_estate_agent\",\"hierarchy\":[\"services_and_business\",\"real_estate_service\",\"real_estate_agent\"]}",
+    "version": 13,
+    "emails": "[\"info@ejemplo5.example\"]",
+    "@name": "Negocio de Ejemplo 5",
+    "names": "{\"primary\": \"Negocio de Ejemplo 5\"}",
+    "operating_status": "open",
+    "basic_category": "real_estate_service",
+    "websites": "[\"https://www.ejemplo5.example/\"]",
+    "id": "eb1df041-06bd-4509-bd57-3ef0b81d25d3",
+    "socials": "[\"https://www.facebook.com/ejemplo5\"]"
+   },
+   "xy": [
+    1355,
+    2134
+   ]
+  },
+  {
+   "props": {
+    "@name": "Negocio de Ejemplo 6",
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 6\", \"locality\": \"Valencia\", \"postcode\": \"46002\"}]",
+    "names": "{\"primary\": \"Negocio de Ejemplo 6\"}",
+    "sources": "[{\"resource\": \"alltheplaces\", \"confidence\": 0.8, \"version\": \"2026-09-16\", \"license\": \"CC0-1.0\", \"update_time\": \"2026-09-16T03:20:11.000Z\", \"provider\": \"alltheplaces\", \"property\": \"\", \"dataset\": \"AllThePlaces\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "confidence": 0.9848486280441284,
+    "basic_category": "fashion_and_apparel_store",
+    "websites": "[\"https://www.ejemplo6.example/\"]",
+    "id": "75f0c011-3a15-4fc6-91bf-bd4e12628b4d",
+    "taxonomy": "{\"primary\":\"clothing_store\",\"hierarchy\":[\"shopping\",\"fashion_and_apparel_store\",\"clothing_store\"]}",
+    "version": 5
+   },
+   "xy": [
+    139,
+    4017
+   ]
+  },
+  {
+   "props": {
+    "addresses": "[{\"country\": \"ES\", \"freeform\": \"Calle de Ejemplo 7\", \"locality\": \"Val\\u00e8ncia\", \"postcode\": \"46020\"}]",
+    "sources": "[{\"resource\": \"meta\", \"confidence\": 0.6722443699836731, \"version\": \"2026-11-02\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-02T00:00:00.000Z\", \"provider\": \"meta\", \"property\": \"\", \"dataset\": \"meta\"}, {\"resource\": \"brightquery\", \"version\": \"2026-09-08\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T05:21:49.035Z\", \"provider\": \"brightquery\", \"property\": \"/properties/operating_status\", \"dataset\": \"BrightQuery\"}, {\"resource\": \"confidence_calculation\", \"version\": \"2026-11-11\", \"license\": \"CDLA-Permissive-2.0\", \"update_time\": \"2026-11-11T15:48:27Z\", \"provider\": \"overture\", \"property\": \"/properties/confidence\", \"dataset\": \"Overture\"}]",
+    "confidence": 0.8361221849918365,
+    "phones": "[\"+34605550170\"]",
+    "taxonomy": "{\"primary\":\"general_dentistry\",\"hierarchy\":[\"health_care\",\"outpatient_care_facility\",\"dental_clinic\",\"general_dentistry\"]}",
+    "version": 11,
+    "emails": "[\"contacto7@ejemplo7.example\"]",
+    "@name": "Negocio de Ejemplo 7",
+    "names": "{\"primary\": \"Negocio de Ejemplo 7\"}",
+    "operating_status": "open",
+    "basic_category": "dental_clinic",
+    "websites": "[\"https://www.ejemplo7.example/\"]",
+    "id": "c3fdb432-e36e-4149-9d62-ee283450d5de",
+    "socials": "[\"https://www.facebook.com/ejemplo7\"]"
+   },
+   "xy": [
+    2750,
+    956
+   ]
+  }
+ ]
+}

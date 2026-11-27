@@ -1,0 +1,121 @@
+{
+ "success": true,
+ "result": {
+  "include_total": true,
+  "resource_id": "RID",
+  "fields": [
+   {
+    "id": "_id",
+    "type": "text"
+   },
+   {
+    "id": "ID_Global",
+    "type": "text"
+   },
+   {
+    "id": "Nom_Local",
+    "type": "text"
+   },
+   {
+    "id": "Nom_Via",
+    "type": "text"
+   },
+   {
+    "id": "Latitud",
+    "type": "text"
+   },
+   {
+    "id": "Longitud",
+    "type": "text"
+   },
+   {
+    "id": "Nom_Grup_Activitat",
+    "type": "text"
+   }
+  ],
+  "records": [
+   {
+    "Nom_CComercial": "",
+    "Seccio_Censal": "9",
+    "SN_Eix": "No",
+    "Codi_Via": "28305",
+    "Codi_Districte": "2",
+    "Direccio_Unica": "028305, 151-151, LOC 10",
+    "ID_Global": "id-ejemplo-1",
+    "Nom_Activitat": "Consultes mèdiques / Clíniques",
+    "Codi_Principal_Activitat": "1",
+    "Num_Policia_Inicial": "151",
+    "Nom_Grup_Activitat": "Sanitat i assistència",
+    "Referencia_Cadastral": "1733613DF3813D",
+    "Nom_Via": "AUSIÀS MARC",
+    "Longitud": "2.18313843",
+    "Codi_Sector_Activitat": "2",
+    "Planta": "LOC",
+    "Nom_Principal_Activitat": "Actiu",
+    "Nom_Local": "CLÍNICA EJEMPLO UNO",
+    "Codi_Barri": "5",
+    "Latitud": "41.397206821",
+    "Nom_Sector_Activitat": "Serveis",
+    "Nom_Barri": "el Fort Pienc",
+    "Nom_Districte": "Eixample",
+    "Data_Revisio": "2021-10-18T00:00:00",
+    "_id": 1
+   },
+   {
+    "Nom_CComercial": "",
+    "Seccio_Censal": "9",
+    "SN_Eix": "No",
+    "Codi_Via": "28305",
+    "Codi_Districte": "2",
+    "Direccio_Unica": "028305, 310-310, LOC 10",
+    "ID_Global": "id-ejemplo-2",
+    "Nom_Activitat": "Consultes mèdiques / Clíniques",
+    "Codi_Principal_Activitat": "1",
+    "Num_Policia_Inicial": "310",
+    "Nom_Grup_Activitat": "Sanitat i assistència",
+    "Referencia_Cadastral": "1733613DF3813D",
+    "Nom_Via": "PROVENÇA",
+    "Longitud": "2.1700",
+    "Codi_Sector_Activitat": "2",
+    "Planta": "LOC",
+    "Nom_Principal_Activitat": "Actiu",
+    "Nom_Local": "CONSULTA EJEMPLO DOS",
+    "Codi_Barri": "5",
+    "Latitud": "41.395",
+    "Nom_Sector_Activitat": "Serveis",
+    "Nom_Barri": "el Fort Pienc",
+    "Nom_Districte": "Eixample",
+    "Data_Revisio": "2021-10-18T00:00:00",
+    "_id": 2
+   },
+   {
+    "Nom_CComercial": "",
+    "Seccio_Censal": "9",
+    "SN_Eix": "No",
+    "Codi_Via": "28305",
+    "Codi_Districte": "2",
+    "Direccio_Unica": "028305, 5-5, LOC 10",
+    "ID_Global": "id-ejemplo-3",
+    "Nom_Activitat": "Consultes mèdiques / Clíniques",
+    "Codi_Principal_Activitat": "1",
+    "Num_Policia_Inicial": "5",
+    "Nom_Grup_Activitat": "Sanitat i assistència",
+    "Referencia_Cadastral": "1733613DF3813D",
+    "Nom_Via": "CARRER LEJANO",
+    "Longitud": "2.25",
+    "Codi_Sector_Activitat": "2",
+    "Planta": "LOC",
+    "Nom_Principal_Activitat": "Actiu",
+    "Nom_Local": "CLÍNICA EJEMPLO TRES (LEJOS)",
+    "Codi_Barri": "5",
+    "Latitud": "41.45",
+    "Nom_Sector_Activitat": "Serveis",
+    "Nom_Barri": "el Fort Pienc",
+    "Nom_Districte": "Eixample",
+    "Data_Revisio": "2021-10-18T00:00:00",
+    "_id": 3
+   }
+  ],
+  "total": 1482
+ }
+}

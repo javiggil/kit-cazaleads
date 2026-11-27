@@ -1,0 +1,613 @@
+[
+ {
+  "id": "cz_0000000001",
+  "nombre": "Panadería Ejemplo Uno",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 1",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976555012",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976555012"
+  ],
+  "email": "info@ejemplo1.es",
+  "email_estado": "probable",
+  "emails": [
+   "info@ejemplo1.es"
+  ],
+  "web": "https://ejemplo1.es",
+  "dominio": "ejemplo1.es",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "B50000001",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 90,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "visita",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000002",
+  "nombre": "Clínica Dental Ejemplo Dos",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 2",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34910000003",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34910000003"
+  ],
+  "email": "cita@ejemplo2.es",
+  "email_estado": "probable",
+  "emails": [
+   "cita@ejemplo2.es"
+  ],
+  "web": "https://ejemplo2.es",
+  "dominio": "ejemplo2.es",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "Persona Ficticia",
+   "cargo": "Gerente",
+   "url": "",
+   "fuente": "web"
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 75,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "llamada",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000003",
+  "nombre": "Taller Ejemplo Tres",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 3",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976000002",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976000002"
+  ],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 60,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "visita",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000004",
+  "nombre": "Ferretería Ejemplo Cuatro",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 4",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "https://ejemplo4.es",
+  "dominio": "ejemplo4.es",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 55,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "carta",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000005",
+  "nombre": "Sin Puntuar Ejemplo Cinco",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 5",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976000011",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976000011"
+  ],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": null,
+  "razones": [],
+  "canal": "llamada",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000006",
+  "nombre": "Marcado Ejemplo Seis",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 6",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976000012",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976000012"
+  ],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 70,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "visita",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": true,
+  "no_contactar_motivo": "a mano",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000007",
+  "nombre": "Cadena Ejemplo Siete Norte",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 7",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976000013",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976000013"
+  ],
+  "email": "norte@cadena7.es",
+  "email_estado": "probable",
+  "emails": [
+   "norte@cadena7.es"
+  ],
+  "web": "https://cadena7.es",
+  "dominio": "cadena7.es",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 50,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "visita",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ },
+ {
+  "id": "cz_0000000008",
+  "nombre": "Cadena Ejemplo Siete Sur",
+  "alias": [],
+  "categoria": "Comercio",
+  "direccion": "Calle Ejemplo 8",
+  "cp": "50001",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": 41.65,
+  "lon": -0.88,
+  "telefono": "+34976000014",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34976000014"
+  ],
+  "email": "sur@cadena7.es",
+  "email_estado": "probable",
+  "emails": [
+   "sur@cadena7.es"
+  ],
+  "web": "https://cadena7.es",
+  "dominio": "cadena7.es",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {},
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.5,
+  "min_andando": 6,
+  "puntuacion": 49,
+  "razones": [
+   "cerca",
+   "sin web"
+  ],
+  "canal": "visita",
+  "canal_motivo": "cerca",
+  "canales_alternativos": [
+   {
+    "canal": "llamada",
+    "nivel": "si"
+   },
+   {
+    "canal": "carta",
+    "nivel": "si"
+   },
+   {
+    "canal": "dm",
+    "nivel": "cond"
+   },
+   {
+    "canal": "email",
+    "nivel": "no",
+    "aviso": "bajo tu responsabilidad"
+   }
+  ],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-20",
+  "fecha_actualizacion": "2026-11-20",
+  "estado_ficha": "activa"
+ }
+]

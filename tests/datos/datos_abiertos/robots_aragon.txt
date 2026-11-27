@@ -1,0 +1,7 @@
+User-Agent: *
+Disallow: /GA_OD_Core/preview*
+Disallow: /GA_OD_Core/views*
+Disallow: /GA_OD_Core/download*
+
+Disallow: /ckan/api/
+Crawl-Delay: 10

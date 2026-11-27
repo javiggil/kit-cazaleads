@@ -1,0 +1,2379 @@
+{
+ "version": 1,
+ "ayuda": [
+  "Catálogo de conjuntos de datos abiertos que lee fuentes/datos_abiertos.py. Una entrada = un conjunto.",
+  "Añadir uno: copia una entrada parecida (misma tecnología) y cambia base/dataset (o recurso o url), el mapeo columna->campo crudo y los filtros.",
+  "Campos y reglas: docstring de cabecera de fuentes/datos_abiertos.py («Cómo añadir un conjunto»). Prueba el nuevo con: python3 fuentes/datos_abiertos.py --probar <id>.",
+  "También se puede dejar un catálogo propio en un fichero aparte y apuntarlo con la variable de entorno CAZALEADS_CATALOGO_DATOS (mismo formato, se suma a éste).",
+  "estado/robots/prueba documentan lo comprobado el 2026-11-22; el robots.txt se vuelve a leer en cada ejecución."
+ ],
+ "conjuntos": [
+  {
+   "id": "cat-instaladores-industriales",
+   "nombre": "Cataluña · Empresas instaladoras, mantenedoras y operadoras industriales (RASIC)",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "instalador",
+    "industria",
+    "construccion"
+   ],
+   "palabras": [
+    "instaladores",
+    "instalaciones",
+    "mantenimiento",
+    "fontanero",
+    "fontaneria",
+    "rasic"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://analisi.transparenciacatalunya.cat",
+   "dataset": "qcrr-stew",
+   "url": "https://analisi.transparenciacatalunya.cat/d/qcrr-stew",
+   "where_fijo": "estat_registre='Alta'",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "municipio": "municipi",
+    "provincia": "prov_ncia",
+    "cp": "codi_postal"
+   },
+   "id_campo": "n_mero_de_rasic",
+   "mapeo": {
+    "nombre": "titular",
+    "razon_social": "titular",
+    "nif": "document",
+    "direccion": "adreca_agrupada",
+    "cp": "codi_postal",
+    "municipio": "municipi",
+    "provincia": "prov_ncia",
+    "telefono_1": [
+     "telefon_fix",
+     "telefon_mobil"
+    ],
+    "email": "correu_electronic",
+    "web": "adreca_web",
+    "banderas": {
+     "gas": "gas",
+     "ascensores": "ascensors",
+     "baja tensión": "bt_installacions",
+     "alta tensión": "at_installacions",
+     "protección contra incendios": "pci_proteccio_contra_incendis",
+     "productos petrolíferos": "prod_petrolifers_liquids",
+     "instalaciones térmicas": "ite_installacions_term",
+     "frío industrial": "fred_industrial",
+     "equipos a presión": "ep_equips_a_pressio",
+     "grúas torre": "grues_torre"
+    },
+    "extra": {
+     "rasic": "n_mero_de_rasic",
+     "comarca": "comarca"
+    }
+   },
+   "subsectores": {
+    "gas": {
+     "etiqueta": "instalador de gas",
+     "palabras": [
+      "gas"
+     ],
+     "filtro": [
+      {
+       "col": "gas",
+       "op": "si"
+      }
+     ]
+    },
+    "ascensores": {
+     "etiqueta": "ascensores",
+     "palabras": [
+      "ascensor",
+      "ascensores",
+      "elevadores"
+     ],
+     "filtro": [
+      {
+       "col": "ascensors",
+       "op": "si"
+      }
+     ]
+    },
+    "electricidad-bt": {
+     "etiqueta": "electricidad baja tensión",
+     "palabras": [
+      "electricista",
+      "electricidad",
+      "baja tension"
+     ],
+     "filtro": [
+      {
+       "col": "bt_installacions",
+       "op": "si"
+      }
+     ]
+    },
+    "contra-incendios": {
+     "etiqueta": "protección contra incendios",
+     "palabras": [
+      "incendios",
+      "extintores",
+      "pci"
+     ],
+     "filtro": [
+      {
+       "col": "pci_proteccio_contra_incendis",
+       "op": "si"
+      }
+     ]
+    },
+    "termicas": {
+     "etiqueta": "instalaciones térmicas (calefacción, climatización)",
+     "palabras": [
+      "calefaccion",
+      "climatizacion",
+      "termicas",
+      "aire acondicionado"
+     ],
+     "filtro": [
+      {
+       "col": "ite_installacions_term",
+       "op": "si"
+      }
+     ]
+    },
+    "frio": {
+     "etiqueta": "frío industrial",
+     "palabras": [
+      "frio",
+      "refrigeracion",
+      "frigorifico"
+     ],
+     "filtro": [
+      {
+       "col": "fred_industrial",
+       "op": "si"
+      }
+     ]
+    }
+   },
+   "persona_fisica": {
+    "por": "nif"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email",
+    "web"
+   ],
+   "licencia": "«See Terms of Use» del portal de datos abiertos de la Generalitat de Catalunya (reutilización según sus condiciones)",
+   "atribucion": "Generalitat de Catalunya · Dades obertes (analisi.transparenciacatalunya.cat)",
+   "confianza": 0.85,
+   "bbox": [
+    40.5,
+    0.15,
+    42.87,
+    3.33
+   ],
+   "estado": "funciona-sin-clave",
+   "robots": "robots.txt del portal solo veta /browse con filtros; /resource/ permitido. Crawl-delay 1 s.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 19019,
+    "nota": "4.931 filas en alta con móvil; el móvil de un autónomo es dato personal"
+   },
+   "notas": "Una columna Sí/No por especialidad (se convierten en banderas y subsectores). Titulares autónomos con DNI: se marcan y no se guarda el documento."
+  },
+  {
+   "id": "cat-industrias-agroalimentarias",
+   "nombre": "Cataluña · Industrias agroalimentarias",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "alimentacion",
+    "industria"
+   ],
+   "palabras": [
+    "industria alimentaria",
+    "obrador",
+    "carnicas",
+    "lacteos",
+    "bodegas",
+    "fabricantes de alimentos",
+    "agroalimentaria"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://analisi.transparenciacatalunya.cat",
+   "dataset": "p28j-xe65",
+   "url": "https://analisi.transparenciacatalunya.cat/d/p28j-xe65",
+   "col_geo": "geocoded_column",
+   "columnas_filtro": {
+    "municipio": "municipi_establiment",
+    "cp": "codi_postal"
+   },
+   "id_campo": "n_m_riaac",
+   "mapeo": {
+    "nombre": "establiment",
+    "direccion": "adre_a",
+    "cp": "codi_postal",
+    "municipio": "municipi_establiment",
+    "telefono_1": "tel_fon",
+    "web": "web",
+    "lat": "latitud",
+    "lon": "longitud",
+    "categoria_fuente": "sector",
+    "extra": {
+     "ccae": "ccae",
+     "actividad": "descripci_activitat_principal",
+     "comarca": "comarca_establiment",
+     "forma_juridica": "titularitat"
+    }
+   },
+   "persona_fisica": {
+    "por": "nombre_apellidos"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "web"
+   ],
+   "licencia": "«See Terms of Use» del portal de datos abiertos de la Generalitat de Catalunya (reutilización según sus condiciones)",
+   "atribucion": "Generalitat de Catalunya · Dades obertes (analisi.transparenciacatalunya.cat)",
+   "confianza": 0.85,
+   "bbox": [
+    40.5,
+    0.15,
+    42.87,
+    3.33
+   ],
+   "estado": "funciona-sin-clave",
+   "robots": "igual que el resto de Socrata de Cataluña (permitido).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 11062,
+    "nota": "5.505 con teléfono y web a la vez"
+   },
+   "notas": ""
+  },
+  {
+   "id": "cat-clinicas-dentales",
+   "nombre": "Cataluña · Clínicas dentales autorizadas",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "dental",
+    "salud"
+   ],
+   "palabras": [
+    "dentista",
+    "dentistas",
+    "clinica dental",
+    "clinicas dentales",
+    "odontologia",
+    "odontologo",
+    "ortodoncia",
+    "protesis dental"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://analisi.transparenciacatalunya.cat",
+   "dataset": "67jd-4x4g",
+   "url": "https://analisi.transparenciacatalunya.cat/d/67jd-4x4g",
+   "col_geo": "georeferencia",
+   "columnas_filtro": {
+    "municipio": "municipi_nom",
+    "provincia": "provincia_nom",
+    "cp": "codi_postal"
+   },
+   "id_campo": "centre_codi",
+   "mapeo": {
+    "nombre": "centre_nom",
+    "razon_social": "titular_nom",
+    "direccion": {
+     "unir": [
+      "tipus_via_nom",
+      "via_nom",
+      "numero_via"
+     ],
+     "sep": " "
+    },
+    "cp": "codi_postal",
+    "municipio": "municipi_nom",
+    "provincia": "provincia_nom",
+    "telefono_1": "telefon",
+    "lat": "latitud",
+    "lon": "longitud",
+    "extra": {
+     "comarca": "comarca_nom",
+     "codigo_centro": "centre_codi"
+    }
+   },
+   "persona_fisica": {
+    "por": "nombre_apellidos",
+    "col": "titular_nom"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono"
+   ],
+   "licencia": "«See Terms of Use» del portal de datos abiertos de la Generalitat de Catalunya (reutilización según sus condiciones)",
+   "atribucion": "Generalitat de Catalunya · Dades obertes (analisi.transparenciacatalunya.cat)",
+   "confianza": 0.9,
+   "bbox": [
+    40.5,
+    0.15,
+    42.87,
+    3.33
+   ],
+   "estado": "funciona-sin-clave",
+   "robots": "permitido.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 3681,
+    "nota": "sin email ni web"
+   },
+   "notas": "Titular con formato «Apellidos, Nombre» se marca como persona física."
+  },
+  {
+   "id": "cat-equipamientos",
+   "nombre": "Cataluña · Equipamientos de Catalunya",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "equipamientos"
+   ],
+   "palabras": [
+    "equipamientos",
+    "centros publicos",
+    "centros privados"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://analisi.transparenciacatalunya.cat",
+   "dataset": "8gmd-gz7i",
+   "url": "https://analisi.transparenciacatalunya.cat/d/8gmd-gz7i",
+   "col_geo": "localitzacio",
+   "cp_sin_cero": true,
+   "columnas_filtro": {
+    "municipio": "poblacio",
+    "cp": "cpostal"
+   },
+   "id_campo": "idequipament",
+   "mapeo": {
+    "nombre": "nom",
+    "direccion": "via",
+    "cp": "cpostal",
+    "municipio": "poblacio",
+    "telefono_1": [
+     "telefon1",
+     "telefon2"
+    ],
+    "email": "email",
+    "lat": "latitud",
+    "lon": "longitud",
+    "categoria_fuente": "categoria",
+    "fecha_dato": "data_modificacio",
+    "extra": {
+     "comarca": "comarca"
+    }
+   },
+   "subsectores": {
+    "educacion": {
+     "etiqueta": "centros educativos",
+     "palabras": [
+      "colegio",
+      "escuela",
+      "instituto",
+      "educacion",
+      "ensenanza",
+      "guarderia",
+      "formacion"
+     ],
+     "filtro": [
+      {
+       "col": "categoria",
+       "op": "contiene",
+       "valor": "Educació"
+      }
+     ]
+    }
+   },
+   "mezcla_personas_fisicas": false,
+   "contacto": [
+    "telefono",
+    "email"
+   ],
+   "licencia": "«See Terms of Use» del portal de datos abiertos de la Generalitat de Catalunya (reutilización según sus condiciones)",
+   "atribucion": "Generalitat de Catalunya · Dades obertes (analisi.transparenciacatalunya.cat)",
+   "confianza": 0.85,
+   "bbox": [
+    40.5,
+    0.15,
+    42.87,
+    3.33
+   ],
+   "estado": "funciona-sin-clave",
+   "robots": "permitido.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 26697,
+    "nota": "actualizado a diario; la búsqueda de farmacias da 0 filas"
+   },
+   "notas": "Centros educativos, sanitarios, públicos y privados de Cataluña. El código postal viene sin el cero inicial (8914): se rellena. Algún email es de dominio xtec.cat (centros públicos)."
+  },
+  {
+   "id": "cat-talleres-vehiculos",
+   "nombre": "Cataluña · Talleres de reparación de vehículos",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "taller",
+    "automocion",
+    "transporte"
+   ],
+   "palabras": [
+    "taller mecanico",
+    "talleres",
+    "reparacion de coches",
+    "mecanica",
+    "carroceria",
+    "pintura",
+    "neumaticos"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://analisi.transparenciacatalunya.cat",
+   "dataset": "ebyt-8dme",
+   "url": "https://analisi.transparenciacatalunya.cat/d/ebyt-8dme",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "municipio": "municipi",
+    "provincia": "prov_ncia",
+    "cp": "codi_postal"
+   },
+   "id_campo": "n_mero_de_rasic",
+   "mapeo": {
+    "nombre": "nom_titular_actual",
+    "nif": "n_mero_d_identificaci_del_titular",
+    "direccion": "adre_a",
+    "cp": "codi_postal",
+    "municipio": "municipi",
+    "provincia": "prov_ncia",
+    "banderas": {
+     "carrocería": "carrosseria",
+     "electricidad": "electricitat",
+     "mecánica": "mec_nica",
+     "pintura": "pintura",
+     "motos": "especialitat_motos_i_ciclomotors",
+     "neumáticos": "especialitat_reparaci_pneum_tics"
+    },
+    "extra": {
+     "rasic": "n_mero_de_rasic"
+    }
+   },
+   "persona_fisica": {
+    "por": "nif"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [],
+   "licencia": "«See Terms of Use» del portal de datos abiertos de la Generalitat de Catalunya (reutilización según sus condiciones)",
+   "atribucion": "Generalitat de Catalunya · Dades obertes (analisi.transparenciacatalunya.cat)",
+   "confianza": 0.8,
+   "bbox": [
+    40.5,
+    0.15,
+    42.87,
+    3.33
+   ],
+   "estado": "funciona-sin-clave (sin datos de contacto)",
+   "robots": "permitido.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 12234,
+    "nota": "solo censo: titular, NIF y dirección; sirve para visita en la puerta o para cruzar con otra fuente"
+   },
+   "notas": "El titular es con frecuencia el nombre de una persona (autónomo): marcado como persona física por el documento."
+  },
+  {
+   "id": "cyl-turismo",
+   "nombre": "Castilla y León · Registro de Turismo",
+   "pais": "ES",
+   "ccaa": "Castilla y León",
+   "sector": [
+    "hosteleria",
+    "turismo"
+   ],
+   "palabras": [
+    "alojamiento",
+    "alojamientos",
+    "establecimientos turisticos"
+   ],
+   "tecnologia": "opendatasoft",
+   "base": "https://analisis.datosabiertos.jcyl.es",
+   "dataset": "registro-de-turismo-de-castilla-y-leon",
+   "url": "https://analisis.datosabiertos.jcyl.es/explore/dataset/registro-de-turismo-de-castilla-y-leon/",
+   "columnas_filtro": {
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "cp": "c_postal"
+   },
+   "id_campo": "n_registro",
+   "mapeo": {
+    "nombre": "nombre",
+    "direccion": "direccion",
+    "cp": "c_postal",
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "telefono_1": [
+     "telefono_1",
+     "telefono_2",
+     "telefono_3"
+    ],
+    "email": "email",
+    "web": "web",
+    "lat": "gps_latitud",
+    "lon": "gps_longitud",
+    "categoria_fuente": {
+     "unir": [
+      "establecimiento",
+      "tipo"
+     ],
+     "sep": " · "
+    },
+    "extra": {
+     "plazas": "plazas",
+     "categoria_turistica": "categoria",
+     "n_registro": "n_registro"
+    }
+   },
+   "subsectores": {
+    "bares": {
+     "etiqueta": "bares",
+     "palabras": [
+      "bar",
+      "bares",
+      "tapas"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Bares"
+      }
+     ]
+    },
+    "restaurantes": {
+     "etiqueta": "restaurantes",
+     "palabras": [
+      "restaurante",
+      "restaurantes",
+      "comer"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Restaurantes"
+      }
+     ]
+    },
+    "cafeterias": {
+     "etiqueta": "cafeterías",
+     "palabras": [
+      "cafeteria",
+      "cafeterias",
+      "cafe"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Cafeterías"
+      }
+     ]
+    },
+    "hoteles": {
+     "etiqueta": "alojamientos hoteleros",
+     "palabras": [
+      "hotel",
+      "hoteles",
+      "hostal",
+      "pension",
+      "alojamiento"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Alojamientos Hoteleros"
+      }
+     ]
+    },
+    "turismo-rural": {
+     "etiqueta": "alojamientos de turismo rural",
+     "palabras": [
+      "casa rural",
+      "turismo rural",
+      "posada"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Alojam. Turismo Rural"
+      }
+     ]
+    },
+    "agencias-viajes": {
+     "etiqueta": "agencias de viajes",
+     "palabras": [
+      "agencia de viajes",
+      "viajes"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Agencias de Viajes"
+      }
+     ]
+    },
+    "apartamentos": {
+     "etiqueta": "apartamentos turísticos",
+     "palabras": [
+      "apartamento",
+      "apartamentos turisticos"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Apartamentos Turísticos"
+      }
+     ]
+    },
+    "campings": {
+     "etiqueta": "campings",
+     "palabras": [
+      "camping",
+      "campings"
+     ],
+     "filtro": [
+      {
+       "col": "establecimiento",
+       "op": "igual",
+       "valor": "Campings"
+      }
+     ]
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [
+    "telefono",
+    "email",
+    "web"
+   ],
+   "licencia": "CC BY 4.0 ES",
+   "atribucion": "Junta de Castilla y León · Portal de Datos Abiertos (analisis.datosabiertos.jcyl.es)",
+   "confianza": 0.85,
+   "bbox": [
+    40.0,
+    -6.2,
+    43.3,
+    -1.7
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "robots.txt de analisis.datosabiertos.jcyl.es: «Disallow: /api/». Por defecto se respeta y el conjunto se salta; con ignorar_robots_api=1 se usa la API abierta de Opendatasoft.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 35934,
+    "nota": "18.639 con email; en Segovia: 330 con email, 140 restaurantes. Las coordenadas GPS vienen casi siempre vacías"
+   },
+   "notas": "Incluye bares, restaurantes, cafeterías, alojamientos hoteleros y rurales, campings y agencias de viajes. Los emails de bares suelen ser personales (gmail): es dato de un autónomo en muchos casos. El único registro de turismo probado que trae bares con teléfono."
+  },
+  {
+   "id": "cyl-establecimientos-comerciales",
+   "nombre": "Castilla y León · Establecimientos comerciales",
+   "pais": "ES",
+   "ccaa": "Castilla y León",
+   "sector": [
+    "comercio"
+   ],
+   "palabras": [
+    "tienda",
+    "tiendas",
+    "comercios",
+    "bazar"
+   ],
+   "tecnologia": "opendatasoft",
+   "base": "https://analisis.datosabiertos.jcyl.es",
+   "dataset": "establecimientos-comerciales",
+   "col_geo": "localizacion",
+   "url": "https://analisis.datosabiertos.jcyl.es/explore/dataset/establecimientos-comerciales/",
+   "columnas_filtro": {
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "cp": "c_p"
+   },
+   "id_campo": "n_reg_act",
+   "mapeo": {
+    "nombre": "nombre_comercial",
+    "direccion": "direccion",
+    "cp": "c_p",
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "telefono_1": [
+     "telefono",
+     "movil"
+    ],
+    "email": "email",
+    "web": "web",
+    "lat": "localizacion.lat",
+    "lon": "localizacion.lon",
+    "categoria_fuente": "sector_comercial",
+    "fecha_dato": "fecha_ultima_modificacion",
+    "extra": {
+     "cnae": "c_n_a_e",
+     "dato_revisado": "dato_revisado"
+    }
+   },
+   "subsectores": {
+    "farmacias-opticas": {
+     "etiqueta": "farmacias y ópticas",
+     "palabras": [
+      "farmacia",
+      "farmacias",
+      "optica",
+      "opticas"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "FARMACIAS"
+      }
+     ]
+    },
+    "supermercados": {
+     "etiqueta": "supermercados y alimentación",
+     "palabras": [
+      "supermercado",
+      "supermercados",
+      "alimentacion",
+      "ultramarinos"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "SUPERMERCADOS"
+      }
+     ]
+    },
+    "panaderias": {
+     "etiqueta": "panaderías y confiterías",
+     "palabras": [
+      "panaderia",
+      "panaderias",
+      "confiteria",
+      "pasteleria"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "PANADERÍAS"
+      }
+     ]
+    },
+    "carnicerias": {
+     "etiqueta": "carnicerías",
+     "palabras": [
+      "carniceria",
+      "carnicerias"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "CARNICERÍAS"
+      }
+     ]
+    },
+    "fruterias": {
+     "etiqueta": "fruterías",
+     "palabras": [
+      "fruteria",
+      "fruterias"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "FRUTERÍAS"
+      }
+     ]
+    },
+    "pescaderias": {
+     "etiqueta": "pescaderías",
+     "palabras": [
+      "pescaderia",
+      "pescaderias"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "PESCADERÍAS"
+      }
+     ]
+    },
+    "bricolaje": {
+     "etiqueta": "bricolaje y ferretería",
+     "palabras": [
+      "bricolaje",
+      "ferreteria",
+      "ferreterias"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "BRICOLAJE"
+      }
+     ]
+    },
+    "electrodomesticos": {
+     "etiqueta": "electrodomésticos",
+     "palabras": [
+      "electrodomesticos",
+      "electrodomestico"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "ELECTRODOMÉSTICOS"
+      }
+     ]
+    },
+    "informatica": {
+     "etiqueta": "informática y telecomunicaciones",
+     "palabras": [
+      "informatica",
+      "telefonia",
+      "moviles",
+      "ordenadores"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "INFORMÁTICA"
+      }
+     ]
+    },
+    "muebles": {
+     "etiqueta": "muebles",
+     "palabras": [
+      "muebles",
+      "mobiliario",
+      "decoracion"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "MUEBLES"
+      }
+     ]
+    },
+    "textil": {
+     "etiqueta": "prendas de vestir y textiles",
+     "palabras": [
+      "ropa",
+      "moda",
+      "textil",
+      "boutique"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "PRENDAS"
+      }
+     ]
+    },
+    "calzado": {
+     "etiqueta": "calzado y cuero",
+     "palabras": [
+      "calzado",
+      "zapateria",
+      "zapaterias"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "CALZADO"
+      }
+     ]
+    },
+    "libros-juguetes": {
+     "etiqueta": "librerías y jugueterías",
+     "palabras": [
+      "libreria",
+      "librerias",
+      "jugueteria",
+      "juguetes"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "LIBRERÍAS"
+      }
+     ]
+    },
+    "deportes": {
+     "etiqueta": "artículos deportivos",
+     "palabras": [
+      "deportes",
+      "deportivo",
+      "bicicletas"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "ARTÍCULOS DEPORTIVOS"
+      }
+     ]
+    },
+    "cosmetica": {
+     "etiqueta": "productos cosméticos e higiénicos",
+     "palabras": [
+      "cosmetica",
+      "perfumeria",
+      "droguería"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "PRODUCTOS COSM"
+      }
+     ]
+    },
+    "estancos-kioscos": {
+     "etiqueta": "estancos, kioscos y papelería",
+     "palabras": [
+      "estanco",
+      "tabaco",
+      "kiosco",
+      "papeleria"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "TABACO"
+      }
+     ]
+    },
+    "vehiculos": {
+     "etiqueta": "venta y repuestos de vehículos",
+     "palabras": [
+      "vehiculos",
+      "repuestos",
+      "concesionario",
+      "motos"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "VENTA Y REPUESTOS"
+      }
+     ]
+    },
+    "mascotas": {
+     "etiqueta": "plantas y animales de compañía",
+     "palabras": [
+      "mascotas",
+      "animales",
+      "plantas",
+      "floristeria",
+      "veterinaria"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "PLANTAS Y ANIMALES"
+      }
+     ]
+    },
+    "relojeria-joyeria": {
+     "etiqueta": "relojería y joyería",
+     "palabras": [
+      "joyeria",
+      "relojeria"
+     ],
+     "filtro": [
+      {
+       "col": "sector_comercial",
+       "op": "empieza",
+       "valor": "RELOJERÍA"
+      }
+     ]
+    }
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email",
+    "web"
+   ],
+   "licencia": "Sin comprobar la licencia exacta de este conjunto (portal de datos abiertos de la Junta de Castilla y León)",
+   "atribucion": "Junta de Castilla y León · Portal de Datos Abiertos (analisis.datosabiertos.jcyl.es)",
+   "confianza": 0.8,
+   "bbox": [
+    40.0,
+    -6.2,
+    43.3,
+    -1.7
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "Igual que cyl-turismo: «Disallow: /api/»; se salta salvo ignorar_robots_api=1.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 24262,
+    "nota": "Segovia: 725 filas con «search», 43 farmacias en el municipio. El teléfono puede ir en «movil»"
+   },
+   "notas": "El campo «titular» es con frecuencia una persona física: NO se copia a la ficha; si el comercio es un autónomo no se puede saber por aquí (es_persona_fisica queda null y se trata como autónomo)."
+  },
+  {
+   "id": "cyl-centros-sanitarios",
+   "nombre": "Castilla y León · Registro de centros sanitarios",
+   "pais": "ES",
+   "ccaa": "Castilla y León",
+   "sector": [
+    "salud"
+   ],
+   "palabras": [
+    "clinica",
+    "clinicas",
+    "centro sanitario",
+    "centros sanitarios",
+    "hospital",
+    "sanidad"
+   ],
+   "tecnologia": "opendatasoft",
+   "base": "https://analisis.datosabiertos.jcyl.es",
+   "dataset": "registro-de-centros-sanitarios-de-castilla-y-leon",
+   "col_geo": "posicion",
+   "url": "https://analisis.datosabiertos.jcyl.es/explore/dataset/registro-de-centros-sanitarios-de-castilla-y-leon/",
+   "columnas_filtro": {
+    "municipio": "localidad",
+    "provincia": "provincia",
+    "cp": "codigo_postal"
+   },
+   "id_campo": "no_de_registro",
+   "mapeo": {
+    "nombre": "nombre_del_centro",
+    "direccion": "direccion",
+    "cp": "codigo_postal",
+    "municipio": "localidad",
+    "provincia": "provincia",
+    "telefono_1": "telefono",
+    "lat": "posicion.lat",
+    "lon": "posicion.lon",
+    "categoria_fuente": "tipo_de_centro",
+    "extra": {
+     "finalidad_asistencial": "finalidad_asistencial",
+     "dependencia": "dependencia_funcional",
+     "n_registro": "no_de_registro"
+    }
+   },
+   "subsectores": {
+    "dentales": {
+     "etiqueta": "clínicas dentales",
+     "palabras": [
+      "dentista",
+      "dentistas",
+      "clinica dental",
+      "odontologia"
+     ],
+     "filtro": [
+      {
+       "col": "tipo_de_centro",
+       "op": "contiene",
+       "valor": "CLINICAS DENTALES"
+      }
+     ]
+    },
+    "consultas-medicas": {
+     "etiqueta": "consultas médicas",
+     "palabras": [
+      "consulta medica",
+      "medico",
+      "medicos"
+     ],
+     "filtro": [
+      {
+       "col": "tipo_de_centro",
+       "op": "empieza",
+       "valor": "CONSULTAS MEDICAS"
+      }
+     ]
+    },
+    "otros-profesionales": {
+     "etiqueta": "consultas de otros profesionales sanitarios (fisioterapia, psicología...)",
+     "palabras": [
+      "fisioterapia",
+      "fisioterapeuta",
+      "psicologo",
+      "psicologia",
+      "podologo",
+      "logopeda"
+     ],
+     "filtro": [
+      {
+       "col": "tipo_de_centro",
+       "op": "empieza",
+       "valor": "CONSULTAS DE OTROS PROFESIONALES"
+      }
+     ]
+    },
+    "opticas": {
+     "etiqueta": "ópticas",
+     "palabras": [
+      "optica",
+      "opticas",
+      "gafas"
+     ],
+     "filtro": [
+      {
+       "col": "tipo_de_centro",
+       "op": "contiene",
+       "valor": "OPTICA"
+      }
+     ]
+    },
+    "ortopedias": {
+     "etiqueta": "ortopedias y audioprótesis",
+     "palabras": [
+      "ortopedia",
+      "audioprotesis",
+      "audifonos"
+     ],
+     "filtro": [
+      {
+       "col": "tipo_de_centro",
+       "op": "contiene",
+       "valor": "ORTOPEDIA"
+      }
+     ]
+    },
+    "privados": {
+     "etiqueta": "centros privados",
+     "palabras": [
+      "privados",
+      "privado"
+     ],
+     "filtro": [
+      {
+       "col": "dependencia_funcional",
+       "op": "igual",
+       "valor": "PRIVADOS"
+      }
+     ]
+    }
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono"
+   ],
+   "licencia": "Sin comprobar la licencia exacta de este conjunto (portal de datos abiertos de la Junta de Castilla y León)",
+   "atribucion": "Junta de Castilla y León · Portal de Datos Abiertos (analisis.datosabiertos.jcyl.es)",
+   "confianza": 0.85,
+   "bbox": [
+    40.0,
+    -6.2,
+    43.3,
+    -1.7
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "Igual que cyl-turismo: «Disallow: /api/»; se salta salvo ignorar_robots_api=1.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 10490,
+    "nota": "Segovia: 245 con búsqueda por localidad; el teléfono viene como número"
+   },
+   "notas": "«titularidad» es a menudo una persona física: no se copia. Sin email ni web."
+  },
+  {
+   "id": "madrid-centros-educativos",
+   "nombre": "Comunidad de Madrid · Centros educativos",
+   "pais": "ES",
+   "ccaa": "Madrid",
+   "sector": [
+    "educacion"
+   ],
+   "palabras": [
+    "colegio",
+    "colegios",
+    "escuela",
+    "instituto",
+    "guarderia",
+    "escuela infantil",
+    "academia",
+    "centro educativo",
+    "centros educativos",
+    "formacion profesional"
+   ],
+   "tecnologia": "ckan",
+   "base": "https://datos.comunidad.madrid",
+   "recurso": "28d60557-1d73-4281-ab08-6cfd3b2f5f83",
+   "url": "https://datos.comunidad.madrid/dataset/centros_educativos",
+   "filtros_fijos": {
+    "SITUACIÓN": "ALTA"
+   },
+   "cp_numerico": true,
+   "columnas_filtro": {
+    "municipio": "MUNICIPIO",
+    "cp": "CDPOSTAL"
+   },
+   "id_campo": "CODIGO",
+   "mapeo": {
+    "nombre": "CENTRO",
+    "razon_social": "TITULAR",
+    "nif": "NIF_TITULAR",
+    "direccion": {
+     "unir": [
+      "CDTPVIA",
+      "DOMICILIO",
+      "NMVIAL"
+     ],
+     "sep": " "
+    },
+    "cp": "CDPOSTAL",
+    "municipio": "MUNICIPIO",
+    "telefono_1": [
+     "TELEFONO",
+     "TELEFONO2",
+     "TELEFONO3",
+     "TELEFONO4"
+    ],
+    "email": [
+     "E_MAIL",
+     "E_MAIL2"
+    ],
+    "web": "WEB",
+    "categoria_fuente": "TIPO_EXT",
+    "utm": {
+     "x": "UTM_X",
+     "y": "UTM_Y",
+     "huso": 30
+    },
+    "extra": {
+     "titularidad": "TITULARIDAD",
+     "tipo": "TIPO_ABRV",
+     "codigo_centro": "CODIGO"
+    }
+   },
+   "subsectores": {
+    "privados": {
+     "etiqueta": "centros privados",
+     "palabras": [
+      "privado",
+      "privados"
+     ],
+     "filtro": [
+      {
+       "col": "TITULARIDAD",
+       "op": "igual",
+       "valor": "PRIVADO"
+      }
+     ]
+    }
+   },
+   "persona_fisica": {
+    "por": "nif"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email",
+    "web"
+   ],
+   "licencia": "CC BY",
+   "atribucion": "Comunidad de Madrid · Portal de datos abiertos (datos.comunidad.madrid)",
+   "confianza": 0.85,
+   "bbox": [
+    39.88,
+    -4.58,
+    41.17,
+    -3.05
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "robots.txt de datos.comunidad.madrid: «User-agent: * / Disallow: /». Por defecto se salta; con ignorar_robots_api=1 se usa el datastore CKAN. Crawl-delay solo para otros rastreadores.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 7757,
+    "nota": "1.253 privados en alta; Alcobendas privados en alta: 1 página; Alcalá de Henares exige la tilde en CKAN (no encuentra «alcala»)"
+   },
+   "notas": "Los centros en BAJA traen teléfono «0»: se filtra SITUACIÓN=ALTA. Algún email es nominal. Las coordenadas son UTM 30N y se convierten a lat/lon."
+  },
+  {
+   "id": "madrid-censo-locales",
+   "nombre": "Madrid ciudad · Censo de locales y actividades",
+   "pais": "ES",
+   "ccaa": "Madrid",
+   "sector": [
+    "locales",
+    "comercio"
+   ],
+   "palabras": [
+    "locales",
+    "censo de locales",
+    "tiendas",
+    "negocios de calle",
+    "visita en la puerta",
+    "rotulo"
+   ],
+   "tecnologia": "ckan_descarga",
+   "base": "https://datos.madrid.es",
+   "paquete": "200085-0-censo-locales",
+   "recurso_nombre": "200085-1-censo-locales",
+   "sep": ";",
+   "trozo_mb": 4,
+   "url": "https://datos.madrid.es/dataset/200085-0-censo-locales",
+   "filtros_cliente": [
+    {
+     "col": "desc_situacion_local",
+     "valores": [
+      "Abierto"
+     ]
+    }
+   ],
+   "municipio_fijo": "Madrid",
+   "fijos": {
+    "provincia": "Madrid",
+    "ccaa": "Madrid"
+   },
+   "id_campo": "id_local",
+   "mapeo": {
+    "nombre": "rotulo",
+    "direccion": {
+     "unir": [
+      "clase_vial_edificio",
+      "desc_vial_edificio",
+      "num_edificio"
+     ],
+     "sep": " ",
+     "sin_ceros": true
+    },
+    "cp": "cod_postal",
+    "utm": {
+     "x": "coordenada_x_local",
+     "y": "coordenada_y_local",
+     "huso": 30
+    },
+    "fecha_dato": "fx_carga",
+    "extra": {
+     "barrio": "desc_barrio_local",
+     "distrito": "desc_distrito_local",
+     "situacion": "desc_situacion_local",
+     "id_local": "id_local"
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [],
+   "licencia": "CC BY",
+   "atribucion": "Ayuntamiento de Madrid · Portal de datos abiertos (datos.madrid.es)",
+   "confianza": 0.75,
+   "bbox": [
+    40.31,
+    -3.84,
+    40.64,
+    -3.52
+   ],
+   "estado": "bloqueada-por-robots (descarga automática); usable con fichero descargado a mano",
+   "robots": "robots.txt de datos.madrid.es: «Disallow: /api/», «Disallow: /dataset/*/resource/*/download/*» y «Disallow: /*?». La descarga automática no se hace nunca; descarga el CSV a mano y usa --conjunto madrid-censo-locales --fichero-local RUTA.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "CSV de 89 MB (separador «;», UTF-8 con BOM, regenerado a diario con fecha en el nombre); la lectura del formato se probó con los primeros 3 KB. Sin teléfono ni email: sirve para visita en la puerta"
+   },
+   "notas": "Las columnas vienen rellenas con espacios y los números con ceros a la izquierda: se limpian. Las actividades están en otro CSV del mismo paquete (200085-3) y no se cruzan aquí."
+  },
+  {
+   "id": "bcn-censo-comercial",
+   "nombre": "Barcelona ciudad · Censo de locales en planta baja con actividad económica",
+   "pais": "ES",
+   "ccaa": "Cataluña",
+   "sector": [
+    "locales",
+    "comercio"
+   ],
+   "palabras": [
+    "locales",
+    "tiendas",
+    "negocios de calle",
+    "visita en la puerta",
+    "peluqueria",
+    "estetica"
+   ],
+   "tecnologia": "ckan",
+   "base": "https://opendata-ajuntament.barcelona.cat/data",
+   "recurso": "38babeec-5c47-43d3-84e7-b13a4b89004f",
+   "url": "https://opendata-ajuntament.barcelona.cat/data/es/dataset/cens-locals-planta-baixa-act-economica",
+   "filtros_fijos": {
+    "Nom_Principal_Activitat": "Actiu"
+   },
+   "municipio_fijo": "Barcelona",
+   "fijos": {
+    "provincia": "Barcelona",
+    "ccaa": "Cataluña"
+   },
+   "id_campo": "ID_Global",
+   "mapeo": {
+    "nombre": "Nom_Local",
+    "direccion": {
+     "unir": [
+      "Nom_Via",
+      "Num_Policia_Inicial"
+     ],
+     "sep": " "
+    },
+    "lat": "Latitud",
+    "lon": "Longitud",
+    "categoria": "Nom_Grup_Activitat",
+    "categoria_fuente": "Nom_Activitat",
+    "fecha_dato": "Data_Revisio",
+    "extra": {
+     "barrio": "Nom_Barri",
+     "distrito": "Nom_Districte",
+     "sector": "Nom_Sector_Activitat",
+     "ref_catastral": "Referencia_Cadastral"
+    }
+   },
+   "subsectores": {
+    "restauracion": {
+     "etiqueta": "restaurantes, bares y hoteles",
+     "palabras": [
+      "restaurante",
+      "restaurantes",
+      "bar",
+      "bares",
+      "hotel",
+      "hostal",
+      "pension",
+      "cafeteria"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Restaurants, bars i hotels (Inclòs hostals, pensions i fondes)"
+      }
+     ]
+    },
+    "alimentacion": {
+     "etiqueta": "alimentación cotidiana",
+     "palabras": [
+      "alimentacion",
+      "supermercado",
+      "fruteria",
+      "panaderia",
+      "carniceria"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Quotidià alimentari"
+      }
+     ]
+    },
+    "moda": {
+     "etiqueta": "equipamiento personal (ropa, calzado, joyería)",
+     "palabras": [
+      "ropa",
+      "moda",
+      "calzado",
+      "joyeria"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Equipament personal"
+      }
+     ]
+    },
+    "hogar": {
+     "etiqueta": "parament de la llar",
+     "palabras": [
+      "hogar",
+      "muebles",
+      "decoracion",
+      "menaje"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Parament de la llar"
+      }
+     ]
+    },
+    "sanidad": {
+     "etiqueta": "sanidad y asistencia",
+     "palabras": [
+      "sanidad",
+      "clinica",
+      "dentista",
+      "fisioterapia",
+      "farmacia"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Sanitat i assistència"
+      }
+     ]
+    },
+    "ensenanza": {
+     "etiqueta": "enseñanza",
+     "palabras": [
+      "ensenanza",
+      "academia",
+      "escuela",
+      "formacion",
+      "idiomas"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Ensenyament"
+      }
+     ]
+    },
+    "ocio-cultura": {
+     "etiqueta": "ocio y cultura",
+     "palabras": [
+      "ocio",
+      "cultura",
+      "gimnasio",
+      "cine"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Oci i cultura"
+      }
+     ]
+    },
+    "reparaciones": {
+     "etiqueta": "reparaciones (electrodomésticos y automóviles)",
+     "palabras": [
+      "reparacion",
+      "taller",
+      "reparaciones"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Reparacions (Electrodomèstics i automòbils)"
+      }
+     ]
+    },
+    "finanzas": {
+     "etiqueta": "finanzas y seguros",
+     "palabras": [
+      "banco",
+      "seguros",
+      "gestoria",
+      "finanzas"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Finances i assegurances"
+      }
+     ]
+    },
+    "inmobiliarias": {
+     "etiqueta": "actividades inmobiliarias",
+     "palabras": [
+      "inmobiliaria",
+      "inmobiliarias"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Activitats immobiliàries"
+      }
+     ]
+    },
+    "automocion": {
+     "etiqueta": "automoción",
+     "palabras": [
+      "automocion",
+      "coches",
+      "gasolinera"
+     ],
+     "filtro": [
+      {
+       "col": "Nom_Grup_Activitat",
+       "op": "igual",
+       "valor": "Automoció"
+      }
+     ]
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [],
+   "licencia": "CC-BY-4.0",
+   "atribucion": "Ajuntament de Barcelona · Open Data BCN (opendata-ajuntament.barcelona.cat)",
+   "confianza": 0.7,
+   "bbox": [
+    41.32,
+    2.05,
+    41.47,
+    2.23
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "robots.txt de opendata-ajuntament.barcelona.cat: «Disallow: /data/api*». Por defecto se salta; con ignorar_robots_api=1 se usa CKAN. Crawl-delay 10 s (se respeta, hasta 12 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 7735,
+    "nota": "7.735 con la búsqueda «Restaurants»; el censo completo ronda los 60.000 locales. Sin teléfono ni email: visita en la puerta"
+   },
+   "notas": "Direccio_Unica viene como código de vía: se une Nom_Via con el número. El censo se actualiza una vez al año (revisión de 2021 a 2024 según el local). Las coordenadas son lat/lon (WGS84); sin código postal."
+  },
+  {
+   "id": "gva-casas-rurales",
+   "nombre": "Comunitat Valenciana · Registro de turismo: casas rurales",
+   "pais": "ES",
+   "ccaa": "Comunitat Valenciana",
+   "sector": [
+    "turismo",
+    "hosteleria"
+   ],
+   "palabras": [
+    "casa rural",
+    "casas rurales",
+    "alojamiento rural",
+    "turismo rural",
+    "alojamiento",
+    "agroturismo"
+   ],
+   "tecnologia": "ckan",
+   "base": "https://dadesobertes.gva.es",
+   "recurso": "6b31800d-f2e8-4e99-ad4d-913aa71ad1dc",
+   "url": "https://dadesobertes.gva.es/api/3/action/package_search?q=tur-gestur",
+   "filtros_fijos": {
+    "estado": "ACTIVO"
+   },
+   "columnas_filtro": {
+    "municipio": "municipio",
+    "cp": "cp"
+   },
+   "id_campo": "signatura",
+   "mapeo": {
+    "nombre": "nombre",
+    "direccion": "direccion",
+    "cp": "cp",
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "telefono_1": "telefono",
+    "email": "email",
+    "web": "web",
+    "categoria_fuente": "modalidad",
+    "extra": {
+     "plazas": "plazas_totales",
+     "categoria_turistica": "categoria",
+     "signatura": "signatura"
+    }
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email",
+    "web"
+   ],
+   "licencia": "CC BY",
+   "atribucion": "Generalitat Valenciana · Dades obertes (dadesobertes.gva.es)",
+   "confianza": 0.8,
+   "bbox": [
+    37.8,
+    -1.55,
+    40.8,
+    0.7
+   ],
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "robots.txt de dadesobertes.gva.es: «Disallow: /api/». Se salta salvo ignorar_robots_api=1. Crawl-delay 10 s.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 1093,
+    "nota": "contacto completo; muchos son particulares. Valores ausentes a veces como «None». Provincia viene como «ALICANTE/ALACANT»"
+   },
+   "notas": "Los hoteles (04795475-...) y VUT (b1bdc28e-...) del mismo portal traen menos contacto; se añaden como entradas nuevas si hacen falta."
+  },
+  {
+   "id": "aragon-instaladores",
+   "nombre": "Aragón · Registro de empresas instaladoras y mantenedoras",
+   "pais": "ES",
+   "ccaa": "Aragón",
+   "sector": [
+    "instalador",
+    "construccion",
+    "industria"
+   ],
+   "palabras": [
+    "instaladores",
+    "instalaciones",
+    "fontanero",
+    "mantenimiento"
+   ],
+   "tecnologia": "fichero",
+   "formato": "json",
+   "url": "https://opendata.aragon.es/GA_OD_Core/preview",
+   "params": {
+    "resource_id": 328,
+    "like": "{}",
+    "formato": "json"
+   },
+   "param_filtros_json": "filters",
+   "cache_dias": 7,
+   "columnas_filtro": {},
+   "id_campo": [
+    "empresa_cif",
+    "telefono"
+   ],
+   "mapeo": {
+    "nombre": "empresa_razon_social",
+    "razon_social": "empresa_razon_social",
+    "nif": "empresa_cif",
+    "direccion": "domicilio_social",
+    "cp": "cp",
+    "municipio": "municipio",
+    "provincia": "provincia",
+    "telefono_1": "telefono",
+    "web": "web",
+    "categoria_fuente": {
+     "unir": [
+      "denominacion",
+      "denom_categoria"
+     ],
+     "sep": " · "
+    },
+    "extra": {
+     "comarca": "comarca"
+    }
+   },
+   "subsectores": {
+    "gas": {
+     "etiqueta": "instalaciones de gas",
+     "palabras": [
+      "gas"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "igual",
+       "valor": "Instalaciones de gas"
+      }
+     ]
+    },
+    "electricidad": {
+     "etiqueta": "instalaciones eléctricas",
+     "palabras": [
+      "electricista",
+      "electricidad",
+      "baja tension",
+      "alta tension"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "contiene",
+       "valor": "electric"
+      }
+     ]
+    },
+    "frio": {
+     "etiqueta": "instalaciones frigoríficas",
+     "palabras": [
+      "frio",
+      "refrigeracion"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "contiene",
+       "valor": "frigor"
+      }
+     ]
+    },
+    "termicas": {
+     "etiqueta": "instalaciones térmicas en edificios",
+     "palabras": [
+      "calefaccion",
+      "climatizacion",
+      "termicas"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "contiene",
+       "valor": "termic"
+      }
+     ]
+    },
+    "ascensores": {
+     "etiqueta": "aparatos elevadores",
+     "palabras": [
+      "ascensor",
+      "ascensores",
+      "elevadores"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "contiene",
+       "valor": "elevad"
+      }
+     ]
+    },
+    "incendios": {
+     "etiqueta": "protección contra incendios",
+     "palabras": [
+      "incendios",
+      "extintores"
+     ],
+     "filtro": [
+      {
+       "col": "denominacion",
+       "op": "contiene",
+       "valor": "incendio"
+      }
+     ]
+    }
+   },
+   "persona_fisica": {
+    "por": "nif"
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "web"
+   ],
+   "licencia": "Sin comprobar la licencia (portal Aragón Open Data)",
+   "atribucion": "Gobierno de Aragón · Aragón Open Data (opendata.aragon.es)",
+   "confianza": 0.75,
+   "bbox": [
+    39.85,
+    -2.2,
+    42.95,
+    0.8
+   ],
+   "estado": "bloqueada-por-robots (descarga automática); usable con fichero descargado a mano",
+   "robots": "robots.txt de opendata.aragon.es: «Disallow: /GA_OD_Core/preview*», «/GA_OD_Core/download*» y «/ckan/api/», Crawl-Delay 10. No se llama nunca de forma automática; descarga el JSON/CSV a mano y usa --fichero-local.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "Respuesta de prueba: instaladores de gas 463 KB (Huesca: 71 filas). Los subsectores distintos de «gas» (nombres exactos de denominación) NO se han comprobado"
+   },
+   "notas": "Incluye autónomos con su DNI en empresa_cif: se marcan como persona física y no se guarda el documento."
+  },
+  {
+   "id": "rii-instaladores-gas",
+   "nombre": "España · Registro Integrado Industrial: empresas instaladoras de gas (MINTUR)",
+   "pais": "ES",
+   "ccaa": "*",
+   "sector": [
+    "instalador",
+    "gas",
+    "construccion"
+   ],
+   "palabras": [
+    "instaladores de gas",
+    "gas",
+    "calderas",
+    "calefaccion",
+    "fontanero",
+    "fontaneria",
+    "instalaciones",
+    "rii"
+   ],
+   "tecnologia": "fichero",
+   "formato": "xlsx",
+   "cache_dias": 30,
+   "max_mb": 15,
+   "url": "https://www6.serviciosmin.gob.es/Aplicaciones/OpenDataModule_AC202101/UbicacionRIII/Consulta%20RII%20Instaladores%20Gas.xlsx",
+   "agrupar_por": [
+    "nombre",
+    "cp",
+    "direccion"
+   ],
+   "mapeo": {
+    "nombre": "Titular/Razón social",
+    "razon_social": "Titular/Razón social",
+    "nif": "Documento",
+    "categoria_fuente": "Categoría",
+    "telefono_1": "Teléfono",
+    "email": "Correo electrónico",
+    "ccaa": "CCAA",
+    "cp": "Código postal",
+    "direccion": "Dirección",
+    "municipio": "Municipio",
+    "provincia": "Provincia",
+    "extra": {
+     "pais_origen": "País"
+    }
+   },
+   "categoria": "instalador de gas",
+   "fecha_dato": "2023-08-31",
+   "persona_fisica": {
+    "por": "nif",
+    "sin_documento_persona": true
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email"
+   ],
+   "licencia": "Datos abiertos del Ministerio de Industria (licencia exacta sin comprobar)",
+   "atribucion": "Ministerio de Industria y Turismo · Registro Integrado Industrial",
+   "confianza": 0.55,
+   "estado": "funciona-sin-clave (xlsx fijo de 2023-08-31: datos viejos)",
+   "robots": "robots.txt inexistente (404): todo permitido.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 26466,
+    "nota": "2,5 MB; unas 11.259 filas con email y 20.914 con teléfono. Una fila por categoría: se agrupan por empresa y dirección. Foto de 2023-08-31: el contacto puede estar caducado (más de 180 días no entra en ruta)"
+   },
+   "notas": "El xlsx no lleva sharedStrings.xml (cadenas en línea) y las cabeceras traen tabuladores: se leen con zipfile y se limpian. Documento viene como «NIF:B00000000»."
+  },
+  {
+   "id": "ie-cro-empresas",
+   "nombre": "Irlanda · Registro de Empresas (CRO), datos abiertos",
+   "pais": "IE",
+   "ccaa": "*",
+   "sector": [
+    "empresas",
+    "registro mercantil"
+   ],
+   "palabras": [
+    "empresas",
+    "companies",
+    "registro mercantil",
+    "sociedades",
+    "empresas nuevas",
+    "bakery",
+    "irlanda"
+   ],
+   "busca_texto": true,
+   "tecnologia": "ckan",
+   "base": "https://opendata.cro.ie",
+   "recurso": "3fef41bc-b8f4-4b10-8434-ce51c29b1bba",
+   "url": "https://opendata.cro.ie/dataset/companies",
+   "filtros_fijos": {
+    "company_status_code": 1151
+   },
+   "sin_coordenadas": true,
+   "municipio_modo": "contiene",
+   "columnas_filtro": {
+    "municipio": [
+     "company_address_3",
+     "company_address_4"
+    ]
+   },
+   "id_campo": "company_num",
+   "mapeo": {
+    "nombre": "company_name",
+    "direccion": {
+     "unir": [
+      "company_address_1",
+      "company_address_2",
+      "company_address_3",
+      "company_address_4"
+     ],
+     "sep": ", "
+    },
+    "cp": "eircode",
+    "categoria_fuente": "princ_object_code",
+    "fecha_dato": "company_reg_date",
+    "extra": {
+     "numero_compania": "company_num",
+     "estado": "company_status",
+     "tipo": "company_type",
+     "nace": "nace_v2_code",
+     "ultimas_cuentas": "last_accounts_date"
+    }
+   },
+   "mezcla_personas_fisicas": false,
+   "contacto": [],
+   "licencia": "CC BY 4.0",
+   "atribucion": "Companies Registration Office (CRO), Irlanda · opendata.cro.ie",
+   "confianza": 0.7,
+   "estado": "funciona-sin-clave (robots: ver nota)",
+   "robots": "robots.txt de opendata.cro.ie: «Disallow: /api/», Crawl-Delay 10. Se salta salvo ignorar_robots_api=1.",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "búsqueda «bakery»: 653 coincidencias. El estado «Normal» viene con un espacio al final: se filtra por company_status_code=1151 (sin comprobar el recuento)"
+   },
+   "notas": "Sin web, teléfono ni administradores: sirve para detectar empresas nuevas y activas por texto y condado; el contacto sale de otras fuentes. Se pide con --q (texto) y, para el condado, --municipio."
+  },
+  {
+   "id": "us-ny-sociedades-activas",
+   "nombre": "EE. UU. · Nueva York: sociedades activas (Department of State)",
+   "pais": "US",
+   "ccaa": "*",
+   "sector": [
+    "empresas",
+    "registro mercantil"
+   ],
+   "palabras": [
+    "empresas",
+    "companies",
+    "llc",
+    "sociedades",
+    "bakery",
+    "nueva york",
+    "new york"
+   ],
+   "busca_texto": true,
+   "tecnologia": "socrata",
+   "base": "https://data.ny.gov",
+   "dataset": "n9v6-gdp6",
+   "url": "https://data.ny.gov/d/n9v6-gdp6",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "provincia": "county"
+   },
+   "id_campo": "dos_id",
+   "mapeo": {
+    "nombre": "current_entity_name",
+    "provincia": "county",
+    "categoria_fuente": "entity_type",
+    "fecha_dato": "initial_dos_filing_date",
+    "extra": {
+     "agente_proceso_ciudad": "dos_process_city",
+     "agente_proceso_cp": "dos_process_zip",
+     "jurisdiccion": "jurisdiction"
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [],
+   "licencia": "Datos abiertos del Estado de Nueva York",
+   "atribucion": "State of New York · Department of State (data.ny.gov)",
+   "confianza": 0.6,
+   "estado": "funciona-sin-clave",
+   "robots": "permitido (Socrata; Crawl-delay 1 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "búsqueda $q=bakery responde"
+   },
+   "notas": "La dirección que trae es la del AGENTE de proceso, no la del local: no se copia a direccion. Sin web ni teléfono; cruzar con otra fuente por nombre y ciudad."
+  },
+  {
+   "id": "us-co-entidades",
+   "nombre": "EE. UU. · Colorado: entidades registradas (Secretary of State)",
+   "pais": "US",
+   "ccaa": "*",
+   "sector": [
+    "empresas",
+    "registro mercantil"
+   ],
+   "palabras": [
+    "empresas",
+    "companies",
+    "llc",
+    "sociedades",
+    "colorado",
+    "denver"
+   ],
+   "busca_texto": true,
+   "tecnologia": "socrata",
+   "base": "https://data.colorado.gov",
+   "dataset": "4ykn-tg5h",
+   "url": "https://data.colorado.gov/d/4ykn-tg5h",
+   "where_fijo": "entitystatus='Good Standing'",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "municipio": "principalcity",
+    "provincia": "principalstate",
+    "cp": "principalzipcode"
+   },
+   "id_campo": "entityid",
+   "mapeo": {
+    "nombre": "entityname",
+    "direccion": {
+     "unir": [
+      "principaladdress1",
+      "principaladdress2"
+     ],
+     "sep": ", "
+    },
+    "cp": "principalzipcode",
+    "municipio": "principalcity",
+    "provincia": "principalstate",
+    "categoria_fuente": "entitytype",
+    "fecha_dato": "entityformdate",
+    "extra": {
+     "jurisdiccion": "jurisdictonofformation"
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [],
+   "licencia": "Datos abiertos del Estado de Colorado",
+   "atribucion": "State of Colorado · Secretary of State (data.colorado.gov)",
+   "confianza": 0.7,
+   "estado": "funciona-sin-clave",
+   "robots": "permitido (Socrata; Crawl-delay 1 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "consulta por ciudad y estado «Good Standing» responde"
+   },
+   "notas": "El nombre puede traer avisos como «Reinstated March 17, 2010». Los datos del agente (persona) no se copian."
+  },
+  {
+   "id": "us-or-registro-negocios",
+   "nombre": "EE. UU. · Oregón: registro de negocios (Secretary of State)",
+   "pais": "US",
+   "ccaa": "*",
+   "sector": [
+    "empresas",
+    "registro mercantil"
+   ],
+   "palabras": [
+    "empresas",
+    "companies",
+    "llc",
+    "sociedades",
+    "oregon",
+    "portland"
+   ],
+   "busca_texto": true,
+   "tecnologia": "socrata",
+   "base": "https://data.oregon.gov",
+   "dataset": "tckn-sxa6",
+   "url": "https://data.oregon.gov/d/tckn-sxa6",
+   "where_fijo": "associated_name_type='PRINCIPAL PLACE OF BUSINESS'",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "municipio": "city",
+    "provincia": "state",
+    "cp": "zip"
+   },
+   "id_campo": "registry_number",
+   "mapeo": {
+    "nombre": "business_name",
+    "direccion": "address",
+    "cp": "zip",
+    "municipio": "city",
+    "provincia": "state",
+    "categoria_fuente": "entity_type",
+    "fecha_dato": "registry_date",
+    "extra": {
+     "jurisdiccion": "jurisdiction",
+     "ficha": "business_details.url"
+    }
+   },
+   "mezcla_personas_fisicas": null,
+   "contacto": [],
+   "licencia": "Datos abiertos del Estado de Oregón",
+   "atribucion": "State of Oregon · Secretary of State (data.oregon.gov)",
+   "confianza": 0.7,
+   "estado": "funciona-sin-clave",
+   "robots": "permitido (Socrata; Crawl-delay 1 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "una fila por rol asociado (agente, lugar principal...): se filtra al lugar principal del negocio (valor del filtro sin comprobar con todas las filas)"
+   },
+   "notas": "Sin web ni teléfono."
+  },
+  {
+   "id": "co-reps-prestadores-salud",
+   "nombre": "Colombia · REPS: prestadores de servicios de salud (datos.gov.co)",
+   "pais": "CO",
+   "ccaa": "*",
+   "sector": [
+    "salud",
+    "dental"
+   ],
+   "palabras": [
+    "clinica",
+    "clinicas",
+    "consultorio",
+    "consultorios",
+    "medico",
+    "odontologo",
+    "dentista",
+    "ips",
+    "prestador de salud",
+    "salud",
+    "colombia"
+   ],
+   "tecnologia": "socrata",
+   "base": "https://www.datos.gov.co",
+   "dataset": "c36g-9fc2",
+   "url": "https://www.datos.gov.co/d/c36g-9fc2",
+   "sin_coordenadas": true,
+   "columnas_filtro": {
+    "municipio": "municipiosededesc",
+    "provincia": "departamentodededesc"
+   },
+   "id_campo": "codigohabilitacionsede",
+   "mapeo": {
+    "nombre": [
+     "nombresede",
+     "nombreprestador"
+    ],
+    "razon_social": "nombreprestador",
+    "direccion": [
+     "direcci_nsede",
+     "direccionprestador"
+    ],
+    "municipio": "municipiosededesc",
+    "provincia": "departamentodededesc",
+    "telefono_1": [
+     "t_lefonosede",
+     "telefonoprestador"
+    ],
+    "email": [
+     "email_sede",
+     "email_prestador"
+    ],
+    "categoria_fuente": "claseprestador",
+    "extra": {
+     "naturaleza_juridica": "naturalezajuridica",
+     "corte_reps": "fecha_corte_reps"
+    }
+   },
+   "persona_fisica": {
+    "por": "columna",
+    "col": "tipoid",
+    "valores_empresa": [
+     "NI"
+    ]
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "telefono",
+    "email"
+   ],
+   "licencia": "CC BY-SA 4.0",
+   "atribucion": "Ministerio de Salud y Protección Social de Colombia · REPS (datos.gov.co)",
+   "confianza": 0.8,
+   "estado": "funciona-sin-clave",
+   "robots": "permitido (Socrata; Crawl-delay 1 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": 76821,
+    "nota": "Bogotá 16.181, Medellín 10.857, Cali 5.042. El municipio viene en mayúsculas con tilde (MEDELLÍN)"
+   },
+   "notas": "CC BY-SA obliga a compartir igual lo derivado. Incluye personas naturales (profesionales independientes, tipoid CC): se marcan y NO se guarda la cédula."
+  },
+  {
+   "id": "co-camara-ibague-matriculados",
+   "nombre": "Colombia · Cámara de Comercio de Ibagué: matriculados activos (datos.gov.co)",
+   "pais": "CO",
+   "ccaa": "*",
+   "sector": [
+    "empresas",
+    "comercio",
+    "peluqueria"
+   ],
+   "palabras": [
+    "empresas",
+    "ibague",
+    "tolima",
+    "peluqueria",
+    "salon de belleza",
+    "registro mercantil",
+    "matriculados"
+   ],
+   "busca_texto": true,
+   "tecnologia": "socrata",
+   "base": "https://www.datos.gov.co",
+   "dataset": "e27n-di57",
+   "url": "https://www.datos.gov.co/d/e27n-di57",
+   "sin_coordenadas": true,
+   "where_fijo": "estado_de_la_matricula='MATRICULA ACTIVA'",
+   "municipio_like_contiene": true,
+   "columnas_filtro": {
+    "municipio": "municipio_comercial"
+   },
+   "id_campo": "matricula",
+   "mapeo": {
+    "nombre": "razon_social",
+    "direccion": "direccion_comercial",
+    "municipio": {
+     "col": "municipio_comercial",
+     "regex": "^\\d+\\s*-\\s*(.+)$"
+    },
+    "email": "email_comercial",
+    "categoria_fuente": "actividad",
+    "fecha_dato": "fecha_renovacion",
+    "extra": {
+     "ciiu": "ciiu_1",
+     "tamano": "tama_o_empresa",
+     "organizacion": "organizacion"
+    }
+   },
+   "persona_fisica": {
+    "por": "columna",
+    "col": "organizacion",
+    "valores_persona": [
+     "PERSONA NATURAL"
+    ]
+   },
+   "mezcla_personas_fisicas": true,
+   "contacto": [
+    "email"
+   ],
+   "licencia": "Licencia del conjunto sin comprobar (datos.gov.co)",
+   "atribucion": "Cámara de Comercio de Ibagué · datos.gov.co",
+   "confianza": 0.7,
+   "estado": "funciona-sin-clave",
+   "robots": "permitido (Socrata; Crawl-delay 1 s).",
+   "prueba": {
+    "fecha": "2026-11-22",
+    "ok": true,
+    "filas": null,
+    "nota": "una sola cámara; casi todo son personas naturales. Municipio viene como «73001 - IBAGUE»"
+   },
+   "notas": "Ejemplo de conjunto de una cámara de comercio: hay una por cada cámara (se descubren con la API de catálogo de Socrata del portal)."
+  }
+ ]
+}

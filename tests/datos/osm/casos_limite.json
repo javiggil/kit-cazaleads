@@ -1,0 +1,121 @@
+{
+ "version": 0.6,
+ "generator": "hecho a mano con la forma de Overpass para casos límite (no es una respuesta real)",
+ "elements": [
+  {
+   "type": "way",
+   "id": 111,
+   "center": {
+    "lat": 41.6501,
+    "lon": -0.8801
+   },
+   "tags": {
+    "name": "Panadería Ejemplo",
+    "shop": "bakery",
+    "contact:phone": "976 00 00 01;+34 976 00 00 02",
+    "contact:website": "https://panaderia.example",
+    "contact:email": "hola@panaderia.example",
+    "contact:whatsapp": "+34 600 00 00 03",
+    "addr:street": "Calle Uno",
+    "addr:housenumber": "5",
+    "addr:postcode": "50001",
+    "addr:city": "Zaragoza",
+    "opening_hours": "Mo-Sa 07:00-14:00"
+   }
+  },
+  {
+   "type": "relation",
+   "id": 222,
+   "center": {
+    "lat": 41.65,
+    "lon": -0.88
+   },
+   "tags": {
+    "name": "Ayuntamiento Ejemplo - Oficina",
+    "office": "government"
+   }
+  },
+  {
+   "type": "node",
+   "id": 333,
+   "lat": 41.66,
+   "lon": -0.87,
+   "tags": {
+    "shop": "bakery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 401,
+   "lat": 41.651,
+   "lon": -0.881,
+   "tags": {
+    "name": "Cafe Cadena",
+    "amenity": "cafe",
+    "brand": "Cafe Cadena",
+    "brand:wikidata": "Q1"
+   }
+  },
+  {
+   "type": "node",
+   "id": 402,
+   "lat": 41.652,
+   "lon": -0.882,
+   "tags": {
+    "name": "Cafe Cadena",
+    "amenity": "cafe",
+    "brand": "Cafe Cadena"
+   }
+  },
+  {
+   "type": "node",
+   "id": 501,
+   "lat": 41.653,
+   "lon": -0.883,
+   "tags": {
+    "name": "Peluquería Sola",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 601,
+   "lat": 41.654,
+   "lon": -0.884,
+   "tags": {
+    "name": "Pan Repetido",
+    "shop": "bakery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 602,
+   "lat": 41.655,
+   "lon": -0.885,
+   "tags": {
+    "name": "Pan Repetido",
+    "shop": "bakery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 603,
+   "lat": 41.656,
+   "lon": -0.886,
+   "tags": {
+    "name": "Pan Repetido",
+    "shop": "bakery"
+   }
+  },
+  {
+   "type": "node",
+   "id": 111,
+   "lat": 41.0,
+   "lon": -0.0,
+   "tags": {
+    "name": "Otro nodo mismo id distinto tipo",
+    "shop": "bakery"
+   }
+  }
+ ]
+}

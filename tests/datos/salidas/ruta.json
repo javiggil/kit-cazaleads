@@ -1,0 +1,47 @@
+{
+ "fecha": "2026-11-22",
+ "origen": {
+  "nombre": "Mi base",
+  "lat": 40.43,
+  "lon": -3.7
+ },
+ "paradas": [
+  {
+   "orden": 1,
+   "id": "cz_54e25a6a69",
+   "km_desde_anterior": 0.31,
+   "min_desde_anterior": 4
+  },
+  {
+   "orden": 2,
+   "id": "cz_1e0026f990",
+   "km_desde_anterior": 0.2,
+   "min_desde_anterior": 3
+  },
+  {
+   "orden": 3,
+   "id": "cz_b562d08023",
+   "km_desde_anterior": 0.9,
+   "min_desde_anterior": 12
+  },
+  {
+   "orden": 4,
+   "id": "cz_noexiste00",
+   "km_desde_anterior": 0.4,
+   "min_desde_anterior": 5
+  }
+ ],
+ "tramos_google": [
+  "https://www.google.com/maps/dir/?api=1&origin=40.43,-3.7&destination=40.4326,-3.7041&waypoints=40.4318,-3.7024&travelmode=walking",
+  "javascript:alert(9)"
+ ],
+ "tramos_apple": [
+  "https://maps.apple.com/?saddr=40.43,-3.7&daddr=40.4318,-3.7024&dirflg=w",
+  "https://maps.apple.com/?saddr=40.4318,-3.7024&daddr=40.4326,-3.7041&dirflg=w",
+  "https://evil.example/x",
+  "https://maps.apple.com/?daddr=1,1"
+ ],
+ "total_km": 1.81,
+ "total_min": 24,
+ "metodo_tiempos": "estimado"
+}

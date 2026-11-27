@@ -1,0 +1,32 @@
+[
+ {
+  "registry_number": "4336319",
+  "business_name": "GRAND LODGE OF OREGON I.O.O.F.",
+  "entity_type": "DOMESTIC NONPROFIT CORPORATION",
+  "registry_date": "1857-01-01T00:00:00.000",
+  "associated_name_type": "PRINCIPAL PLACE OF BUSINESS",
+  "address": "3202 SE HOLGATE BLVD",
+  "city": "PORTLAND",
+  "state": "OR",
+  "zip": "97202",
+  "jurisdiction": "OR",
+  "business_details": {
+   "url": "http://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=4336319&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA"
+  }
+ },
+ {
+  "registry_number": "4233110",
+  "business_name": "CONGREGATION BETH ISRAEL",
+  "entity_type": "DOMESTIC NONPROFIT CORPORATION",
+  "registry_date": "1859-01-21T00:00:00.000",
+  "associated_name_type": "PRINCIPAL PLACE OF BUSINESS",
+  "address": "1972 NW FLANDERS ST",
+  "city": "PORTLAND",
+  "state": "OR",
+  "zip": "97209",
+  "jurisdiction": "OR",
+  "business_details": {
+   "url": "http://egov.sos.state.or.us/br/pkg_web_name_srch_inq.do_name_srch?p_name=&p_regist_nbr=4233110&p_srch=PHASE1&p_print=FALSE&p_entity_status=ACTINA"
+  }
+ }
+]

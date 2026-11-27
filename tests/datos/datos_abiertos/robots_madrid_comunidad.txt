@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /
+
+User-agent: Googlebot
+Crawl-Delay: 30
+Disallow: /dataset/rate/
+Disallow: /api/

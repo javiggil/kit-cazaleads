@@ -1,0 +1,8 @@
+Cliente;Teléfono;Correo electrónico;Sitio web;Dirección;C.P.;Población;Fecha de alta;Facturación;Observaciones
+Panadería Ejemplo Uno;976 55 50 12;info@ejemplo1.es;www.ejemplo1.es;Calle Mayor 4;50001;Zaragoza;2024-03-01;1200;buen cliente
+Clínica Dental Ejemplo Dos;+34 91 000 00 03;;https://ejemplo2.es/contacto?utm_source=x;Av. Prueba 10;28001;Madrid;2023-11-15;3400;
+;976 00 00 01;;;;;;;;fila sin nombre
+Taller Ejemplo Tres;976 00 00 02;taller@gmail.com;;;;;;;
+Bar Corto Ejemplo;976 00 00 03
+Ferretería Ejemplo Cuatro;976 00 00 04;;;Calle Larga 1;50002;Zaragoza;2022-01-10;800;a;b;c
+'=Cuenta rara;976 00 00 05;;;;;Zaragoza;;;empieza por igual

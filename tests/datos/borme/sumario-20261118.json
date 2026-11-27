@@ -1,0 +1,399 @@
+{
+ "status": {
+  "code": "200",
+  "text": "ok"
+ },
+ "data": {
+  "sumario": {
+   "metadatos": {
+    "publicacion": "BORME",
+    "fecha_publicacion": "20261118"
+   },
+   "diario": [
+    {
+     "numero": "221",
+     "sumario_diario": {
+      "identificador": "BORME-S-2026-221",
+      "url_pdf": {
+       "szBytes": "220795",
+       "szKBytes": "216",
+       "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-S-2026-221.pdf"
+      }
+     },
+     "seccion": [
+      {
+       "codigo": "A",
+       "nombre": "SECCIÓN PRIMERA. Empresarios. Actos inscritos",
+       "item": [
+        {
+         "identificador": "BORME-A-2026-221-28",
+         "titulo": "MADRID",
+         "url_pdf": {
+          "szBytes": "1119994",
+          "szKBytes": "1094",
+          "pagina_inicial": "54458",
+          "pagina_final": "54509",
+          "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-A-2026-221-28.pdf"
+         },
+         "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-221-28",
+         "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-A-2026-221-28"
+        },
+        {
+         "identificador": "BORME-A-2026-221-40",
+         "titulo": "SEGOVIA",
+         "url_pdf": {
+          "szBytes": "161669",
+          "szKBytes": "158",
+          "pagina_inicial": "54528",
+          "pagina_final": "54528",
+          "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-A-2026-221-40.pdf"
+         },
+         "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-221-40",
+         "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-A-2026-221-40"
+        },
+        {
+         "identificador": "BORME-A-2026-221-99",
+         "titulo": "ÍNDICE ALFABÉTICO DE SOCIEDADES",
+         "url_pdf": {
+          "szBytes": "1873857",
+          "szKBytes": "1830",
+          "pagina_inicial": "54549",
+          "pagina_final": "54594",
+          "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-A-2026-221-99.pdf"
+         },
+         "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-221-99",
+         "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-A-2026-221-99"
+        }
+       ]
+      },
+      {
+       "codigo": "B",
+       "nombre": "SECCIÓN PRIMERA. Empresarios. Otros actos publicados en el Registro Mercantil",
+       "item": {
+        "identificador": "BORME-B-2026-221-28",
+        "titulo": "MADRID",
+        "url_pdf": {
+         "szBytes": "191703",
+         "szKBytes": "187",
+         "pagina_inicial": "54595",
+         "pagina_final": "54595",
+         "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-B-2026-221-28.pdf"
+        },
+        "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-B-2026-221-28",
+        "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-B-2026-221-28"
+       }
+      },
+      {
+       "codigo": "C",
+       "nombre": "SECCIÓN SEGUNDA. Anuncios y avisos legales",
+       "apartado": [
+        {
+         "codigo": "002",
+         "nombre": "CONVOCATORIAS DE JUNTAS",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6138",
+           "titulo": "AGRUPACIÓN DEPORTIVA REKARTE, S.A.",
+           "url_pdf": {
+            "szBytes": "187323",
+            "szKBytes": "183",
+            "pagina_inicial": "7627",
+            "pagina_final": "7627",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6138.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6138",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6138"
+          },
+          {
+           "identificador": "BORME-C-2026-6139",
+           "titulo": "COMUNICACIÓN Y PRENSA, S.A.",
+           "url_pdf": {
+            "szBytes": "187318",
+            "szKBytes": "183",
+            "pagina_inicial": "7628",
+            "pagina_final": "7628",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6139.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6139",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6139"
+          },
+          {
+           "identificador": "BORME-C-2026-6140",
+           "titulo": "INFORMACIONES CANARIAS, SOCIEDAD ANONIMA",
+           "url_pdf": {
+            "szBytes": "186891",
+            "szKBytes": "183",
+            "pagina_inicial": "7629",
+            "pagina_final": "7629",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6140.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6140",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6140"
+          },
+          {
+           "identificador": "BORME-C-2026-6141",
+           "titulo": "INVESTIGACIÓN Y CONSULTING, S.A.",
+           "url_pdf": {
+            "szBytes": "186870",
+            "szKBytes": "182",
+            "pagina_inicial": "7630",
+            "pagina_final": "7630",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6141.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6141",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6141"
+          },
+          {
+           "identificador": "BORME-C-2026-6142",
+           "titulo": "MARÍN MONTEJANO, S.A.",
+           "url_pdf": {
+            "szBytes": "187118",
+            "szKBytes": "183",
+            "pagina_inicial": "7631",
+            "pagina_final": "7631",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6142.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6142",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6142"
+          }
+         ]
+        },
+        {
+         "codigo": "003",
+         "nombre": "FUSIONES Y ABSORCIONES DE EMPRESAS",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6143",
+           "titulo": "ALEDA INVESTMENTS, S.L.U. \r\n(SOCIEDAD ABSORBENTE) \r\nREDEVCO MERCADO, S.L.U., REDEVCO IBERIAN VENTURES II, S.L.U., QUÉ BONITO ES PANAMÁ, S.L.U., EL COLMADO DEL MERCADO DE SAN MIGUEL, S.L.U. \r\n(SOCIEDADES ABSORBIDAS)",
+           "url_pdf": {
+            "szBytes": "188932",
+            "szKBytes": "185",
+            "pagina_inicial": "7632",
+            "pagina_final": "7632",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6143.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6143",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6143"
+          },
+          {
+           "identificador": "BORME-C-2026-6144",
+           "titulo": "CAFORBE, S.L. (SOCIEDAD ABSORBENTE) \r\nPARKING SEU, S.A. (SOCIEDAD ABSORBIDA)",
+           "url_pdf": {
+            "szBytes": "186968",
+            "szKBytes": "183",
+            "pagina_inicial": "7633",
+            "pagina_final": "7633",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6144.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6144",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6144"
+          },
+          {
+           "identificador": "BORME-C-2026-6145",
+           "titulo": "DEFEDER ALCOLEA, SOCIEDAD LIMITADA \r\n(SOCIEDAD ABSORBENTE) \r\nCALCISOL 4, SOCIEDAD LIMITADA UNIPERSONAL \r\n(SOCIEDAD ABSORBIDA)",
+           "url_pdf": {
+            "szBytes": "186838",
+            "szKBytes": "182",
+            "pagina_inicial": "7634",
+            "pagina_final": "7634",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6145.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6145",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6145"
+          }
+         ]
+        },
+        {
+         "codigo": "004",
+         "nombre": "ESCISIÓN DE EMPRESAS",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6146",
+           "titulo": "AUTO ELIA, S.A.U. (SOCIEDAD ESCINDIDA) \r\nGRUPO EMPRESARIAL ASIAN CAR ELECTRIC, S.L.U. (SOCIEDAD BENEFICIARIA) \r\nINMOBILIARIA COMPLUTUM LUXE SALES, S.L.U. (SOCIEDAD BENEFICIARIA)",
+           "url_pdf": {
+            "szBytes": "188397",
+            "szKBytes": "184",
+            "pagina_inicial": "7635",
+            "pagina_final": "7635",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6146.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6146",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6146"
+          },
+          {
+           "identificador": "BORME-C-2026-6147",
+           "titulo": "KELUA MAREN, S.L. (SOCIEDAD ESCINDIDA) \r\nCIVEP DESARROLLOS CONSTRUCTIVOS, S.L.U. \r\n(SOCIEDAD BENEFICIARIA)",
+           "url_pdf": {
+            "szBytes": "191161",
+            "szKBytes": "187",
+            "pagina_inicial": "7636",
+            "pagina_final": "7637",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6147.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6147",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6147"
+          }
+         ]
+        },
+        {
+         "codigo": "009",
+         "nombre": "TRANSFORMACIÓN DE EMPRESAS",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6148",
+           "titulo": "AUTOESCUELA VIAL SC",
+           "url_pdf": {
+            "szBytes": "185385",
+            "szKBytes": "181",
+            "pagina_inicial": "7638",
+            "pagina_final": "7638",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6148.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6148",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6148"
+          },
+          {
+           "identificador": "BORME-C-2026-6149",
+           "titulo": "LES PIQUES, S.C.P.",
+           "url_pdf": {
+            "szBytes": "185177",
+            "szKBytes": "181",
+            "pagina_inicial": "7639",
+            "pagina_final": "7639",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6149.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6149",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6149"
+          },
+          {
+           "identificador": "BORME-C-2026-6150",
+           "titulo": "SERVICIOS Y SUMINISTROS TORTOSA, S.C.P.",
+           "url_pdf": {
+            "szBytes": "184893",
+            "szKBytes": "181",
+            "pagina_inicial": "7640",
+            "pagina_final": "7640",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6150.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6150",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6150"
+          }
+         ]
+        },
+        {
+         "codigo": "010",
+         "nombre": "AUMENTO DE CAPITAL",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6151",
+           "titulo": "CLUB ESTUDIANTES, SOCIEDAD ANÓNIMA DEPORTIVA",
+           "url_pdf": {
+            "szBytes": "198868",
+            "szKBytes": "194",
+            "pagina_inicial": "7641",
+            "pagina_final": "7643",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6151.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6151",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6151"
+          },
+          {
+           "identificador": "BORME-C-2026-6152",
+           "titulo": "EXPLOTACIONES AGRICOLAS LA HORNERA S.A",
+           "url_pdf": {
+            "szBytes": "199578",
+            "szKBytes": "195",
+            "pagina_inicial": "7644",
+            "pagina_final": "7646",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6152.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6152",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6152"
+          }
+         ]
+        },
+        {
+         "codigo": "011",
+         "nombre": "REDUCCIÓN DE CAPITAL",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6153",
+           "titulo": "ALARAZ 7, S.A.",
+           "url_pdf": {
+            "szBytes": "187288",
+            "szKBytes": "183",
+            "pagina_inicial": "7647",
+            "pagina_final": "7647",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6153.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6153",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6153"
+          },
+          {
+           "identificador": "BORME-C-2026-6154",
+           "titulo": "IRIS ASESORES INFORMÁTICOS, S.A.",
+           "url_pdf": {
+            "szBytes": "187923",
+            "szKBytes": "184",
+            "pagina_inicial": "7648",
+            "pagina_final": "7648",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6154.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6154",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6154"
+          }
+         ]
+        },
+        {
+         "codigo": "099",
+         "nombre": "OTROS ANUNCIOS Y AVISOS LEGALES",
+         "item": [
+          {
+           "identificador": "BORME-C-2026-6155",
+           "titulo": "HOSPITAL VIRGEN DEL ALCÁZAR DE LORCA, S.A.",
+           "url_pdf": {
+            "szBytes": "186805",
+            "szKBytes": "182",
+            "pagina_inicial": "7649",
+            "pagina_final": "7649",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6155.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6155",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6155"
+          },
+          {
+           "identificador": "BORME-C-2026-6156",
+           "titulo": "MINITS MT, S.A.",
+           "url_pdf": {
+            "szBytes": "192170",
+            "szKBytes": "188",
+            "pagina_inicial": "7650",
+            "pagina_final": "7651",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6156.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6156",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6156"
+          },
+          {
+           "identificador": "BORME-C-2026-6157",
+           "titulo": "1TRIALSP, S.L.",
+           "url_pdf": {
+            "szBytes": "187864",
+            "szKBytes": "183",
+            "pagina_inicial": "7652",
+            "pagina_final": "7652",
+            "texto": "https://www.boe.es/borme/dias/2026/11/18/pdfs/BORME-C-2026-6157.pdf"
+           },
+           "url_html": "https://www.boe.es/diario_borme/txt.php?id=BORME-C-2026-6157",
+           "url_xml": "https://www.boe.es/diario_borme/xml.php?id=BORME-C-2026-6157"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

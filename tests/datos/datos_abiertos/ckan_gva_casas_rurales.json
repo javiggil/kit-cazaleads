@@ -1,0 +1,86 @@
+{
+ "success": true,
+ "result": {
+  "include_total": true,
+  "resource_id": "RID",
+  "fields": [
+   {
+    "id": "_id",
+    "type": "text"
+   },
+   {
+    "id": "nombre",
+    "type": "text"
+   },
+   {
+    "id": "municipio",
+    "type": "text"
+   },
+   {
+    "id": "telefono",
+    "type": "text"
+   },
+   {
+    "id": "email",
+    "type": "text"
+   },
+   {
+    "id": "web",
+    "type": "text"
+   }
+  ],
+  "records": [
+   {
+    "_id": 1,
+    "categoria": "CINCO ESTRELLAS",
+    "cod_categoria": "5e",
+    "cod_estado": "A",
+    "cod_modalidad": "ARU",
+    "cod_municipio": "007",
+    "cod_provincia": "12",
+    "cp": "12609",
+    "direccion": "C CASTILLO 21",
+    "email": "contacto61@ejemplo.test",
+    "especialidad": null,
+    "estado": "ACTIVO",
+    "fecha_alta": "02/05/2022",
+    "modalidad": "CASA RURAL",
+    "municipio": "ALFONDEGUILLA",
+    "nombre": "CASA EJEMPLO UNO",
+    "periodo": "[Anual]",
+    "plazas_totales": "8",
+    "provincia": "CASTELLÓN/CASTELLÓ",
+    "regimen": "NO COMPARTIDA",
+    "signatura": "CV-ARU000831-CS",
+    "telefono": "900000301",
+    "web": "None"
+   },
+   {
+    "_id": 2,
+    "categoria": "CINCO ESTRELLAS",
+    "cod_categoria": "5e",
+    "cod_estado": "A",
+    "cod_modalidad": "ARU",
+    "cod_municipio": "008",
+    "cod_provincia": "03",
+    "cp": "03814",
+    "direccion": "CARRER NOU, 11",
+    "email": "contacto62@ejemplo.test",
+    "especialidad": "CASA DE PUEBLO",
+    "estado": "ACTIVO",
+    "fecha_alta": "03/09/2026",
+    "modalidad": "CASA RURAL",
+    "municipio": "ALCOLEJA",
+    "nombre": "CASA EJEMPLO DOS",
+    "periodo": "[Anual]",
+    "plazas_totales": "12",
+    "provincia": "ALICANTE/ALACANT",
+    "regimen": "NO COMPARTIDA",
+    "signatura": "CV-ARU000525-A",
+    "telefono": "-",
+    "web": null
+   }
+  ],
+  "total": 2
+ }
+}

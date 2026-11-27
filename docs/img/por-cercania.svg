@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" role="img" aria-labelledby="t d">
+  <title id="t">Cómo elige el canal</title>
+  <desc id="d">Un punto en el centro, que eres tú, con dos círculos alrededor. Cerca, con más negocios al lado, toca visita. Más lejos, llamada. Después, carta o mensaje escrito a mano.</desc>
+  <style>
+    :root{--t:rgb(15,14,13);--m:rgb(112,109,102)}
+    @media (prefers-color-scheme:dark){:root{--t:#f0eee7;--m:#a29e94}}
+    .l{fill:none;stroke:var(--t);stroke-width:1.5;stroke-linecap:round}
+    .g{fill:none;stroke:var(--m);stroke-width:1;stroke-dasharray:3 5}
+    .p{fill:var(--t)}
+    .h{font:600 21px system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:var(--t)}
+    .s{font:400 18px system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:var(--m)}
+    .c{font:400 15px system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;fill:var(--t);text-anchor:middle}
+  </style>
+  <circle class="l" cx="130" cy="200" r="120"/>
+  <circle class="l" cx="130" cy="200" r="62"/>
+  <circle class="p" cx="130" cy="200" r="6"/>
+  <text class="c" x="130" y="224">tú</text>
+  <circle class="p" cx="108" cy="170" r="3"/><circle class="p" cx="152" cy="176" r="3"/><circle class="p" cx="160" cy="214" r="3"/><circle class="p" cx="100" cy="212" r="3"/>
+  <circle class="p" cx="60" cy="120" r="3"/><circle class="p" cx="210" cy="150" r="3"/><circle class="p" cx="200" cy="270" r="3"/><circle class="p" cx="50" cy="270" r="3"/>
+  <path class="g" d="M170 160L300 70"/><path class="g" d="M236 236L300 200"/>
+  <path class="g" d="M312 300H540"/>
+  <text class="h" x="312" y="68">Visita</text>
+  <text class="s" x="312" y="92">si está cerca y hay</text>
+  <text class="s" x="312" y="113">más negocios al lado</text>
+  <text class="h" x="312" y="200">Llamada</text>
+  <text class="s" x="312" y="224">si queda más lejos</text>
+  <text class="h" x="312" y="346">Carta o mensaje manual</text>
+  <text class="s" x="312" y="370">después, escrito a mano</text>
+</svg>

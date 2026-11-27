@@ -1,0 +1,9 @@
+User-agent: Twitterbot
+Disallow:
+
+User-agent: *
+Disallow: /logout
+Disallow: /explore/download
+Disallow: /explore/dataset/*/download
+Disallow: /api/
+Disallow: /static/

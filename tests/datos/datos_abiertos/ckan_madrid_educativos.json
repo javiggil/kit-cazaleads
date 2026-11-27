@@ -1,0 +1,138 @@
+{
+ "success": true,
+ "result": {
+  "include_total": true,
+  "resource_id": "RID",
+  "fields": [
+   {
+    "id": "_id",
+    "type": "text"
+   },
+   {
+    "id": "CODIGO",
+    "type": "text"
+   },
+   {
+    "id": "CENTRO",
+    "type": "text"
+   },
+   {
+    "id": "TELEFONO",
+    "type": "text"
+   },
+   {
+    "id": "E_MAIL",
+    "type": "text"
+   },
+   {
+    "id": "MUNICIPIO",
+    "type": "text"
+   }
+  ],
+  "records": [
+   {
+    "_id": 1,
+    "CODIGO": 28000698,
+    "CENTRO": "LICEO EJEMPLO UNO",
+    "COD_TIPO": 73,
+    "TIPO_ABRV": "CPR PRI-SEC",
+    "TIPO_EXT": "CENTRO PRIVADO DE EDUCACIÓN PRIMARIA Y SECUNDARIA",
+    "TITULARIDAD": "PRIVADO",
+    "TITULAR": "TITULAR EJEMPLO, S.L.",
+    "NIF_TITULAR": "B00000001",
+    "NIF_CENTRO": "",
+    "COD_DAT": 1,
+    "DAT": "Madrid-Norte",
+    "CDTPVIA": "CALLE",
+    "DOMICILIO": "del Camino Sur",
+    "NMVIAL": "10-12",
+    "CDPOSTAL": 28109,
+    "CDMUNI": 6,
+    "MUNICIPIO": "Alcobendas",
+    "CDDISTRITO": null,
+    "DISTRITO": "",
+    "TELEFONO": "910000001",
+    "TELEFONO2": "910000001",
+    "TELEFONO3": "0",
+    "TELEFONO4": "910000001",
+    "FAX": "910000001",
+    "WEB": "http://www.ejemplo1.test",
+    "E_MAIL": "contacto40@ejemplo.test",
+    "E_MAIL2": "contacto50@ejemplo.test",
+    "UTM_X": 445505,
+    "UTM_Y": 4484772,
+    "SITUACIÓN": "ALTA",
+    "FECHA CONSTITUCIÓN": "1978-12-12 00:00:00.0"
+   },
+   {
+    "_id": 2,
+    "CODIGO": 28000699,
+    "CENTRO": "COLEGIO EJEMPLO DOS",
+    "COD_TIPO": 73,
+    "TIPO_ABRV": "CPR PRI-SEC",
+    "TIPO_EXT": "CENTRO PRIVADO DE EDUCACIÓN PRIMARIA Y SECUNDARIA",
+    "TITULARIDAD": "PRIVADO",
+    "TITULAR": "TITULAR EJEMPLO, S.L.",
+    "NIF_TITULAR": "A00000002",
+    "NIF_CENTRO": "",
+    "COD_DAT": 1,
+    "DAT": "Madrid-Norte",
+    "CDTPVIA": "CALLE",
+    "DOMICILIO": "del Camino Sur",
+    "NMVIAL": "10-12",
+    "CDPOSTAL": 28100,
+    "CDMUNI": 6,
+    "MUNICIPIO": "Alcobendas",
+    "CDDISTRITO": null,
+    "DISTRITO": "",
+    "TELEFONO": "910000002",
+    "TELEFONO2": "910000002",
+    "TELEFONO3": "0",
+    "TELEFONO4": "910000002",
+    "FAX": "910000002",
+    "WEB": "",
+    "E_MAIL": "contacto41@ejemplo.test",
+    "E_MAIL2": "",
+    "UTM_X": 445605,
+    "UTM_Y": 4484772,
+    "SITUACIÓN": "ALTA",
+    "FECHA CONSTITUCIÓN": "1978-12-12 00:00:00.0"
+   },
+   {
+    "_id": 3,
+    "CODIGO": 28000700,
+    "CENTRO": "ACADEMIA EJEMPLO TRES",
+    "COD_TIPO": 73,
+    "TIPO_ABRV": "CPR PRI-SEC",
+    "TIPO_EXT": "CENTRO PRIVADO DE EDUCACIÓN PRIMARIA Y SECUNDARIA",
+    "TITULARIDAD": "PRIVADO",
+    "TITULAR": "PERSONA EJEMPLO CINCO",
+    "NIF_TITULAR": "12345678Z",
+    "NIF_CENTRO": "",
+    "COD_DAT": 1,
+    "DAT": "Madrid-Norte",
+    "CDTPVIA": "CALLE",
+    "DOMICILIO": "del Camino Sur",
+    "NMVIAL": "10-12",
+    "CDPOSTAL": 28001,
+    "CDMUNI": 6,
+    "MUNICIPIO": "Madrid",
+    "CDDISTRITO": null,
+    "DISTRITO": "",
+    "TELEFONO": "910000003",
+    "TELEFONO2": "910000003",
+    "TELEFONO3": "0",
+    "TELEFONO4": "910000003",
+    "FAX": "910000003",
+    "WEB": "",
+    "E_MAIL": "contacto42@ejemplo.test",
+    "E_MAIL2": "",
+    "UTM_X": 445705,
+    "UTM_Y": 4484772,
+    "SITUACIÓN": "ALTA",
+    "FECHA CONSTITUCIÓN": "1978-12-12 00:00:00.0"
+   }
+  ],
+  "total": 3
+ }
+}

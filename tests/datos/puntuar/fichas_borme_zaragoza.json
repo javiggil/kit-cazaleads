@@ -1,0 +1,798 @@
+[
+ {
+  "id": "cz_2cf0b7eea0",
+  "nombre": "TRAINING ZONE ALIERTA SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "TRAINING ZONE ALIERTA SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "AVDA CESAREO ALIERTA 23 - LOCAL 3 (IZDA) (ZARAGOZA)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_46_dias",
+    "valor": "46",
+    "peso": 4,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-10-07",
+    "caduca": "2026-12-06"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "TRAINING ZONE ALIERTA SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "TRAINING ZONE ALIERTA SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "AVDA CESAREO ALIERTA 23 - LOCAL 3 (IZDA) (ZARAGOZA)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523305"
+  ],
+  "parecido": 50,
+  "parecido_razones": [
+   "Es del mismo municipio que tus clientes.",
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 22.2,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ },
+ {
+  "id": "cz_b435499c06",
+  "nombre": "PALETS 2736 SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Pedrola",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "PALETS 2736 SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "C/ MAESTRO BERICAT 1 (PEDROLA)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_17_dias",
+    "valor": "17",
+    "peso": 9,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-11-05",
+    "caduca": "2027-01-04"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "PALETS 2736 SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "PALETS 2736 SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "C/ MAESTRO BERICAT 1 (PEDROLA)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523319"
+  ],
+  "parecido": 28,
+  "parecido_razones": [
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 0.0,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ },
+ {
+  "id": "cz_bc7f8af698",
+  "nombre": "ASIA SNACK 2026 ZGZ SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "ASIA SNACK 2026 ZGZ SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "PASEO FERNANDO EL CATOLICO 27 - LOCAL 1 (ZARAGOZA)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_51_dias",
+    "valor": "51",
+    "peso": 3,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-10-02",
+    "caduca": "2026-12-01"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "ASIA SNACK 2026 ZGZ SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "ASIA SNACK 2026 ZGZ SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "PASEO FERNANDO EL CATOLICO 27 - LOCAL 1 (ZARAGOZA)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523294"
+  ],
+  "parecido": 50,
+  "parecido_razones": [
+   "Es del mismo municipio que tus clientes.",
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 22.2,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ },
+ {
+  "id": "cz_f47e58adcf",
+  "nombre": "INDIE WATCH ZARAGOZA SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "INDIE WATCH ZARAGOZA SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "C/ DON JAIME I 44 - LOCAL IZQUIERDA (ZARAGOZA)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_58_dias",
+    "valor": "58",
+    "peso": 1,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-09-25",
+    "caduca": "2026-11-24"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "INDIE WATCH ZARAGOZA SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "INDIE WATCH ZARAGOZA SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "C/ DON JAIME I 44 - LOCAL IZQUIERDA (ZARAGOZA)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523313"
+  ],
+  "parecido": 50,
+  "parecido_razones": [
+   "Es del mismo municipio que tus clientes.",
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 22.2,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ },
+ {
+  "id": "cz_f5da337046",
+  "nombre": "VITALNANO SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Zaragoza",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "VITALNANO SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "PASEO CONSTITUCION 8 LOCAL IZ (ZARAGOZA)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_9_dias",
+    "valor": "9",
+    "peso": 9,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-11-13",
+    "caduca": "2027-01-12"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "VITALNANO SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "VITALNANO SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "PASEO CONSTITUCION 8 LOCAL IZ (ZARAGOZA)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523337"
+  ],
+  "parecido": 50,
+  "parecido_razones": [
+   "Es del mismo municipio que tus clientes.",
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 22.2,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ },
+ {
+  "id": "cz_f92dd13020",
+  "nombre": "IMACRO AI SOCIEDAD LIMITADA",
+  "alias": [],
+  "categoria": "sociedad_recien_constituida",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "Tauste",
+  "provincia": "Zaragoza",
+  "pais": "ES",
+  "lat": null,
+  "lon": null,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "IMACRO AI SOCIEDAD LIMITADA",
+  "cif": "",
+  "direccion_social": "POLIG INDUSTRIAL LAS ROZAS, PARCELA IV -9 (TAUSTE)",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "constituida_hace_30_dias",
+    "valor": "30",
+    "peso": 9,
+    "evidencia_url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+    "fuente": "borme",
+    "fecha": "2026-10-23",
+    "caduca": "2026-12-22"
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "borme"
+  ],
+  "procedencia": {
+   "nombre": [
+    {
+     "valor": "IMACRO AI SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "razon_social": [
+    {
+     "valor": "IMACRO AI SOCIEDAD LIMITADA",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ],
+   "categoria": [
+    {
+     "valor": "sociedad_recien_constituida",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.5
+    }
+   ],
+   "direccion_social": [
+    {
+     "valor": "POLIG INDUSTRIAL LAS ROZAS, PARCELA IV -9 (TAUSTE)",
+     "fuente": "borme",
+     "url": "https://www.boe.es/diario_borme/txt.php?id=BORME-A-2026-222-50",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.95
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.7,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0,
+   "identidad": 1.0,
+   "datos": 0.075,
+   "contacto": 0.0,
+   "ficha": 0.052
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": null,
+  "min_andando": null,
+  "puntuacion": null,
+  "canal": "",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "ids_fuente": [
+   "borme/BORME-A-2026-222-50:523267"
+  ],
+  "parecido": 28,
+  "parecido_razones": [
+   "No tiene web, como tus clientes.",
+   "Tiene una ficha de tamaño parecido."
+  ],
+  "parecido_desglose": {
+   "categoria": 0.0,
+   "zona": 0.0,
+   "horario": 0.0,
+   "tamano": 5.6,
+   "whatsapp": 7.4,
+   "web": 14.8
+  },
+  "razones": []
+ }
+]

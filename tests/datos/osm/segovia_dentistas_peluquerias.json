@@ -1,0 +1,102 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-11-22T12:04:35Z",
+  "timestamp_areas_base": "2026-11-22T04:50:28Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 5588042622,
+   "lat": 40.9501766,
+   "lon": -4.1189945,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Dr. Persona Uno"
+   }
+  },
+  {
+   "type": "node",
+   "id": 9558236974,
+   "lat": 40.9425205,
+   "lon": -4.1193381,
+   "tags": {
+    "amenity": "dentist",
+    "check_date": "2024-07-24",
+    "healthcare": "dentist",
+    "name": "Clínica dental Castilla y León"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11866685360,
+   "lat": 40.9218358,
+   "lon": -4.1126342,
+   "tags": {
+    "female": "yes",
+    "male": "yes",
+    "name": "Ébanni",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11873779706,
+   "lat": 40.9465556,
+   "lon": -4.1179295,
+   "tags": {
+    "female": "yes",
+    "male": "yes",
+    "name": "Persona @ Peluquería Tres",
+    "shop": "hairdresser"
+   }
+  },
+  {
+   "type": "node",
+   "id": 11874579348,
+   "lat": 40.94532,
+   "lon": -4.1189562,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Sanitas"
+   }
+  },
+  {
+   "type": "node",
+   "id": 12641399765,
+   "lat": 40.945917,
+   "lon": -4.1046258,
+   "tags": {
+    "amenity": "dentist",
+    "healthcare": "dentist",
+    "name": "Dentista Dr. Persona Dos"
+   }
+  },
+  {
+   "type": "node",
+   "id": 14352126301,
+   "lat": 40.9406622,
+   "lon": -4.1157333,
+   "tags": {
+    "addr:city": "Segovia",
+    "addr:housenumber": "54",
+    "addr:postcode": "40002",
+    "addr:street": "Calle Ejemplo",
+    "alt_name": "Clínica Doctor Ejemplo",
+    "amenity": "dentist",
+    "email": "info@clinicaejemplo.example",
+    "healthcare": "dentist",
+    "healthcare:speciality": "orthodontics;endodontics;periodoncia;dental_oral_maxillo_facial_surgery",
+    "name": "Clínica Dental Ejemplo CROM",
+    "opening_hours": "Lu-Vi 09:30-19:00",
+    "phone": "+34 921 00 00 00",
+    "website": "https://clinicaejemplo.example/",
+    "wheelchair": "yes"
+   }
+  }
+ ]
+}

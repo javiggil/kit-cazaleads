@@ -1,0 +1,5 @@
+﻿title,category,address,phone,website,email,instagram,atributos,rating,reviews
+Peluquería Ejemplo Cinco,Peluquería,Calle Sol 3 Zaragoza,976 00 00 11,https://ejemplo5.es,CONTACTO@Ejemplo5.es,https://instagram.com/ejemplo5,"{""zona"": ""centro""}",4.5,120
+Bar Ejemplo Seis,Bar,Calle Luna 7 Zaragoza,976 00 00 12,,no es un email,,{roto,4.1,30
+Gimnasio Ejemplo Siete,Gimnasio,Paseo Prueba 2 Zaragoza,+34 976 00 00 13,https://ejemplo7.es,,,,4.8,300
+Solo dos columnas,Otra

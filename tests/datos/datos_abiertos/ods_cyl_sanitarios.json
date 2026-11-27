@@ -1,0 +1,41 @@
+{
+ "total_count": 2,
+ "results": [
+  {
+   "nombre_del_centro": "CLÍNICA DENTAL EJEMPLO",
+   "no_de_registro": "40-C2-0001",
+   "direccion": "CL. EJEMPLO 56",
+   "codigo_postal": "40005",
+   "localidad": "SEGOVIA",
+   "provincia": "SEGOVIA",
+   "telefono": 900000201,
+   "fax": "0",
+   "tipo_de_centro": "ESPECIALIZADOS: CLINICAS DENTALES",
+   "finalidad_asistencial": "ODONTOLOGIA",
+   "titularidad": "EJEMPLO APELLIDO, PERSONA",
+   "dependencia_funcional": "PRIVADOS",
+   "posicion": {
+    "lon": -4.1144778,
+    "lat": 40.9410478
+   }
+  },
+  {
+   "nombre_del_centro": "CENTRO DE SALUD EJEMPLO",
+   "no_de_registro": "40-C1-0002",
+   "direccion": "AV. EJEMPLO 2",
+   "codigo_postal": "40002",
+   "localidad": "SEGOVIA",
+   "provincia": "SEGOVIA",
+   "telefono": 921000202,
+   "fax": "0",
+   "tipo_de_centro": "CENTROS DE ATENCION PRIMARIA: CENTROS DE SALUD",
+   "finalidad_asistencial": "ATENCION PRIMARIA",
+   "titularidad": "SACYL",
+   "dependencia_funcional": "PÚBLICOS",
+   "posicion": {
+    "lon": -4.12,
+    "lat": 40.95
+   }
+  }
+ ]
+}

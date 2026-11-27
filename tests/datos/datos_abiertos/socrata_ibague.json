@@ -1,0 +1,28 @@
+[
+ {
+  "matricula": "100838",
+  "organizacion": "PERSONA NATURAL",
+  "estado_de_la_matricula": "MATRICULA ACTIVA",
+  "razon_social": "PERSONA EJEMPLO TRES",
+  "fecha_renovacion": "20250328",
+  "direccion_comercial": "MZ H CA 8",
+  "municipio_comercial": "73001 - IBAGUE",
+  "email_comercial": "contacto11@ejemplo.test",
+  "ciiu_1": "S9602 ** Peluqueria y otros tratamientos de belleza",
+  "actividad": "SALON DE BELLEZA",
+  "tama_o_empresa": "MICRO EMPRESA"
+ },
+ {
+  "matricula": "100839",
+  "organizacion": "SOCIEDAD LIMITADA",
+  "estado_de_la_matricula": "MATRICULA ACTIVA",
+  "razon_social": "NEGOCIO EJEMPLO SAS",
+  "fecha_renovacion": "20250328",
+  "direccion_comercial": "MZ H CA 8",
+  "municipio_comercial": "73001 - IBAGUE",
+  "email_comercial": "contacto12@ejemplo.test",
+  "ciiu_1": "S9602 ** Peluqueria y otros tratamientos de belleza",
+  "actividad": "SALON DE BELLEZA",
+  "tama_o_empresa": "NO APLICA"
+ }
+]

@@ -1,0 +1,32 @@
+[
+ {
+  "idequipament": "2577525",
+  "nom": "Escola Francesc Platón i Sartí",
+  "categoria": "Educació. Formació|Educació infantil de 2n cicle (EINF2C)|| Educació. Formació|Educació primària (EPRI)||",
+  "via": "c. Salvador Espriu, 3",
+  "cpostal": "8630",
+  "poblacio": "Abrera",
+  "comarca": "Baix Llobregat",
+  "telefon1": "900000011",
+  "telefon2": "900000012",
+  "email": "contacto3@ejemplo.test",
+  "longitud": "1.900965",
+  "latitud": "41.515082",
+  "data_modificacio": "2026-11-22T02:12:11.000Z"
+ },
+ {
+  "idequipament": "2577526",
+  "nom": "Escola Fabra",
+  "categoria": "Educació. Formació|Educació infantil de 2n cicle (EINF2C)|| Educació. Formació|Educació primària (EPRI)||",
+  "via": "av. del Bosquet, 1",
+  "cpostal": "8328",
+  "poblacio": "Alella",
+  "comarca": "Maresme",
+  "telefon1": "900000013",
+  "telefon2": "900000014",
+  "email": "contacto4@ejemplo.test",
+  "longitud": "2.297972",
+  "latitud": "41.49443",
+  "data_modificacio": "2026-11-22T02:12:11.000Z"
+ }
+]

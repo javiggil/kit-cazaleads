@@ -1,0 +1,204 @@
+{
+ "_embedded": {
+  "enheter": [
+   {
+    "aktivitet": [
+     "Frisør. Salg av kosmetikkprodukter og utstyr."
+    ],
+    "epostadresse": "kontakt@example.no",
+    "erIKonsern": false,
+    "forretningsadresse": {
+     "adresse": [
+      "Lindebergveien 47B"
+     ],
+     "kommune": "OSLO",
+     "kommunenummer": "0301",
+     "land": "Norge",
+     "landkode": "NO",
+     "postnummer": "1069",
+     "poststed": "OSLO"
+    },
+    "fravalgRevisjonBeslutningsDato": "2020-08-12",
+    "fravalgRevisjonDato": "2020-08-20",
+    "harRegistrertAntallAnsatte": false,
+    "historiskeNavn": [],
+    "hjemmeside": "www.example.no",
+    "institusjonellSektorkode": {
+     "beskrivelse": "Private aksjeselskaper mv.",
+     "kode": "2100"
+    },
+    "kapital": {
+     "antallAksjer": 100,
+     "belop": 30000.0,
+     "innfortDato": "2020-08-20",
+     "type": "Aksjekapital",
+     "valuta": "NOK"
+    },
+    "konkurs": false,
+    "maalform": "Bokmål",
+    "mobil": "90 00 00 01",
+    "naeringskode1": {
+     "beskrivelse": "Frisering og barbering",
+     "kode": "96.210"
+    },
+    "navn": "EJEMPLO FRISOR AS",
+    "organisasjonsform": {
+     "_links": {
+      "self": {
+       "href": "https://data.brreg.no/enhetsregisteret/api/organisasjonsformer/AS"
+      }
+     },
+     "beskrivelse": "Aksjeselskap",
+     "kode": "AS"
+    },
+    "organisasjonsnummer": "925509620",
+    "paategninger": [],
+    "registreringsdatoEnhetsregisteret": "2020-08-20",
+    "registreringsdatoForetaksregisteret": "2020-08-20",
+    "registrertIForetaksregisteret": true,
+    "registrertIFrivillighetsregisteret": false,
+    "registrertIMvaregisteret": false,
+    "registrertIPartiregisteret": false,
+    "registrertIStiftelsesregisteret": false,
+    "respons_klasse": "Enhet",
+    "sisteInnsendteAarsregnskap": "2025",
+    "stiftelsesdato": "2020-08-12",
+    "telefon": "22 00 00 01",
+    "underAvvikling": false,
+    "underTvangsavviklingEllerTvangsopplosning": false,
+    "vedtektsdato": "2020-08-12"
+   },
+   {
+    "aktivitet": [
+     "Frisør"
+    ],
+    "antallAnsatte": 7,
+    "erIKonsern": false,
+    "forretningsadresse": {
+     "adresse": [
+      "Oscars gate 35"
+     ],
+     "kommune": "OSLO",
+     "kommunenummer": "0301",
+     "land": "Norge",
+     "landkode": "NO",
+     "postnummer": "0258",
+     "poststed": "OSLO"
+    },
+    "fravalgRevisjonDato": "2014-12-01",
+    "harRegistrertAntallAnsatte": true,
+    "historiskeNavn": [
+     {
+      "fraDato": "2011-12-20 20:58:45",
+      "navn": "ALEX CREATIVE TEAM AS",
+      "tilDato": "2013-01-07 20:13:53"
+     }
+    ],
+    "institusjonellSektorkode": {
+     "beskrivelse": "Private aksjeselskaper mv.",
+     "kode": "2100"
+    },
+    "kapital": {
+     "antallAksjer": 3000,
+     "belop": 300000.0,
+     "innfortDato": "2012-01-24",
+     "type": "Aksjekapital",
+     "valuta": "NOK"
+    },
+    "konkurs": false,
+    "maalform": "Bokmål",
+    "naeringskode1": {
+     "beskrivelse": "Frisering og barbering",
+     "kode": "96.210"
+    },
+    "navn": "SEGUNDO FRISOR AS",
+    "organisasjonsform": {
+     "_links": {
+      "self": {
+       "href": "https://data.brreg.no/enhetsregisteret/api/organisasjonsformer/AS"
+      }
+     },
+     "beskrivelse": "Aksjeselskap",
+     "kode": "AS"
+    },
+    "organisasjonsnummer": "997745051",
+    "paategninger": [],
+    "registreringsdatoAntallAnsatteEnhetsregisteret": "2025-11-12",
+    "registreringsdatoAntallAnsatteNAVAaregisteret": "2025-11-10",
+    "registreringsdatoEnhetsregisteret": "2011-12-20",
+    "registreringsdatoForetaksregisteret": "2011-12-20",
+    "registreringsdatoMerverdiavgiftsregisteret": "2012-03-01",
+    "registreringsdatoMerverdiavgiftsregisteretEnhetsregisteret": "2012-05-23",
+    "registrertIForetaksregisteret": true,
+    "registrertIFrivillighetsregisteret": false,
+    "registrertIMvaregisteret": true,
+    "registrertIPartiregisteret": false,
+    "registrertIStiftelsesregisteret": false,
+    "respons_klasse": "Enhet",
+    "sisteInnsendteAarsregnskap": "2025",
+    "stiftelsesdato": "2011-12-08",
+    "underAvvikling": false,
+    "underTvangsavviklingEllerTvangsopplosning": false,
+    "vedtektsdato": "2012-12-09"
+   },
+   {
+    "aktivitet": [
+     "Frisering."
+    ],
+    "epostadresse": "persona@example.no",
+    "erIKonsern": false,
+    "forretningsadresse": {
+     "adresse": [
+      "Rosenholmveien 7"
+     ],
+     "kommune": "OSLO",
+     "kommunenummer": "0301",
+     "land": "Norge",
+     "landkode": "NO",
+     "postnummer": "1255",
+     "poststed": "OSLO"
+    },
+    "harRegistrertAntallAnsatte": false,
+    "historiskeNavn": [],
+    "institusjonellSektorkode": {
+     "beskrivelse": "Personlig næringsdrivende",
+     "kode": "8200"
+    },
+    "konkurs": false,
+    "maalform": "Bokmål",
+    "mobil": "90 00 00 02",
+    "naeringskode1": {
+     "beskrivelse": "Frisering og barbering",
+     "kode": "96.210"
+    },
+    "navn": "PRUEBA PERSONA ENK",
+    "organisasjonsform": {
+     "_links": {
+      "self": {
+       "href": "https://data.brreg.no/enhetsregisteret/api/organisasjonsformer/ENK"
+      }
+     },
+     "beskrivelse": "Enkeltpersonforetak",
+     "kode": "ENK"
+    },
+    "organisasjonsnummer": "936453228",
+    "paategninger": [],
+    "registreringsdatoEnhetsregisteret": "2025-10-29",
+    "registrertIForetaksregisteret": false,
+    "registrertIFrivillighetsregisteret": false,
+    "registrertIMvaregisteret": false,
+    "registrertIPartiregisteret": false,
+    "registrertIStiftelsesregisteret": false,
+    "respons_klasse": "Enhet",
+    "underAvvikling": false,
+    "underTvangsavviklingEllerTvangsopplosning": false
+   }
+  ]
+ },
+ "page": {
+  "size": 100,
+  "totalElements": 3,
+  "totalPages": 1,
+  "number": 0
+ }
+}

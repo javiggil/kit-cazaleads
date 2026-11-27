@@ -1,0 +1,80 @@
+{
+ "org-a": {
+  "login": "org-a",
+  "name": "Organizacion A",
+  "description": "Descripcion de ejemplo",
+  "blog": "https://org-a.example.org",
+  "email": "contacto@org-a.example.org",
+  "location": "Online, Madrid, Miami, Santiago de Chile and Caracas.",
+  "created_at": "2016-01-08T09:16:02Z",
+  "public_repos": 50000,
+  "followers": 3861,
+  "html_url": "https://github.com/org-a",
+  "type": "Organization",
+  "twitter_username": null
+ },
+ "org-b": {
+  "login": "org-b",
+  "name": "Organizacion B",
+  "description": "Descripcion de ejemplo",
+  "blog": "https://org-b.example.org",
+  "email": "contacto@org-b.example.org",
+  "location": "Madrid",
+  "created_at": "2017-07-14T14:16:51Z",
+  "public_repos": 37,
+  "followers": 3110,
+  "html_url": "https://github.com/org-b",
+  "type": "Organization",
+  "twitter_username": null
+ },
+ "org-c": {
+  "login": "org-c",
+  "name": "Organizacion C",
+  "description": "Descripcion de ejemplo",
+  "blog": "https://org-c.example.org",
+  "email": "contacto@org-c.example.org",
+  "location": "Madrid, Spain",
+  "created_at": "2015-02-11T13:17:33Z",
+  "public_repos": 64,
+  "followers": 395,
+  "html_url": "https://github.com/org-c",
+  "type": "Organization",
+  "twitter_username": null
+ },
+ "org-d": {
+  "login": "org-d",
+  "name": "Organizacion D",
+  "description": "Descripcion de ejemplo",
+  "blog": "https://org-d.example.org",
+  "email": null,
+  "location": "Madrid",
+  "created_at": "2018-12-11T22:05:42Z",
+  "public_repos": 24,
+  "followers": 377,
+  "html_url": "https://github.com/org-d",
+  "type": "Organization",
+  "twitter_username": null
+ },
+ "org-nueva": {
+  "login": "org-nueva",
+  "name": "Organizacion Nueva",
+  "blog": "https://nueva.example.org",
+  "email": null,
+  "location": "Madrid",
+  "created_at": "2026-06-01T10:00:00Z",
+  "public_repos": 9,
+  "followers": 2,
+  "html_url": "https://github.com/org-nueva",
+  "type": "Organization"
+ },
+ "org-sin-contacto": {
+  "login": "org-sin-contacto",
+  "name": "Sin contacto",
+  "blog": "https://github.com/org-sin-contacto",
+  "email": "",
+  "location": "Madrid",
+  "created_at": "2019-01-01T00:00:00Z",
+  "public_repos": 5,
+  "html_url": "https://github.com/org-sin-contacto"
+ }
+}

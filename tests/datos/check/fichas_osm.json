@@ -1,0 +1,231 @@
+[
+ {
+  "id": "cz_54e25a6a69",
+  "nombre": "Mawey",
+  "alias": [],
+  "categoria": "Restaurantes",
+  "horario": "",
+  "direccion": "Calle de Olid 6",
+  "cp": "",
+  "municipio": "",
+  "provincia": "",
+  "pais": "ES",
+  "lat": 40.4317789,
+  "lon": -3.702372,
+  "telefono": "",
+  "telefono_tipo": "",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "direccion_social": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [
+   {
+    "senal": "sin_web",
+    "valor": "solo ficha de mapas",
+    "peso": 8,
+    "evidencia_url": "https://www.openstreetmap.org/node/1000",
+    "fuente": "osm",
+    "fecha": "2026-11-22",
+    "caduca": ""
+   }
+  ],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {
+   "direccion": [
+    {
+     "valor": "Calle de Olid 6",
+     "fuente": "osm",
+     "url": "https://www.openstreetmap.org/node/1000",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.8
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.0,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 0.26,
+  "min_andando": 3,
+  "puntuacion": 82,
+  "razones": [
+   "Sin web propia",
+   "Está a 3 minutos andando"
+  ],
+  "canal": "visita",
+  "canal_motivo": "A 3 minutos andando y hay 4 leads a menos de 2 km.",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "franja_recomendada": "Visita entre las 11:00 y las 12:30 (inferencia, sin comprobar)",
+  "frase_apertura": "Os busqué en Google y no encontré web propia."
+ },
+ {
+  "id": "cz_9dc34f2318",
+  "nombre": "Nájera",
+  "alias": [],
+  "categoria": "Restaurantes",
+  "horario": "",
+  "direccion": "Calle de Guzmán el Bueno 55",
+  "cp": "",
+  "municipio": "",
+  "provincia": "",
+  "pais": "ES",
+  "lat": 40.4349308,
+  "lon": -3.7133349,
+  "telefono": "+34910000003",
+  "telefono_tipo": "fijo",
+  "telefonos": [
+   "+34910000003"
+  ],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "direccion_social": "",
+  "es_persona_fisica": false,
+  "decisor": {
+   "nombre": "Persona Uno",
+   "cargo": "Gerencia",
+   "url": "",
+   "fuente": "borme"
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {
+   "telefono": [
+    {
+     "valor": "+34910000003",
+     "fuente": "osm",
+     "url": "https://www.openstreetmap.org/node/1002",
+     "fecha": "2026-11-22",
+     "metodo": "api",
+     "confianza": 0.8
+    }
+   ]
+  },
+  "confianza": {
+   "existencia": 0.0,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 1.5,
+  "min_andando": 25,
+  "puntuacion": 71,
+  "razones": [
+   "Teléfono directo"
+  ],
+  "canal": "llamada",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [
+   "Mira la Lista Robinson antes de llamar."
+  ],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "franja_recomendada": "Llama entre 10:00-11:30 o 14:00-16:00"
+ },
+ {
+  "id": "cz_c66f9b85e6",
+  "nombre": "La Meka de la Baguette",
+  "alias": [],
+  "categoria": "Restaurantes",
+  "horario": "",
+  "direccion": "",
+  "cp": "",
+  "municipio": "",
+  "provincia": "",
+  "pais": "ES",
+  "lat": 40.4461758,
+  "lon": -3.6955109,
+  "telefono": "+34600000004",
+  "telefono_tipo": "movil",
+  "telefonos": [],
+  "email": "",
+  "email_estado": "",
+  "emails": [],
+  "web": "",
+  "dominio": "",
+  "whatsapp": "",
+  "redes": {},
+  "razon_social": "",
+  "cif": "",
+  "direccion_social": "",
+  "es_persona_fisica": null,
+  "decisor": {
+   "nombre": "",
+   "cargo": "",
+   "url": "",
+   "fuente": ""
+  },
+  "senales": [],
+  "auditoria_web": {},
+  "fuentes": [
+   "osm"
+  ],
+  "procedencia": {},
+  "confianza": {
+   "existencia": 0.0,
+   "telefono": 0.0,
+   "email": 0.0,
+   "web": 0.0
+  },
+  "enlace": "",
+  "posible_hermana": [],
+  "distancia_km": 1.54,
+  "min_andando": 19,
+  "puntuacion": 71,
+  "razones": [],
+  "canal": "llamada",
+  "canal_motivo": "",
+  "canales_alternativos": [],
+  "avisos_legales": [],
+  "no_contactar": false,
+  "no_contactar_motivo": "",
+  "fecha_alta": "2026-11-22",
+  "fecha_actualizacion": "2026-11-22",
+  "estado_ficha": "activa",
+  "franja_recomendada": "Llama entre 9:00-10:00",
+  "frase_apertura": "Vi que acabáis de abrir en la calle."
+ }
+]

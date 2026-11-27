@@ -1,0 +1,92 @@
+{
+ "total_count": 3,
+ "results": [
+  {
+   "n_reg_act": "SE1198A47731",
+   "titular": "PERSONA EJEMPLO",
+   "nombre_comercial": "FARMACIA EJEMPLO UNO",
+   "direccion": "PLAZA EJEMPLO, 4",
+   "c_p": "40006",
+   "poblacion": "SEGOVIA",
+   "municipio": "SEGOVIA",
+   "provincia": "SEGOVIA",
+   "cod_prov": 40,
+   "cod_mun": 40194,
+   "cod_poblacion": "401940001",
+   "c_n_a_e": "4773 COMERCIO AL POR MENOR DE PRODUCTOS FARMACÉUTICOS EN ESTABLECIMIENTOS ESPECIALIZADOS",
+   "sector_comercial": "FARMACIAS Y ÓPTICAS",
+   "telefono": "921000001",
+   "movil": null,
+   "email": "contacto31@ejemplo.test",
+   "web": null,
+   "localizacion": {
+    "lon": -4.1205,
+    "lat": 40.9503
+   },
+   "habitantes": 51000,
+   "fecha_ultima_modificacion": "2025-10-16",
+   "observaciones": null,
+   "categoria": "CT-1",
+   "abreviatura_provincia": "SE",
+   "dato_revisado": "Si"
+  },
+  {
+   "n_reg_act": "SE1198A47732",
+   "titular": "PERSONA EJEMPLO",
+   "nombre_comercial": "FARMACIA EJEMPLO DOS",
+   "direccion": "PLAZA EJEMPLO, 4",
+   "c_p": "40006",
+   "poblacion": "SEGOVIA",
+   "municipio": "SEGOVIA",
+   "provincia": "SEGOVIA",
+   "cod_prov": 40,
+   "cod_mun": 40194,
+   "cod_poblacion": "401940001",
+   "c_n_a_e": "4773 COMERCIO AL POR MENOR DE PRODUCTOS FARMACÉUTICOS EN ESTABLECIMIENTOS ESPECIALIZADOS",
+   "sector_comercial": "FARMACIAS Y ÓPTICAS",
+   "telefono": null,
+   "movil": "600000003",
+   "email": null,
+   "web": "www.farmacia-dos.test",
+   "localizacion": {
+    "lon": -4.11,
+    "lat": 40.9412
+   },
+   "habitantes": 51000,
+   "fecha_ultima_modificacion": "2025-10-16",
+   "observaciones": null,
+   "categoria": "CT-1",
+   "abreviatura_provincia": "SE",
+   "dato_revisado": "Si"
+  },
+  {
+   "n_reg_act": "SE1127A47111",
+   "titular": "PERSONA EJEMPLO",
+   "nombre_comercial": "PARCHÍS EJEMPLO",
+   "direccion": "PLAZA EJEMPLO, 4",
+   "c_p": "40006",
+   "poblacion": "SAN CRISTÓBAL DE SEGOVIA",
+   "municipio": "SAN CRISTÓBAL DE SEGOVIA",
+   "provincia": "SEGOVIA",
+   "cod_prov": 40,
+   "cod_mun": 40194,
+   "cod_poblacion": "401940001",
+   "c_n_a_e": "4773 COMERCIO AL POR MENOR DE PRODUCTOS FARMACÉUTICOS EN ESTABLECIMIENTOS ESPECIALIZADOS",
+   "sector_comercial": "BAZARES Y OTROS ESTABLECIMIENTOS",
+   "telefono": null,
+   "movil": "600000004",
+   "email": null,
+   "web": null,
+   "localizacion": {
+    "lon": -4.0801,
+    "lat": 40.9511
+   },
+   "habitantes": 51000,
+   "fecha_ultima_modificacion": "2025-10-16",
+   "observaciones": null,
+   "categoria": "CT-1",
+   "abreviatura_provincia": "SE",
+   "dato_revisado": "Si"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "success": true,
+ "result": {
+  "include_total": true,
+  "resource_id": "RID",
+  "fields": [
+   {
+    "id": "_id",
+    "type": "text"
+   },
+   {
+    "id": "company_num",
+    "type": "text"
+   },
+   {
+    "id": "company_name",
+    "type": "text"
+   },
+   {
+    "id": "company_status",
+    "type": "text"
+   },
+   {
+    "id": "company_address_1",
+    "type": "text"
+   },
+   {
+    "id": "eircode",
+    "type": "text"
+   }
+  ],
+  "records": [
+   {
+    "_id": 1,
+    "company_num": 470210,
+    "company_name": "EJEMPLO BAKERY LIMITED",
+    "company_status_code": 1151,
+    "company_status": "Normal ",
+    "company_type_code": 1153,
+    "company_type": "LTD - Private Company Limited by Shares",
+    "company_reg_date": "2009-04-27T00:00:00",
+    "last_ar_date": "2026-07-31T00:00:00",
+    "company_address_1": "UNIT 9",
+    "company_address_2": "MAIN STREET",
+    "company_address_3": "SANDHILLS SHOPPING CENTRE HACKETSTOWN ROAD CARLOW",
+    "company_address_4": "CO. CARLOW,CARLOW",
+    "comp_dissolved_date": null,
+    "nard": "2027-07-31T00:00:00",
+    "last_accounts_date": "2025-10-31T00:00:00",
+    "company_status_date": null,
+    "nace_v2_code": null,
+    "eircode": "R93X000",
+    "company_name_eff_date": "2009-04-27T00:00:00",
+    "company_type_eff_date": "2009-04-27T00:00:00",
+    "princ_object_code": "15.81",
+    "rank": 0.07
+   },
+   {
+    "_id": 2,
+    "company_num": 470211,
+    "company_name": "OTRO BAKERY LIMITED",
+    "company_status_code": 1151,
+    "company_status": "Normal ",
+    "company_type_code": 1153,
+    "company_type": "LTD - Private Company Limited by Shares",
+    "company_reg_date": "2015-01-12T00:00:00",
+    "last_ar_date": "2026-07-31T00:00:00",
+    "company_address_1": "THE SQUARE",
+    "company_address_2": "",
+    "company_address_3": "GALWAY",
+    "company_address_4": "CO. GALWAY,GALWAY",
+    "comp_dissolved_date": null,
+    "nard": "2027-07-31T00:00:00",
+    "last_accounts_date": "2025-10-31T00:00:00",
+    "company_status_date": null,
+    "nace_v2_code": "10.71",
+    "eircode": null,
+    "company_name_eff_date": "2015-01-12T00:00:00",
+    "company_type_eff_date": "2015-01-12T00:00:00",
+    "princ_object_code": "15.81",
+    "rank": 0.07
+   },
+   {
+    "_id": 3,
+    "company_num": 470212,
+    "company_name": "TERCER BAKERY LIMITED",
+    "company_status_code": 1151,
+    "company_status": "Normal ",
+    "company_type_code": 1153,
+    "company_type": "LTD - Private Company Limited by Shares",
+    "company_reg_date": "2019-06-03T00:00:00",
+    "last_ar_date": "2026-07-31T00:00:00",
+    "company_address_1": "HIGH STREET",
+    "company_address_2": "",
+    "company_address_3": "KILKENNY",
+    "company_address_4": "CO. KILKENNY,KILKENNY",
+    "comp_dissolved_date": null,
+    "nard": "2027-07-31T00:00:00",
+    "last_accounts_date": "2025-10-31T00:00:00",
+    "company_status_date": null,
+    "nace_v2_code": null,
+    "eircode": null,
+    "company_name_eff_date": "2019-06-03T00:00:00",
+    "company_type_eff_date": "2019-06-03T00:00:00",
+    "princ_object_code": "15.81",
+    "rank": 0.07
+   }
+  ],
+  "total": 3
+ }
+}

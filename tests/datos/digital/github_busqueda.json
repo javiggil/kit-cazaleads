@@ -1,0 +1,30 @@
+{
+ "total_count": 549,
+ "incomplete_results": false,
+ "items": [
+  {
+   "login": "org-a",
+   "id": 1,
+   "type": "Organization",
+   "html_url": "https://github.com/org-a"
+  },
+  {
+   "login": "org-b",
+   "id": 2,
+   "type": "Organization",
+   "html_url": "https://github.com/org-b"
+  },
+  {
+   "login": "org-c",
+   "id": 3,
+   "type": "Organization",
+   "html_url": "https://github.com/org-c"
+  },
+  {
+   "login": "org-d",
+   "id": 4,
+   "type": "Organization",
+   "html_url": "https://github.com/org-d"
+  }
+ ]
+}

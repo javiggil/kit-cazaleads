@@ -1,0 +1,23 @@
+{
+ "success": true,
+ "result": {
+  "name": "200085-0-censo-locales",
+  "resources": [
+   {
+    "name": "200085-0-censo-locales",
+    "format": "JSON",
+    "url": "https://datos.madrid.es/dataset/200085-0-censo-locales/resource/200085-0-censo-locales/download/200085-0-censo-locales_2_20261122_063058.json"
+   },
+   {
+    "name": "200085-1-censo-locales",
+    "format": "CSV",
+    "url": "https://datos.madrid.es/dataset/200085-0-censo-locales/resource/200085-1-censo-locales/download/200085-0-censo-locales_2_20261122_063058.csv"
+   },
+   {
+    "name": "200085-3-censo-locales",
+    "format": "CSV",
+    "url": "https://datos.madrid.es/dataset/200085-0-censo-locales/resource/200085-3-censo-locales/download/200085-0-censo-locales_3_20261122_063426.csv"
+   }
+  ]
+ }
+}
