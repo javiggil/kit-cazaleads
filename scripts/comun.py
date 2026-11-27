@@ -1066,6 +1066,19 @@ def id_estable(*claves):
 # ---------------------------------------------------------------------------
 
 
+_TIPOS_ZONA = {"city", "town", "village", "hamlet", "municipality", "suburb", "borough", "quarter", "neighbourhood",
+               "city_district", "district", "county", "state", "region", "province", "state_district", "country",
+               "administrative", "postcode"}
+
+
+def _es_zona(d):
+    """¿El resultado de Nominatim es un sitio con superficie (ciudad, barrio, comuna, provincia) y no una calle,
+    un edificio o un punto?"""
+    if str(d.get("category") or d.get("class") or "") in ("boundary", "place"):
+        return True
+    return str(d.get("addresstype") or d.get("type") or "") in _TIPOS_ZONA
+
+
 def resolver_zona(nombre, pais=None):
     """Zona por nombre -> {"nombre","lat","lon","bbox":[sur,oeste,norte,este],"osm_id","osm_type","pais"}
     o None. Nominatim: User-Agent propio, 1 petición por segundo (pausa 1,1 s), caché de 90 días,
@@ -1074,7 +1087,9 @@ def resolver_zona(nombre, pais=None):
     nombre = (str(nombre) if nombre is not None else "").strip()
     if not nombre:
         return None
-    params = {"q": nombre, "format": "jsonv2", "limit": 1, "addressdetails": 1, "accept-language": "es"}
+    # Cinco candidatos y no uno: «Providencia, Santiago, Chile» devuelve primero una calle llamada Providencia
+    # (un recuadro de 20 m) y la comuna después. Se prefiere una zona de verdad (ver _es_zona).
+    params = {"q": nombre, "format": "jsonv2", "limit": 5, "addressdetails": 1, "accept-language": "es"}
     if pais and re.fullmatch(r"[A-Za-z]{2}", str(pais).strip()):
         params["countrycodes"] = str(pais).strip().lower()
     r = http_get("https://nominatim.openstreetmap.org/search", params=params, cache_dias=90,
@@ -1086,7 +1101,7 @@ def resolver_zona(nombre, pais=None):
     if not isinstance(datos, list) or not datos:
         anotar_intento("zona", "nominatim", "miss", "sin resultados para «%s»" % nombre, 0, time.time() - t0)
         return None
-    z = datos[0]
+    z = next((d for d in datos if isinstance(d, dict) and _es_zona(d)), datos[0])
     try:
         lat, lon = float(z["lat"]), float(z["lon"])
         bb = z.get("boundingbox")

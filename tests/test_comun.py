@@ -605,6 +605,26 @@ class TestZona(unittest.TestCase):
         self.assertEqual(kw["params"]["q"], "Zaragoza")
         self.assertEqual(comun.leer_jsonl(comun.ruta("intentos.jsonl"))[-1]["resultado"], "hit")
 
+    def test_prefiere_una_zona_a_una_calle_con_el_mismo_nombre(self):
+        # «Providencia, Santiago, Chile»: Nominatim da primero una calle y después la comuna (27-nov-2026)
+        datos = [
+            {"lat": "-33.48", "lon": "-70.74", "boundingbox": ["-33.4816", "-33.4814", "-70.7450", "-70.7449"],
+             "category": "highway", "type": "residential", "addresstype": "road", "name": "Providencia",
+             "osm_id": 1, "osm_type": "way", "address": {"country_code": "cl"}},
+            {"lat": "-33.43", "lon": "-70.61", "boundingbox": ["-33.4498", "-33.4088", "-70.6363", "-70.5823"],
+             "category": "boundary", "type": "administrative", "addresstype": "suburb", "name": "Providencia",
+             "osm_id": 2, "osm_type": "relation", "address": {"country_code": "cl"}},
+        ]
+        fake = comun.Respuesta(ok=True, status=200, texto=json.dumps(datos))
+        with mock.patch.object(comun, "http_get", return_value=fake) as m:
+            z = comun.resolver_zona("Providencia, Santiago, Chile")
+        self.assertEqual((z["osm_id"], z["osm_type"], z["pais"]), (2, "relation", "CL"))
+        self.assertEqual(m.call_args.kwargs["params"]["limit"], 5)
+        # si ninguno es zona, se queda el primero, como antes
+        fake = comun.Respuesta(ok=True, status=200, texto=json.dumps(datos[:1]))
+        with mock.patch.object(comun, "http_get", return_value=fake):
+            self.assertEqual(comun.resolver_zona("Calle Providencia")["osm_id"], 1)
+
     def test_sin_resultados_error_y_muro(self):
         with mock.patch.object(comun, "http_get", return_value=comun.Respuesta(ok=True, status=200, texto="[]")):
             self.assertIsNone(comun.resolver_zona("Xyzzyplugh"))
