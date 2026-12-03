@@ -295,7 +295,8 @@ class TestTipoYFranja(unittest.TestCase):
         for cat in ("Fontanería", "plumbing", "hvac_service", "Climatización", "key_and_locksmith", "Cerrajería",
                     "Electricistas", "Reparación de calderas", "Reformas"):
             self.assertEqual(canal.tipo_de_negocio({"categoria": cat, "nombre": "X"})["id"], "oficio", cat)
-        self.assertEqual(canal.tipo_de_negocio({"categoria": "Taller mecánico", "nombre": "X"})["id"], "taller")
+        for cat in ("Taller mecánico", "automotive_repair", "auto_body_shop", "tire_dealer_and_repair"):
+            self.assertEqual(canal.tipo_de_negocio({"categoria": cat, "nombre": "X"})["id"], "taller", cat)
 
     def test_tipo_por_nombre_si_la_categoria_no_dice(self):
         self.assertEqual(canal.tipo_de_negocio({"categoria": "", "nombre": "Bar Manolo"})["id"], "hosteleria")

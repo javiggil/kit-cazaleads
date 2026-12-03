@@ -267,6 +267,17 @@ MAX_RAZONES = 8              # frases por ficha (dos más si el volumen está en
 ENC_CATEGORIA, ENC_SI_MAX, ENC_SI_CADA, ENC_NO_CADA, ENC_PARECIDO = 0.7, 0.3, 0.15, 0.5, 0.25
 CAT_COINCIDE, CAT_NEUTRA, CAT_NO_COINCIDE = 1.0, 0.6, 0.2
 CATEGORIAS_VETADAS = ("vacant",)         # local vacío: no es un negocio
+# Nombre genérico de portal de avisos («Fontaneros Valencia», «Cerrajero 24 horas barato»): suele ser una web que
+# capta llamadas y las revende, no el oficio. Se mira si el nombre, quitando estas palabras y el municipio, se queda
+# vacío. Resta como una palabra_no y lo dice; no lo descarta, porque a veces detrás hay un profesional de verdad.
+PALABRAS_NOMBRE_GENERICO = frozenset("""
+fontanero fontaneros fontaneria cerrajero cerrajeros cerrajeria electricista electricistas electricidad electrico
+desatasco desatascos aire acondicionado acondicionados climatizacion calefaccion calderas caldera reparacion
+reparaciones reparar reformas reforma pintor pintores mudanzas taller talleres mecanico grua gruas antenista
+antenistas persianas servicio servicios tecnico tecnicos oficial urgencias urgente urgentes 24 24h horas hora h
+barato baratos barata baratas economico economicos economica rapido rapidos express pisos casas viviendas integrales
+integral hogar decoracion pintura pinturas obras albanileria de del la las el los en y
+""".split())
 PREFIJOS_CATEGORIA = frozenset(("shop", "amenity", "craft", "office", "healthcare", "leisure", "tourism",
                                 "building", "club", "man", "made"))
 
@@ -544,6 +555,21 @@ def _terminos_categoria(negocio):
     return out
 
 
+def nombre_generico(ficha, negocio=None):
+    """¿El nombre es solo «oficio + ciudad / 24 horas / barato»? Quita las PALABRAS_NOMBRE_GENERICO y las del
+    municipio, la provincia y la zona; si no queda nada (y había al menos una palabra de oficio), es genérico."""
+    toks = _tokens(ficha.get("nombre"))
+    if not toks:
+        return False
+    lugar = set()
+    for k in ("municipio", "provincia", "ciudad"):
+        lugar.update(_tokens(ficha.get(k)))
+    zona = (negocio or {}).get("zona") if isinstance((negocio or {}).get("zona"), dict) else {}
+    lugar.update(_tokens(zona.get("nombre")))
+    resto = [t for t in toks if t not in PALABRAS_NOMBRE_GENERICO and t not in lugar]
+    return not resto and any(t in PALABRAS_NOMBRE_GENERICO and len(t) > 3 for t in toks)
+
+
 def calcular_encaje(ficha, negocio):
     """-> (valor 0-1, razones [(texto, signo)], datos). Las palabras_no restan mucho."""
     cat_txt = _plano(ficha.get("categoria"))
@@ -576,7 +602,12 @@ def calcular_encaje(ficha, negocio):
         razones.append(("Aparece «%s», que descartas en negocio.md." % _corta(", ".join(hits_no[:2]), 40), -1))
     if vacio:
         razones.append(("Es un local vacío, no un negocio en marcha.", -1))
-    v = ENC_CATEGORIA * cat + min(ENC_SI_MAX, ENC_SI_CADA * len(hits_si)) - ENC_NO_CADA * (len(hits_no) + (1 if vacio else 0))
+    generico = nombre_generico(ficha, negocio)
+    if generico:
+        razones.append(("Nombre genérico («%s»): suele ser una web que capta avisos y los revende, no el profesional; "
+                        "compruébalo antes de llamar." % _corta(str(ficha.get("nombre") or ""), 40), -1))
+    v = ENC_CATEGORIA * cat + min(ENC_SI_MAX, ENC_SI_CADA * len(hits_si)) \
+        - ENC_NO_CADA * (len(hits_no) + (1 if vacio else 0) + (1 if generico else 0))
     par = _num(ficha.get("parecido"))
     if par is not None:
         v += ENC_PARECIDO * par / 100.0

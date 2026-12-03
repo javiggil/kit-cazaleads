@@ -686,3 +686,22 @@ class TestCLIPuntuar(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestNombreGenerico(unittest.TestCase):
+    """Decisión 15: los portales que captan avisos («Fontaneros Valencia») restan y se avisan."""
+    def test_genericos(self):
+        n = {"zona": {"nombre": "Valencia"}}
+        for nom in ("Fontaneros Valencia", "Cerrajero 24 horas barato", "Desatascos Valencia",
+                    "Aire acondicionado Valencia", "Reformas De Pisos Valencia"):
+            self.assertTrue(puntuar.nombre_generico({"nombre": nom, "municipio": "València"}, n), nom)
+        for nom in ("Cerrajeros 24 Horas Javi", "Fontanería Boj", "Talleres García Sport",
+                    "Electricistas de Urgencias 24 Horas Electricidad JMP", "Bar Manolo"):
+            self.assertFalse(puntuar.nombre_generico({"nombre": nom, "municipio": "València"}, n), nom)
+
+    def test_resta_en_el_encaje_y_lo_dice(self):
+        n = {"zona": {"nombre": "Valencia"}, "categorias": {"overture": ["plumbing"]}}
+        bueno = puntuar.calcular_encaje({"nombre": "Fontanería Boj", "categoria": "plumbing"}, n)
+        portal = puntuar.calcular_encaje({"nombre": "Fontaneros Valencia", "categoria": "plumbing"}, n)
+        self.assertLess(portal[0], bueno[0])
+        self.assertTrue(any("Nombre genérico" in t for t, _ in portal[1]))
