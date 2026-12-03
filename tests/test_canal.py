@@ -55,6 +55,17 @@ class TestOrdenEnFrioEspana(unittest.TestCase):
         self.assertIn("paquete", r["canal_motivo"])
         self.assertIn("10 min", r["canal_motivo"])
 
+    def test_oficio_a_domicilio_es_llamada_aunque_este_cerca_y_en_paquete(self):
+        r = decidir(ficha(categoria="Fontanería", telefono="+34600000001", telefono_tipo="movil"))
+        self.assertEqual(r["canal"], "llamada")
+        self.assertIn("oficio a domicilio", r["canal_motivo"])
+        self.assertIn("gancho", r["canal_motivo"])
+        self.assertIsNone(alt(r, "visita"))
+
+    def test_taller_sigue_siendo_visita(self):
+        r = decidir(ficha(categoria="Taller mecánico", telefono="+34910000001", telefono_tipo="fijo"))
+        self.assertEqual(r["canal"], "visita")
+
     def test_cerca_con_pocos_vecinos_es_llamada(self):
         r = decidir(ficha(telefono="+34910000001", telefono_tipo="fijo"), n_cerca=1)
         self.assertEqual(r["canal"], "llamada")
@@ -279,6 +290,12 @@ class TestTipoYFranja(unittest.TestCase):
                  "Tienda online": "online", "": "general", "Cosa rara": "general"}
         for cat, esperado in casos.items():
             self.assertEqual(canal.tipo_de_negocio({"categoria": cat, "nombre": "X"})["id"], esperado, cat)
+
+    def test_oficios_a_domicilio(self):
+        for cat in ("Fontanería", "plumbing", "hvac_service", "Climatización", "key_and_locksmith", "Cerrajería",
+                    "Electricistas", "Reparación de calderas", "Reformas"):
+            self.assertEqual(canal.tipo_de_negocio({"categoria": cat, "nombre": "X"})["id"], "oficio", cat)
+        self.assertEqual(canal.tipo_de_negocio({"categoria": "Taller mecánico", "nombre": "X"})["id"], "taller")
 
     def test_tipo_por_nombre_si_la_categoria_no_dice(self):
         self.assertEqual(canal.tipo_de_negocio({"categoria": "", "nombre": "Bar Manolo"})["id"], "hosteleria")

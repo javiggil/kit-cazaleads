@@ -43,8 +43,9 @@ Qué hace
       Volumen     APAGADO salvo que negocio.md > pesos traiga "volumen" > 0 (lo enciende la entrevista para
                   quien vende algo que vive del teléfono: un agente de llamadas). Estima cuánto teléfono
                   tiene el negocio por lo que se ve desde fuera: reseñas (0,55; por tramos y, con 8 fichas o
-                  más de su categoría, respecto a la mediana), alguien en recepción (0,15; a falta del dato,
-                  un fijo publicado es pista floja), equipo o plazas (0,15) y horas abiertas a la semana
+                  más de su categoría, respecto a la mediana), recepción (0,15; decisión 15: sin recepción suma
+                  porque lo coge el dueño, con recepción es neutra; a falta del dato, un móvil publicado
+                  suma como pista floja y un fijo es neutro), equipo o plazas (0,15) y horas abiertas a la semana
                   (0,15). Lo que no consta entra con VOL_NEUTRO: no saber no es tener poco. Las frases
                   dicen la señal («Muchas reseñas (412 en Google): suele tener mucho teléfono»), nunca
                   cuántas llamadas recibe ni que pierda alguna: eso no se ve desde fuera.
@@ -143,7 +144,10 @@ VOL_MIN_GRUPO, VOL_RATIO_SUBE, VOL_RATIO_BAJA = 8, 2.0, 0.5
 TRAMOS_EQUIPO = ((1, 0.15), (3, 0.5), (7, 0.8))            # profesionales <= corte -> valor; más, 1,0
 TRAMOS_PLAZAS = ((19, 0.3), (59, 0.6), (149, 0.85))        # plazas o aforo; más, 1,0
 TRAMOS_HORAS = ((29.99, 0.2), (47.99, 0.5), (59.99, 0.8))  # horas abiertas a la semana; más, 1,0
-VOL_RECEPCION_SI, VOL_RECEPCION_NO, VOL_FIJO = 1.0, 0.15, 0.6
+# Recepción (decisión 15, 3-dic-2026): tenerla ni suma ni resta (si la tiene es que le hace falta, y el agente
+# la cubre); no tenerla SUMA: el teléfono lo coge el dueño, que pierde llamadas y es quien decide. Sin el dato,
+# el tipo de teléfono es pista floja: un móvil apunta a que lo coge el dueño; un fijo no dice nada.
+VOL_RECEPCION_SI, VOL_RECEPCION_NO, VOL_FIJO, VOL_MOVIL = VOL_NEUTRO, 1.0, VOL_NEUTRO, 0.8
 # Siguiente proyecto: ¿cabe después un proyecto mayor (unos 5.000 €) metiendo IA en otros procesos?
 # Es una nota APARTE de la principal (campo «proyecto», 0-100). Se calcula si negocio.md dice "proyecto": true
 # y solo mueve la nota principal si además pesos.proyecto es mayor que 0. Criterio, sin calibrar con ventas.
@@ -160,7 +164,8 @@ SENALES_DE_INVERSION = ("subvencion_concedida", "ampliacion_capital", "oferta_ma
                         "crecimiento", "licitacion_ganada", "catalogo_creciente", "marca_solicitada")
 UMBRAL_PROYECTO_ALTO = 60
 
-RAZON_FIJO = "Publica un teléfono fijo: suele haber alguien en el local que lo coge."
+RAZON_FIJO = "Publica un teléfono fijo: puede que haya alguien en el local cogiéndolo; ni suma ni resta."
+RAZON_MOVIL = "Publica un móvil: lo más probable es que lo coja el dueño, con las manos en el trabajo; suma."
 PALABRAS_OFERTA_TELEFONO = ("llamada", "telefon", "recepcion", "centralita", "contestador", "agente de voz",
                             "call center")
 
@@ -850,8 +855,8 @@ def _miles(n):
 
 def calcular_volumen(ficha, grupos=None):
     """Volumen de llamadas PROBABLE, por lo que se ve desde fuera. -> (valor 0-1, razones [(texto, signo)],
-    datos). Reseñas (lo que más pesa, por tramos y, si hay grupo, respecto a su categoría), alguien en
-    recepción (o, a falta de eso, teléfono fijo), equipo o plazas, y horario. Lo que no consta entra con
+    datos). Reseñas (lo que más pesa, por tramos y, si hay grupo, respecto a su categoría), recepción (sin ella
+    suma, con ella es neutra; a falta del dato, móvil suma y fijo es neutro), equipo o plazas, y horario. Lo que no consta entra con
     VOL_NEUTRO. Son señales, no medidas: ninguna frase dice cuántas llamadas recibe ni que pierda alguna."""
     partes, razones, conocidas = {}, [], []
 
@@ -885,14 +890,19 @@ def calcular_volumen(ficha, grupos=None):
         conocidas.append("recepcion")
         fuente, _ = _origen_cifra(ficha, "recepcion")
         if rec:
-            razones.append(("Tiene a alguien en recepción (%s): ya hay una persona cogiendo el teléfono."
-                            % (_de_donde(fuente) or "consta en la ficha"), 1))
+            razones.append(("Tiene a alguien en recepción (%s): ni suma ni resta, si la tiene es que le hace falta."
+                            % (_de_donde(fuente) or "consta en la ficha"), 0))
         else:
-            razones.append(("No tiene a nadie en recepción (%s)." % (_de_donde(fuente) or "consta en la ficha"), -1))
+            razones.append(("No tiene a nadie en recepción (%s): el teléfono lo coge el dueño, que es quien decide."
+                            % (_de_donde(fuente) or "consta en la ficha"), 1))
     elif str(ficha.get("telefono") or "").strip() and str(ficha.get("telefono_tipo") or "") == "fijo":
         partes["recepcion"] = VOL_FIJO
         conocidas.append("fijo")
         razones.append((RAZON_FIJO, 0))
+    elif str(ficha.get("telefono") or "").strip() and str(ficha.get("telefono_tipo") or "") == "movil":
+        partes["recepcion"] = VOL_MOVIL
+        conocidas.append("movil")
+        razones.append((RAZON_MOVIL, 1))
 
     # --- equipo (profesionales) o, a falta de eso, plazas
     prof, plazas = _entero(ficha, "profesionales"), _entero(ficha, "plazas")

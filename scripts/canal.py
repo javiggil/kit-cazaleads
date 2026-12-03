@@ -134,14 +134,17 @@ TIPOS = [
      "franja": "martes o miércoles de 11:00 a 13:00; evita los cierres trimestrales (días 1-20 de abril, julio, octubre y enero)",
      "fiscal": {"meses": [1, 4, 7, 10], "dias": [1, 20],
                 "aviso": "estás en cierre trimestral de impuestos: mejor espera al día 21"}},
-    {"id": "taller", "de_calle": True, "visita": True,
-     "palabras": ["taller", "car_repair", "mecanic", "carroceria", "neumatic", "carpinteria", "cerrajeria",
-                  "garage", "repair", "reparacion", "lavadero", "autolavado"],
-     "franja": "primera hora (8:00-9:30) o a la tarde-cierre (sin datos, sin comprobar)"},
+    # oficio va antes que taller: «reparación de calderas» es un oficio a domicilio, no un taller con local.
     {"id": "oficio", "de_calle": False, "visita": False,
      "palabras": ["fontaner", "electricista", "pintor", "reformas", "construccion", "instalador", "albanil",
-                  "plumber", "electrician", "contractor", "limpieza", "mudanza", "jardiner"],
+                  "plumber", "plumbing", "electrician", "contractor", "limpieza", "mudanza", "jardiner",
+                  "climatiz", "calefacc", "aire acondicionado", "hvac", "caldera", "frigorist", "desatasc",
+                  "cerrajer", "locksmith", "antenista"],
      "franja": "llama a primera hora (8:00-9:30) o al final del día; suelen estar en obra"},
+    {"id": "taller", "de_calle": True, "visita": True,
+     "palabras": ["taller", "car_repair", "mecanic", "carroceria", "neumatic", "carpinteria",
+                  "garage", "repair", "reparacion", "lavadero", "autolavado"],
+     "franja": "primera hora (8:00-9:30) o a la tarde-cierre (sin datos, sin comprobar)"},
     {"id": "online", "de_calle": False, "visita": False,
      "palabras": ["online", "ecommerce", "e-commerce", "tienda virtual", "marketplace"],
      "franja": "sin local al que ir: escribe o llama en horario de oficina"},
@@ -158,8 +161,13 @@ TIPO_GENERAL = {"id": "general", "de_calle": False, "visita": True,
 # Perfiles por situación: el PRIMERO que cumple las condiciones fija el orden de canales.
 # Condiciones (valores = nombre de un umbral de UMBRALES salvo los booleanos):
 #   d_hasta / d_mas_de: minutos a pie  · d_desconocida: sin distancia calculada
-#   n_cerca_desde: vecinos a <= radio  · de_calle: tipo de negocio
+#   n_cerca_desde: vecinos a <= radio  · de_calle: tipo de negocio  · tipo: id de TIPOS
 PERFILES = [
+    # Decisión 15 (3-dic-2026): el oficio a domicilio no tiene local y el móvil lo coge el dueño; se le llama
+    # primero, esté cerca o lejos. Si no lo coge, se apunta: es lo mismo que les pasa a sus clientes.
+    {"id": "oficio_a_domicilio", "si": {"tipo": "oficio"},
+     "orden": ["llamada", "carta", "dm", "email", "whatsapp"],
+     "motivos": {"llamada": "Es un oficio a domicilio: no tiene local al que ir y el teléfono lo suele coger el dueño. Llámale; si no lo coge, apúntalo, porque eso mismo les pasa a sus clientes y es tu gancho."}},
     {"id": "visita_en_paquete", "si": {"d_hasta": "visita_min", "n_cerca_desde": "n_cerca_paquete", "de_calle": True},
      "orden": ["visita", "llamada", "carta", "dm", "email", "whatsapp"],
      "motivos": {"visita": "Está a {d} min andando y hay {n} negocios más a menos de 2 km: entra en un paquete de visitas de una sola ruta.",
@@ -473,8 +481,12 @@ def _minutos(ficha):
     return None, ""
 
 
-def _cumple(cond, d, n_cerca, de_calle, umbrales):
+def _cumple(cond, d, n_cerca, de_calle, umbrales, tipo_id=None):
     for k, v in cond.items():
+        if k == "tipo":
+            if tipo_id != v:
+                return False
+            continue
         if k == "d_hasta":
             if d is None or d > umbrales[v]:
                 return False
@@ -496,10 +508,10 @@ def _cumple(cond, d, n_cerca, de_calle, umbrales):
     return True
 
 
-def elegir_perfil(d, n_cerca, de_calle, umbrales=None):
+def elegir_perfil(d, n_cerca, de_calle, umbrales=None, tipo_id=None):
     umbrales = umbrales or UMBRALES
     for p in PERFILES:
-        if _cumple(p["si"], d, n_cerca, de_calle, umbrales):
+        if _cumple(p["si"], d, n_cerca, de_calle, umbrales, tipo_id):
             return p
     return PERFILES[-1]
 
@@ -678,7 +690,7 @@ def decidir(ficha, ctx=None):
         if persona == "autonomo" and dispon["carta"] is None:
             dispon["carta"] = "está en la Lista Robinson y no hay consentimiento"
 
-    perfil = elegir_perfil(d, n_cerca, tipo["de_calle"], umbrales)
+    perfil = elegir_perfil(d, n_cerca, tipo["de_calle"], umbrales, tipo["id"])
     orden = list(perfil["orden"])
     habilitados = [c for c in BASE_LEGAL_MOVER["canales"] + list(regla.get("mover", {}).get("canales", []))
                    if _base_para(c, bases, consent_canales)]

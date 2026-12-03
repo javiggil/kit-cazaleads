@@ -272,28 +272,36 @@ class TestCalcularVolumen(unittest.TestCase):
         self.assertGreater(v, base)
         self.assertEqual(set(datos["conocidas"]), {"resenas", "recepcion", "profesionales", "horario"})
         textos = " | ".join(t for t, _ in razones)
-        self.assertIn("Tiene a alguien en recepción (según su web): ya hay una persona cogiendo el teléfono.", textos)
+        self.assertIn("Tiene a alguien en recepción (según su web): ni suma ni resta, si la tiene es que le hace falta.", textos)
         self.assertIn("Varios profesionales (6, según su web): suele haber más citas que coger.", textos)
         self.assertIn("Horario muy amplio (65 h a la semana, abre sábados): muchas horas atendiendo.", textos)
 
-    def test_una_sola_persona_y_sin_recepcion_restan(self):
+    def test_una_sola_persona_resta_y_sin_recepcion_suma(self):
+        # decisión 15: sin recepción el teléfono lo coge el dueño, y eso suma
         f = con_resenas(200)
-        comun.fijar_cifra(f, "profesionales", 1, fuente="manual", url=MAPS, metodo="manual")
         comun.fijar(f, "recepcion", False, fuente="manual", url=MAPS, metodo="manual")
-        v, razones, _ = puntuar.calcular_volumen(f)
-        self.assertLess(v, puntuar.calcular_volumen(con_resenas(200))[0])
-        textos = [t for t, _ in razones]
+        self.assertGreater(puntuar.calcular_volumen(f)[0], puntuar.calcular_volumen(con_resenas(200))[0])
+        comun.fijar_cifra(f, "profesionales", 1, fuente="manual", url=MAPS, metodo="manual")
+        textos = [t for t, _ in puntuar.calcular_volumen(f)[1]]
         self.assertIn("Consta una sola persona atendiendo (apuntado a mano).", textos)
-        self.assertIn("No tiene a nadie en recepción (apuntado a mano).", textos)
+        self.assertIn("No tiene a nadie en recepción (apuntado a mano): el teléfono lo coge el dueño, que es quien decide.", textos)
 
-    def test_telefono_fijo_es_pista_floja_solo_si_no_hay_dato_de_recepcion(self):
+    def test_con_recepcion_ni_suma_ni_resta(self):
+        f = con_resenas(200)
+        comun.fijar(f, "recepcion", True, fuente="manual", url=MAPS, metodo="manual")
+        self.assertAlmostEqual(puntuar.calcular_volumen(f)[0], puntuar.calcular_volumen(con_resenas(200))[0])
+
+    def test_movil_suma_y_fijo_es_neutro_si_no_hay_dato_de_recepcion(self):
         f = ficha(telefono="+34952000001", telefono_tipo="fijo")
         v, razones, datos = puntuar.calcular_volumen(f)
-        self.assertGreater(v, puntuar.VOL_NEUTRO)
+        self.assertAlmostEqual(v, puntuar.VOL_NEUTRO)
         self.assertEqual(datos["conocidas"], ["fijo"])
-        self.assertIn("Publica un teléfono fijo: suele haber alguien en el local que lo coge.", [t for t, _ in razones])
+        self.assertIn(puntuar.RAZON_FIJO, [t for t, _ in razones])
         movil = ficha(telefono="+34600000001", telefono_tipo="movil")
-        self.assertAlmostEqual(puntuar.calcular_volumen(movil)[0], puntuar.VOL_NEUTRO)     # un móvil no resta
+        v, razones, datos = puntuar.calcular_volumen(movil)
+        self.assertGreater(v, puntuar.VOL_NEUTRO)
+        self.assertEqual(datos["conocidas"], ["movil"])
+        self.assertIn((puntuar.RAZON_MOVIL, 1), razones)
 
     def test_plazas_cuando_no_hay_profesionales(self):
         f = ficha(categoria="Restaurantes")
