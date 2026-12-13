@@ -21,7 +21,7 @@ El camino entero tiene diez pasos. Cada uno se puede pedir suelto («solo búsca
 9. **Escribir.** Redacta guion de puerta, guion de llamada y borradores, cada uno con un hecho real de la ficha del negocio.
 10. **Comprobar.** Un control final revisa que ningún dato esté sin su fuente, que no haya canales ilegales recomendados ni excluidos en las salidas, y que los borradores no inventen nada. Si falla, se arregla antes de enseñarte nada.
 
-Después del primer día sigue sirviendo: dice qué toca hoy, apunta el resultado de cada contacto y propone el siguiente toque, vigila solo lo nuevo (negocios abiertos, sociedades recién creadas), busca negocios parecidos a tus mejores clientes y exporta a un CRM.
+Después del primer día sigue sirviendo: dice qué toca hoy, apunta el resultado de cada contacto y propone el siguiente toque (tres por ronda, uno al día; sin respuesta, EN_PAUSA y otra ronda a los 90 días), vigila solo lo nuevo (negocios abiertos, sociedades recién creadas), busca negocios parecidos a tus mejores clientes y exporta a un CRM.
 
 ## Qué NO hace, y por qué
 

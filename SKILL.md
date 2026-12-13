@@ -77,7 +77,7 @@ Cada tanda de búsqueda es una **corrida** con nombre («dentistas Málaga centr
 ## Después del primer día
 
 - `cz pipeline hoy` · lo que toca hoy y lo atrasado, por canal.
-- Tras cada contacto se propone el siguiente toque cambiando de canal (máximo 5, se para al primer «no»).
+- Tras cada contacto se propone el siguiente toque cambiando de canal (tres por ronda, uno al día; sin respuesta al tercero pasa a EN_PAUSA y vuelve a los 90 días; «ahora no» también pausa, con `--fecha`; se para al primer «no»).
 - `cz vigia` · solo lo nuevo desde la última vez (aperturas, sociedades recién creadas).
 - `cz parecidos --clientes clientes.csv` · busca gemelos de los mejores clientes.
 - `cz importar fichero.csv --como clientes|leads|exclusion` · mete listas propias.

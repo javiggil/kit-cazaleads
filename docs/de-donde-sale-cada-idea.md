@@ -377,5 +377,5 @@ Pedido del dueño: basar las llamadas en Hormozi al pie de la letra. Ficha: `doc
 | **Método de llamada en frío** (tres problemas, personalizar, valor grande y rápido, 100 al día, el ejemplo de llamada paso a paso, A-C-A, seguimiento) | Alex Hormozi, *$100M Leads*, capítulos de cold outreach y warm outreach (transcripción del audiolibro, *The Game* ep. 590 y 588). Idea reescrita, sin copiar pasajes | `references/llamadas-hormozi.md` |
 | **Plan de sesión, pasos por llamada y marcador** de la hoja | Las mismas fuentes; cada cifra lleva su fuente en un comentario del código | `PLAN_SESION`, `PASOS_LLAMADA` y `MARCADOR` en `scripts/salidas.py` |
 | **Lo que se descartó** (filtro, buzón, objeciones, horas, BAMFAM en frío) | No verificado en fuente suya | Ficha de investigación, «Lo que NO se pudo verificar» |
-| **Dónde gana la ley** (identificarse primero, parar al primer no, tope de 5 toques, sin automatizar) | `references/legal.md` §3 y `fuentes-legal-por-canal.md` §4.2 | Paso 2 del guion («por ley») y cadencia de `pipeline.py` sin tocar |
+| **Dónde gana la ley** (identificarse primero, parar al primer no, tope de 3 toques por ronda, sin automatizar) | `references/legal.md` §3 y `fuentes-legal-por-canal.md` §4.2 | Paso 2 del guion («por ley») y cadencia de `pipeline.py` sin tocar |
 

@@ -70,7 +70,7 @@ Cada comunicación comercial lleva además la forma de oponerse (art. 21 RGPD). 
 
 - Propia: `exclusion.csv` (nif, telefono, dominio, nombre; con motivo y fecha). `no_contactar` se aplica **antes** de proponer ningún canal y sobrevive a reimportar (LOPDGDD art. 23.1).
 - Quien dice que no quiere publicidad: apúntalo y, si lo pide, infórmale de la Lista Robinson (art. 23.3).
-- Máximo 5 toques; se para a la primera negativa.
+- Tres toques por ronda (uno al día, tres días laborables); sin respuesta, EN_PAUSA y otra ronda a los 3-6 meses; se para a la primera negativa y la baja va a NO_CONTACTAR para siempre.
 
 ## 6. Qué fuentes se pueden reutilizar y cómo citarlas
 

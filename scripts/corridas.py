@@ -8,7 +8,7 @@ Qué hace
       - guarda el historial en leads/eventos.jsonl (solo se añade);
       - resuelve «la de Gema Martínez», «la primera de la ruta» o un teléfono a una ficha concreta;
       - aplica cambios de estado (aplicar): TODO cambio de estado de un lead pasa por aquí. Reutiliza
-        la lógica de pipeline.py (estados, toques, cadencia de 5 toques cambiando de canal, detección
+        la lógica de pipeline.py (estados, toques, tres toques por ronda cambiando de canal, detección
         de bajas y negativas, bajas a exclusion.csv) y añade siempre el evento al historial;
       - calcula las cifras de seguimiento por corrida o de todas (resumen);
       - saca los seis números de una semana, listos para pegar en un formulario (resumen_semana, orden
@@ -35,7 +35,7 @@ Uso
     «propuesta», «ganado», «no interesa», «no contactar».
 
 De qué ficha sale cada idea
-    - contratos.md §9 (Seguimiento): ficheros, firmas y cifras; §8 decisión 8 (estados, 5 toques, baja global).
+    - contratos.md §9 (Seguimiento): ficheros, firmas y cifras; §8 decisión 8 (estados, 3 toques por ronda, EN_PAUSA, baja global).
     - pipeline.py: cambiar_estado, _marcar_no_contactar, _ejecutar_baja_ids, detectar_baja/negativa.
 """
 import argparse
@@ -116,6 +116,9 @@ ESTADOS_LLANOS = {
     "perdido": ("PERDIDO", False, ""), "no interesa": ("PERDIDO", False, "no_interesa"),
     "no le interesa": ("PERDIDO", False, "no_interesa"), "no interesado": ("PERDIDO", False, "no_interesa"),
     "no quiere": ("PERDIDO", False, "no_interesa"), "descartado": ("PERDIDO", False, ""),
+    "ahora no": ("EN_PAUSA", False, "ahora_no"), "ahora no me interesa": ("EN_PAUSA", False, "ahora_no"),
+    "mas adelante": ("EN_PAUSA", False, "ahora_no"), "vuelve mas adelante": ("EN_PAUSA", False, "ahora_no"),
+    "en pausa": ("EN_PAUSA", False, ""), "pausa": ("EN_PAUSA", False, ""), "pausado": ("EN_PAUSA", False, ""),
     "no contactar": ("NO_CONTACTAR", False, ""), "baja": ("NO_CONTACTAR", False, ""),
     "no llamar": ("NO_CONTACTAR", False, ""), "no_contactar": ("NO_CONTACTAR", False, ""),
 }
@@ -756,18 +759,20 @@ def _aplicar(cambio, origen):
     fecha_para_estado = proxima or (proxima_txt or None)
     if est:
         if sin_cambio:                                        # «no estaba»: toque sin cambio de estado
-            if de in ("NUEVO", "CONTACTADO"):
+            if de in ("NUEVO", "CONTACTADO", "EN_PAUSA"):
                 r = pipeline.cambiar_estado(fila, "CONTACTADO", ficha, hoy, nota, resultado or "no_estaba", canal,
                                             cambio.get("accion"), fecha_para_estado, bool(cambio.get("sin_toque")))
-                fila["estado"] = de
-                r["estado"] = de
+                if r["estado"] != "EN_PAUSA":          # el tercer toque sin respuesta sí pausa; si no, se queda como estaba
+                    fila["estado"] = de if de != "EN_PAUSA" else "CONTACTADO"
+                    r["estado"] = fila["estado"]
             else:                                             # ya avanzado: suma el toque y deja el estado
                 toques = int(fila.get("toques") or 0)
                 if toques < pipeline.MAX_TOQUES and not cambio.get("sin_toque"):
                     toques += 1
                     fila["toques"] = str(toques)
                     r["toque"] = True
-                    pipeline._anadir_nota(fila, nota, hoy, pipeline._norm_canal(canal) or pipeline._norm_canal(fila.get("canal")) or "contacto", toques)
+                    pipeline._anadir_nota(fila, nota, hoy, pipeline._norm_canal(canal) or pipeline._norm_canal(fila.get("canal")) or "contacto", toques,
+                                          pipeline._ronda_de(fila.get("notas")))
                 else:
                     pipeline._anadir_nota(fila, nota, hoy)
                 fila["ultimo_contacto"] = hoy
@@ -1013,7 +1018,7 @@ def resumen(corrida=None):
     n_hoy = n_atr = 0
     for r in rows:
         d = pipeline._fecha(r.get("fecha_proxima"))
-        if r.get("estado") in pipeline.ESTADOS_ACTIVOS and d:
+        if r.get("estado") in pipeline.ESTADOS_ACTIVOS + (pipeline.ESTADO_PAUSA,) and d:
             n_hoy += d == h
             n_atr += d < h
     ult = max([str(e.get("ts")) for e in eventos if e.get("id") in ids] or [""])
@@ -1233,7 +1238,7 @@ def _linea_aplicado(r):
     t = "%s (%s): %s → %s" % (r["nombre"], r["id"], ant, d["estado"])
     if r.get("toque"):
         t += ", toque %d de %d" % (d["toques"], pipeline.MAX_TOQUES)
-    if d.get("fecha_proxima") and d["estado"] in pipeline.ESTADOS_ACTIVOS:
+    if d.get("fecha_proxima") and d["estado"] in pipeline.ESTADOS_ACTIVOS + (pipeline.ESTADO_PAUSA,):
         t += ". Siguiente: %s%s, el %s" % ("[%s] " % pipeline.NOMBRE_CANAL.get(d["canal"], d["canal"]) if d.get("canal") else "",
                                            d["proxima_accion"], d["fecha_proxima"])
     return t

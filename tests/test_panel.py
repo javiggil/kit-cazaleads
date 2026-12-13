@@ -170,6 +170,13 @@ class TestLectura(Base):
         self.assertEqual(ids, ["cz_a"])
         self.assertGreater(j["hoy"][0]["dias_atraso"], 0)
 
+    def test_hoy_toca_incluye_en_pausa_vencido_en_su_grupo_y_no_el_futuro(self):
+        base = {"nombre": "X", "canal": "visita", "proxima_accion": "Otra ronda de tres toques"}
+        fichas = [dict(base, id="p1", estado="EN_PAUSA", fecha_proxima="2026-11-20"),
+                  dict(base, id="p2", estado="EN_PAUSA", fecha_proxima="2027-03-01")]
+        r = panel._hoy_toca(fichas, "2026-12-10")
+        self.assertEqual([(t["id"], t["canal"], t["estado"]) for t in r], [("p1", "pausa", "EN_PAUSA")])
+
     def test_version_barata_y_cambia_al_tocar_un_fichero(self):
         _, v1 = self.json("GET", "/api/version")
         self.assertIn("version", v1)

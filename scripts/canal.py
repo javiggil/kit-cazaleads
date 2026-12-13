@@ -18,7 +18,7 @@ Qué hace
 
     Cómo decide (todo son DATOS al principio del fichero, editables sin tocar el código):
       1. no_contactar (ficha, lista de exclusión o estado NO_CONTACTAR/PERDIDO del pipeline) o
-         5 toques ya hechos -> sin canal. Fin.
+         3 toques ya hechos en la ronda, o EN_PAUSA con la fecha sin vencer -> sin canal. Fin.
       2. Perfil de la ficha según distancia a pie (min_andando), nº de leads a <= 2 km, y si el
          negocio es «de calle» (PERFILES): decide el ORDEN de canales. Por defecto
          visita -> llamada -> carta -> dm -> email -> whatsapp (decisión 7).
@@ -88,7 +88,7 @@ UMBRALES = {
     "llamada_hasta": 90,     # más allá, llamada; sin ruta posible, llamada
     "n_cerca_paquete": 3,    # vecinos a <= radio para que merezca un paquete de ruta
     "radio_cerca_km": 2.0,
-    "toques_maximos": 5,     # decisión 8
+    "toques_maximos": 3,     # por ronda; decisión 8
     "min_por_km": 12,        # 5 km/h, solo si la ficha trae km y no minutos
     "dias_caducada": 180,    # decisión 9
 }
@@ -664,9 +664,18 @@ def decidir(ficha, ctx=None):
     estado_pl = str(fila.get("estado", "")).strip().upper()
     if estado_pl in ESTADOS_NO_CONTACTAR:
         return _sin_canal("No se contacta: el pipeline lo tiene en %s." % estado_pl)
+    if estado_pl == "EN_PAUSA":
+        # en pausa: no se contacta hasta su fecha; vencida, empieza otra ronda de tres toques (toques a cero)
+        try:
+            vence = datetime.date.fromisoformat(str(fila.get("fecha_proxima") or "").strip()[:10])
+        except ValueError:
+            vence = None
+        if vence and vence > hoy:
+            return _sin_canal("En pausa hasta el %s (otra ronda de tres toques)." % vence.isoformat())
+        fila = dict(fila, toques="0")
     try:
         if int(float(fila.get("toques") or 0)) >= UMBRALES["toques_maximos"]:
-            return _sin_canal("No se contacta más: ya van %d toques, el máximo." % UMBRALES["toques_maximos"])
+            return _sin_canal("No se contacta más: ya van %d toques en esta ronda, el máximo." % UMBRALES["toques_maximos"])
     except (TypeError, ValueError):
         pass
 

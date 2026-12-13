@@ -202,7 +202,7 @@ class TestLlamadas(ConDir):
         tar, desc = salidas.seleccionar_llamadas(fs, pipe, [], HOY)
         self.assertNotIn("Nájera", [t["nombre"] for t in tar])
         self.assertNotIn("La Meka de la Baguette", [t["nombre"] for t in tar])
-        self.assertTrue(any("5 toques" in m or "toques" in m for _, m in desc))
+        self.assertTrue(any("toques" in m for _, m in desc))
         self.assertTrue(any("PERDIDO" in m for _, m in desc))
 
     def test_apertura_solo_de_la_ficha_y_hueco_si_no(self):
@@ -230,6 +230,18 @@ class TestLlamadas(ConDir):
         self.assertNotIn("[x](javascript", md)
         self.assertIn("\\[x\\](javascript", md)
 
+    def test_en_pausa_sin_vencer_no_entra_en_la_hoja_y_vencida_si(self):
+        fs = fichas()
+        i = next(f["id"] for f in fs if f.get("canal") == "llamada" and not f.get("no_contactar")
+                 and f.get("estado_ficha") != "caducada")
+        pipe = {i: {"id": i, "estado": "EN_PAUSA", "toques": "3", "fecha_proxima": "2027-03-01"}}
+        tar, desc = salidas.seleccionar_llamadas(fs, pipe, [], HOY)
+        self.assertNotIn(i, [t["id"] for t in tar])
+        self.assertTrue(any("en pausa hasta el 2027-03-01" in m for _, m in desc))
+        pipe[i]["fecha_proxima"] = "2026-11-01"                    # vencida: otra ronda, toques a cero
+        tar, _ = salidas.seleccionar_llamadas(fs, pipe, [], HOY)
+        self.assertEqual([t["toques"] for t in tar if t["id"] == i], [0])
+
     def test_hoja_sigue_el_metodo_de_hormozi(self):
         tar, desc = salidas.seleccionar_llamadas(fichas(), {}, [], HOY)
         md = salidas.render_llamadas_md(tar, desc, {"nombre": "Mi estudio", "oferta": "webs"}, HOY)
@@ -238,7 +250,7 @@ class TestLlamadas(ConDir):
         self.assertIn("## Plan de sesión", md)
         self.assertIn("esta hoja trae %d llamadas" % len(tar), md)
         self.assertIn("Bloque de tiempo: ____", md)
-        self.assertIn("máximo de 5 toques y parar al primer no", md)
+        self.assertIn("tres toques por ronda, uno al día, y parar al primer no", md)
         # los pasos, en su orden, y la frase legal marcada como «por ley» y antes del halago
         pos = [md.index("%d. " % i) for i in range(1, len(salidas.PASOS_LLAMADA) + 1)]
         self.assertEqual(pos, sorted(pos))
@@ -258,8 +270,8 @@ class TestLlamadas(ConDir):
         self.assertIn("Marcador de la sesión", ht)
         self.assertIn("Plan de sesión", ht)
         self.assertIn("Vi que acabáis de abrir en la calle.", md)
-        # sigue sin cambiar la cadencia: el tope sigue siendo 5
-        self.assertEqual(salidas.MAX_TOQUES, 5)
+        # la hoja usa el mismo tope que pipeline.py: tres toques por ronda
+        self.assertEqual(salidas.MAX_TOQUES, 3)
 
     def test_contenido_html_imprimible_y_escapado(self):
         excl = [{"tipo": "telefono", "valor": "910000008", "motivo": "x", "fecha": "2026-11-01"}]

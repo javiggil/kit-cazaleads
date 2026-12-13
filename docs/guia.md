@@ -143,7 +143,7 @@ También puedes hacerlo con un toque en el panel. Al abrir un negocio salen esto
 
 **Si te dicen «no me llames más».** Un «no me interesa» cierra ese contacto como perdido. Una petición de que no vuelvas a contactar es distinta: se apunta en una lista de exclusión y esa persona no vuelve a salir en nada, ni siquiera si repites la búsqueda o importas una lista nueva. Es lo único que no se puede deshacer. Todo lo demás queda en un historial y se puede deshacer.
 
-Tras cada contacto, Claude te propone el siguiente toque cambiando de canal, con un máximo de cinco toques por negocio. Con el primer «no», se para.
+Tras cada contacto, Claude te propone el siguiente toque cambiando de canal, con tres toques por ronda: uno al día, tres días laborables seguidos, cada uno por una vía distinta. Si no responde al tercero, el negocio queda EN PAUSA y vuelve a «hoy toca» a los 90 días para otra ronda. Con un «ahora no» también queda en pausa, con la fecha que le digas. Con el primer «no», se para (y se le pide un nombre).
 
 ## Ver cómo va
 

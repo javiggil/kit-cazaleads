@@ -316,14 +316,15 @@ class TestAplicar(Base):
         self.assertEqual(r2["despues"]["toques"], 2)
         self.assertEqual(r2["antes"]["toques"], 1)
 
-    def test_cinco_toques_y_se_cierra(self):
-        for _ in range(5):
+    def test_tres_toques_y_pasa_a_en_pausa(self):
+        for _ in range(3):
             r = self.ap(id=B, estado="contactado")
-        self.assertEqual(r["despues"]["toques"], 5)
-        self.assertIn("Cerrar como PERDIDO", r["despues"]["proxima_accion"])
-        r6 = self.ap(id=B, estado="contactado")
-        self.assertEqual(r6["despues"]["toques"], 5)                          # máximo 5
-        self.assertTrue(any("máximo" in a for a in r6["avisos"]))
+        self.assertEqual(r["despues"]["toques"], 3)
+        self.assertEqual(r["despues"]["estado"], "EN_PAUSA")
+        self.assertEqual(r["despues"]["proxima_accion"], "Otra ronda de tres toques")
+        # un toque nuevo lo devuelve a CONTACTADO con el contador a cero (ronda 2)
+        r4 = self.ap(id=B, estado="contactado")
+        self.assertEqual((r4["despues"]["estado"], r4["despues"]["toques"]), ("CONTACTADO", 1))
 
     def test_no_estaba_es_toque_sin_cambio_de_estado(self):
         r = self.ap(id=A, estado="no estaba", canal="visita")
@@ -334,8 +335,8 @@ class TestAplicar(Base):
         ev = comun.leer_jsonl(comun.ruta("eventos.jsonl"))[-1]
         self.assertEqual((ev["tipo"], ev["de"], ev["a"], ev["resultado"]), ("toque", "NUEVO", "NUEVO", "no_estaba"))
         self.ap(id=A, estado="contactado")
-        r3 = self.ap(id=A, estado="no estaba")
-        self.assertEqual(r3["despues"]["estado"], "CONTACTADO")
+        r3 = self.ap(id=A, estado="no estaba")                                # el tercero sin respuesta pausa
+        self.assertEqual(r3["despues"]["estado"], "EN_PAUSA")
         self.assertEqual(r3["despues"]["toques"], 3)
 
     def test_respondio_cita_propuesta_ganado(self):
@@ -468,7 +469,7 @@ class TestPipelinePasaPorCorridas(Base):
         self.cz("alta", "--incluir-sin-puntuar")
         rc, out = self.cz("estado", A, "CONTACTADO", "--canal", "visita", "--nota", "primera visita")
         self.assertEqual(rc, 0)
-        self.assertIn("ahora CONTACTADO, toque 1 de 5", out)
+        self.assertIn("ahora CONTACTADO, toque 1 de 3", out)
         self.cz("nota", A, "le llamo el jueves")
         rc, out = self.cz("baja", B, "--motivo", "lo pidió")
         self.assertIn("Baja hecha", out)
