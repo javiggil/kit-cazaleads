@@ -221,10 +221,20 @@ class TestNoContactarYPipeline(unittest.TestCase):
         r = decidir(ficha(), pipeline={"estado": "NO_CONTACTAR"})
         self.assertEqual(r["canal"], "")
 
-    def test_cinco_toques_es_el_maximo(self):
-        r = decidir(ficha(), pipeline={"estado": "CONTACTADO", "toques": "5"})
+    def test_tres_toques_es_el_maximo_por_ronda(self):
+        r = decidir(ficha(), pipeline={"estado": "CONTACTADO", "toques": "3"})
         self.assertEqual(r["canal"], "")
-        self.assertIn("5 toques", r["canal_motivo"])
+        self.assertIn("3 toques", r["canal_motivo"])
+        self.assertNotEqual(decidir(ficha(), pipeline={"estado": "CONTACTADO", "toques": "2"})["canal"], "")
+
+    def test_en_pausa_sin_vencer_no_se_contacta_y_vencida_empieza_otra_ronda(self):
+        hoy = datetime.date(2026, 12, 10)
+        fila = {"estado": "EN_PAUSA", "toques": "3", "fecha_proxima": "2027-03-10"}
+        r = decidir(ficha(), pipeline=fila, hoy=hoy)
+        self.assertEqual(r["canal"], "")
+        self.assertIn("En pausa hasta el 2027-03-10", r["canal_motivo"])
+        fila["fecha_proxima"] = "2026-12-10"                      # vence hoy: otra ronda, toques a cero
+        self.assertNotEqual(decidir(ficha(), pipeline=fila, hoy=hoy)["canal"], "")
 
     def test_robinson_sin_consentimiento_quita_llamada_y_carta_a_autonomo(self):
         f = ficha(min_andando=60, telefono="+34910000001", telefono_tipo="fijo", robinson=True)

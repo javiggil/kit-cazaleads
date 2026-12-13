@@ -377,7 +377,7 @@ Qué tiene que tener un negocio para que ese proyecto sea viable, y cómo se mir
 
 No usa red ni llama a nadie. Pasos:
 
-1. Sin canal (`""`) si la ficha tiene `no_contactar`, está en la lista de exclusión, su estado en el pipeline es NO_CONTACTAR o PERDIDO, o ya lleva 5 toques.
+1. Sin canal (`""`) si la ficha tiene `no_contactar`, está en la lista de exclusión, su estado en el pipeline es NO_CONTACTAR o PERDIDO, o ya lleva 3 toques en la ronda, o está EN_PAUSA con la fecha sin vencer (vencida, empieza otra ronda con los toques a cero).
 2. **Perfil de la ficha.** El primero que se cumple fija el orden de canales:
 
 | Perfil | Condición | Orden |
@@ -420,9 +420,9 @@ Columnas de `pipeline.csv`: `id, nombre, estado, canal, proxima_accion, fecha_pr
 
 Reglas:
 
-- Estados: NUEVO, CONTACTADO, RESPONDIO, CITA, CONTADOR, INFORME, PROPUESTA, GANADO; salidas PERDIDO y NO_CONTACTAR. CONTADOR («contador instalado») e INFORME («informe entregado») son los dos pasos de quien vende con el contador de llamadas perdidas: se instala una semana y se vuelve con el informe antes de la propuesta. Quien no vende así no los usa y el panel no se los enseña.
+- Estados: NUEVO, CONTACTADO, RESPONDIO, CITA, CONTADOR, INFORME, PROPUESTA, GANADO; salidas PERDIDO y NO_CONTACTAR; y EN_PAUSA (ni activo ni cerrado, con fecha). CONTADOR («contador instalado») e INFORME («informe entregado») son los dos pasos de quien vende con el contador de llamadas perdidas: se instala una semana y se vuelve con el informe antes de la propuesta. Quien no vende así no los usa y el panel no se los enseña.
 - `alta` reparte las primeras acciones en días laborables, 10 por día por defecto, para que no caigan 80 a la vez. No entran los excluidos.
-- Máximo 5 toques, cambiando de canal. Espera entre toques: 3 días tras el primero, 4 tras el segundo, 7 tras el tercero y 7 tras el cuarto; 7 días tras el quinto para cerrar.
+- Tres toques por ronda, cambiando de canal en cada uno. Espera entre toques: un día laborable (uno al día durante tres días). Sin respuesta al tercero pasa solo a **EN_PAUSA** con `fecha_proxima` a 90 días y la acción «Otra ronda de tres toques». «Ahora no» también va a EN_PAUSA, con la fecha que des (`cz pipeline estado ID EN_PAUSA --fecha AAAA-MM-DD`, alias `--hasta`, o `--resultado ahora_no`; en el panel, el botón «Ahora no» con la «próxima vez»). Un toque nuevo a un EN_PAUSA lo devuelve a CONTACTADO con el contador a cero; las notas se conservan y los toques de la ronda 2 en adelante llevan `rN` en su sello. Los EN_PAUSA vencidos salen en `pipeline hoy` y en el panel («hoy toca») en su propio grupo.
 - Una negativa (resultado `negativa`, `no_interesa`, `rechazo`, `no`...) cierra en PERDIDO. Se para a la primera.
 - Una petición de baja («no me llames», «dame de baja», «no quiero recibir publicidad»...), escrita en una nota o resultado, o `cz pipeline baja`, apunta al negocio en `exclusion.csv` (columnas `tipo, valor, motivo, fecha`; tipo `nif`, `telefono`, `dominio` o `nombre`) y lo marca NO_CONTACTAR. Sobrevive a reimportaciones y a volver a buscar, y es global.
 - Al pasar a RESPONDIO, CITA o PROPUESTA propone una acción con fecha (1, 2 y 5 días). Al pasar a CONTADOR deja la reunión de informe a 7 días; al pasar a INFORME, la propuesta a 2.
@@ -493,7 +493,7 @@ Reglas:
 | Orden | `cz llamadas [--max 30]` |
 | Fichero | `scripts/salidas.py` |
 
-Ordena por puntuación y, a igualdad, por la hora en que empieza su franja. Por ficha: teléfono y su tipo, tipo de negocio, a quién preguntar, la frase de apertura (si la ficha no tiene, deja un hueco: no se inventa), lo que la ley obliga a decir y casillas de resultado (no contesta, buzón, habló el filtro, habló con quien decide, hay interés, cita, volver a llamar, no quiere, número erróneo). Se saltan las fichas no contactables, excluidas, caducadas, con 5 toques o con un teléfono al que no se puede llamar. Lo que se dice al llamar: presentarte y decir a quién representas, decir que es una llamada comercial y para qué, decir cómo oponerse, y parar en el acto ante un no. Antes de llamar a un autónomo, mirar la Lista Robinson. Las fechas y obligaciones legales se leen en `references/legal.md` y caducan.
+Ordena por puntuación y, a igualdad, por la hora en que empieza su franja. Por ficha: teléfono y su tipo, tipo de negocio, a quién preguntar, la frase de apertura (si la ficha no tiene, deja un hueco: no se inventa), lo que la ley obliga a decir y casillas de resultado (no contesta, buzón, habló el filtro, habló con quien decide, hay interés, cita, volver a llamar, no quiere, número erróneo). Se saltan las fichas no contactables, excluidas, caducadas, con 3 toques por ronda o con un teléfono al que no se puede llamar. Lo que se dice al llamar: presentarte y decir a quién representas, decir que es una llamada comercial y para qué, decir cómo oponerse, y parar en el acto ante un no. Antes de llamar a un autónomo, mirar la Lista Robinson. Las fechas y obligaciones legales se leen en `references/legal.md` y caducan.
 
 ## 14. Tablero
 

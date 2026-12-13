@@ -70,7 +70,7 @@ import comun  # noqa: E402
 # ===========================================================================
 
 DIAS_CADUCADA = 180                      # decisión 9
-ESTADOS_ACTIVOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA")
+ESTADOS_ACTIVOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "EN_PAUSA")
 ESTADOS_EMAIL = ("valido-smtp", "probable", "catch-all", "rol-generico", "desechable", "sin-MX",
                  "sintaxis-invalida", "sin-comprobar")
 TIPOS_TELEFONO = ("movil", "fijo", "especial", "desconocido")

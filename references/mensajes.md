@@ -79,9 +79,9 @@ Para llevar impresa en la ruta:
 
 ## 10. Seguimientos
 
-Cada toque cambia de canal y trae un motivo nuevo (una prueba, un resultado, una pregunta distinta); nunca repite el mensaje ni dice «solo para hacer seguimiento». Cadencia propuesta, máximo 5 toques:
+Cada toque cambia de canal y trae un motivo nuevo (una prueba, un resultado, una pregunta distinta); nunca repite el mensaje ni dice «solo para hacer seguimiento». Cadencia propuesta, tres toques por ronda, uno al día en tres días laborables seguidos:
 
-- Día 0: visita con hoja. Día 2: llamada, o carta si no hay teléfono. Día 5: segunda visita citando el nombre de quien atendió. Día 7: DM manual. Día 14: cierre cortés que deja la puerta abierta, sin culpa.
+- Día 1: visita con hoja (o mensaje manual). Día 2: llamada, o carta si no hay teléfono. Día 3: otra vía distinta (visita citando el nombre de quien atendió, DM manual o carta). Si no responde, EN PAUSA con un cierre cortés que deja la puerta abierta, sin culpa, y otra ronda de tres toques a los 3-6 meses (90 días por defecto) con un motivo nuevo.
 - Si el canal previsto es email o WhatsApp en frío, no entra en la cadencia por defecto: solo borrador marcado.
 - Para en la primera negativa; un silencio no es un sí.
 

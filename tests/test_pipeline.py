@@ -299,9 +299,9 @@ class TestEstado(Base):
         self.cz("pipeline", "alta")
         self.id = "cz_0000000001"        # visita; alternativas llamada, carta, dm, email
 
-    def test_cadencia_cambia_de_canal_y_cierra_al_quinto(self):
-        esperado = [("llamada", "2026-11-26"), ("carta", "2026-11-30"), ("dm", "2026-12-07")]
-        dias = ["2026-11-23", "2026-11-26", "2026-11-30", "2026-12-07"]
+    def test_cadencia_de_un_dia_cambia_de_canal_y_el_tercero_pausa_a_90_dias(self):
+        esperado = [("llamada", "2026-11-25"), ("carta", "2026-11-26")]     # un día laborable entre toques
+        dias = ["2026-11-24", "2026-11-25", "2026-11-26"]
         for k, (canal, fecha) in enumerate(esperado):
             with mock.patch.object(comun, "hoy", lambda d=dias[k]: d):
                 cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--nota", "no estaba",
@@ -311,25 +311,65 @@ class TestEstado(Base):
             self.assertEqual(j["propuesta"]["canal"], canal, out)
             self.assertEqual(j["propuesta"]["fecha"], fecha)
         f = self.filas()[self.id]
-        self.assertEqual(f["canal"], "dm")
-        self.assertEqual(f["ultimo_contacto"], "2026-11-30")
+        self.assertEqual(f["canal"], "carta")
         self.assertIn("#1]", f["notas"])
-        # toque 4: no quedan canales sin usar que se puedan proponer en frío (email no se propone): repite el menos usado
-        with mock.patch.object(comun, "hoy", lambda: "2026-12-07"):
+        # tercer toque sin respuesta: EN_PAUSA solo, a 90 días (ajustado a día hábil)
+        with mock.patch.object(comun, "hoy", lambda: "2026-11-26"):
             cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--json")
         j = json.loads(out)
-        self.assertEqual(j["toques"], 4)
-        self.assertNotIn(j["propuesta"]["canal"], ("email", "whatsapp", "dm"))
-        with mock.patch.object(comun, "hoy", lambda: "2026-12-14"):
-            cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--json")
+        self.assertEqual((j["estado"], j["toques"]), ("EN_PAUSA", 3))
+        f = self.filas()[self.id]
+        self.assertEqual(f["estado"], "EN_PAUSA")
+        self.assertEqual(f["fecha_proxima"], pipeline._sumar_dias("2026-11-26", 90))
+        self.assertEqual(f["fecha_proxima"], "2027-02-24")
+        self.assertEqual(f["proxima_accion"], "Otra ronda de tres toques")
+
+    def test_ahora_no_con_fecha_pausa_hasta_esa_fecha(self):
+        cod, out = self.cz("pipeline", "estado", self.id, "EN_PAUSA", "--fecha", "2027-03-15", "--nota", "ahora no, en marzo", "--json")
         j = json.loads(out)
-        self.assertEqual(j["toques"], 5)
-        self.assertEqual(j["propuesta"]["canal"], "")
-        self.assertIn("Cerrar como PERDIDO", self.filas()[self.id]["proxima_accion"])
-        # un sexto no suma
-        cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--json")
-        self.assertEqual(json.loads(out)["toques"], 5)
-        self.assertTrue(any("máximo" in a for a in json.loads(out)["avisos"]))
+        self.assertEqual(j["estado"], "EN_PAUSA")
+        f = self.filas()[self.id]
+        self.assertEqual((f["estado"], f["fecha_proxima"]), ("EN_PAUSA", "2027-03-15"))
+        # --hasta es lo mismo; y «ahora no» como resultado de un contacto también pausa (no es un no)
+        cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--resultado", "ahora_no", "--hasta", "2027-04-12", "--json")
+        f = self.filas()[self.id]
+        self.assertEqual((f["estado"], f["fecha_proxima"]), ("EN_PAUSA", "2027-04-12"))
+        # sin fecha: 90 días
+        cod, out = self.cz("pipeline", "estado", self.id, "EN_PAUSA", "--json")
+        self.assertEqual(self.filas()[self.id]["fecha_proxima"], pipeline._sumar_dias(self.HOY, 90))
+
+    def test_un_no_cierra_y_pide_un_nombre(self):
+        cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--resultado", "no_interesa", "--json")
+        j = json.loads(out)
+        self.assertEqual(j["estado"], "PERDIDO")
+        self.assertTrue(any("a tope y no llegue al teléfono" in a for a in j["avisos"]))
+
+    def test_de_en_pausa_vuelve_a_contactado_con_el_contador_a_cero_y_conserva_las_notas(self):
+        for d in ("2026-11-24", "2026-11-25", "2026-11-26"):
+            with mock.patch.object(comun, "hoy", lambda d=d: d):
+                self.cz("pipeline", "estado", self.id, "CONTACTADO", "--nota", "toque")
+        self.assertEqual(self.filas()[self.id]["estado"], "EN_PAUSA")
+        with mock.patch.object(comun, "hoy", lambda: "2027-02-24"):
+            cod, out = self.cz("pipeline", "estado", self.id, "CONTACTADO", "--nota", "otra vez", "--canal", "visita", "--json")
+        j = json.loads(out)
+        f = self.filas()[self.id]
+        self.assertEqual((f["estado"], f["toques"], j["toques"]), ("CONTACTADO", "1", 1))
+        self.assertEqual(f["notas"].count("#1"), 2)                         # el historial de la ronda 1 sigue
+        self.assertIn("2027-02-24 visita #1 r2]", f["notas"])               # y la ronda 2 va marcada
+        self.assertEqual(pipeline._ronda_de(f["notas"]), 2)
+        self.assertEqual(len(pipeline._usados(f["notas"])), 4)             # _usados lee ambos formatos de sello
+        self.assertEqual(pipeline._usados(f["notas"], 2), ["visita"])
+
+    def test_en_pausa_vencido_sale_en_hoy_y_sin_vencer_no(self):
+        self.cz("pipeline", "estado", self.id, "EN_PAUSA", "--fecha", "2026-12-01")
+        cod, out = self.cz("pipeline", "hoy", "--fecha", "2026-11-30", "--json")
+        self.assertNotIn(self.id, json.dumps(json.loads(out)["grupos"].get("pausa", [])))
+        cod, out = self.cz("pipeline", "hoy", "--fecha", "2026-12-03", "--json")
+        g = json.loads(out)["grupos"]
+        self.assertEqual([it["id"] for it in g["pausa"]], [self.id])
+        self.assertEqual(g["pausa"][0]["retraso_dias"], 2)
+        cod, texto = self.cz("pipeline", "hoy", "--fecha", "2026-12-03")
+        self.assertIn("EN_PAUSA vencidos", texto)
 
     def test_email_en_frio_nunca_se_propone_pero_con_consentimiento_si(self):
         f = pipeline._leer_pipeline()
@@ -337,14 +377,14 @@ class TestEstado(Base):
         ficha = fichas_prueba()[0]
         # solo quedan email y alguno ya usado
         fila["notas"] = "[2026-11-01 visita #1] x | [2026-11-04 llamada #2] x | [2026-11-08 carta #3] x | [2026-11-15 dm #4] x"
-        prop = pipeline.proponer_siguiente(fila, ficha, "dm", 4, self.HOY)
+        prop = pipeline.proponer_siguiente(fila, ficha, "dm", 2, self.HOY)
         self.assertNotEqual(prop["canal"], "email")
         fila["consentimiento"] = "email"
-        prop = pipeline.proponer_siguiente(fila, ficha, "dm", 4, self.HOY)
+        prop = pipeline.proponer_siguiente(fila, ficha, "dm", 2, self.HOY)
         self.assertEqual(prop["canal"], "email")
         fila["consentimiento"] = ""
         fila["relacion_previa"] = "si"
-        self.assertEqual(pipeline.proponer_siguiente(fila, ficha, "dm", 4, self.HOY)["canal"], "email")
+        self.assertEqual(pipeline.proponer_siguiente(fila, ficha, "dm", 2, self.HOY)["canal"], "email")
 
     def test_whatsapp_exige_consentimiento(self):
         ficha = {"canal": "llamada", "canales_alternativos": [{"canal": "whatsapp"}]}

@@ -202,21 +202,23 @@ def _hoy_toca(fichas_red, hoy):
         return []
     sal = []
     for f in fichas_red:
-        if f["estado"] not in ESTADOS_ACTIVOS or not f["fecha_proxima"]:
+        if (f["estado"] not in ESTADOS_ACTIVOS and f["estado"] != "EN_PAUSA") or not f["fecha_proxima"]:
             continue
         try:
             d = datetime.date.fromisoformat(f["fecha_proxima"][:10])
         except ValueError:
             continue
         if d <= d0:
-            sal.append({"id": f["id"], "nombre": f["nombre"], "canal": f["canal"], "estado": f["estado"],
+            # los EN_PAUSA vencidos (otra ronda de tres toques) van en su propio grupo
+            sal.append({"id": f["id"], "nombre": f["nombre"], "canal": "pausa" if f["estado"] == "EN_PAUSA" else f["canal"],
+                        "estado": f["estado"],
                         "proxima_accion": f["proxima_accion"], "fecha_proxima": f["fecha_proxima"][:10],
                         "dias_atraso": (d0 - d).days})
     sal.sort(key=lambda x: (-x["dias_atraso"], x["nombre"].lower()))
     return sal
 
 
-ESTADOS_HECHOS = ("CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", "PERDIDO", "NO_CONTACTAR")
+ESTADOS_HECHOS = ("CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", "PERDIDO", "NO_CONTACTAR", "EN_PAUSA")
 
 
 def _ultima_ruta():
@@ -867,14 +869,14 @@ main{max-width:1360px;margin:0 auto;padding:32px 20px 96px;display:grid;gap:56px
 /* estados: punto + texto */
 .e-NUEVO{--c:var(--bg)}.e-CONTACTADO{--c:var(--mut)}.e-RESPONDIO{--c:color-mix(in srgb,var(--ink) 55%,var(--bg))}
 .e-CITA{--c:var(--acc)}.e-CONTADOR{--c:var(--acc)}.e-INFORME{--c:var(--acc)}.e-PROPUESTA{--c:var(--acc)}.e-GANADO{--c:var(--acc)}
-.e-PERDIDO{--c:var(--line2)}.e-NO_CONTACTAR{--c:var(--warn)}
+.e-PERDIDO{--c:var(--line2)}.e-NO_CONTACTAR{--c:var(--warn)}.e-EN_PAUSA{--c:var(--mut)}
 .barra{background:var(--ink)}
 .barra.e-GANADO,.barra.e-CITA{background:var(--acc)}.barra.e-NO_CONTACTAR{background:var(--warn)}
-.barra.e-NUEVO,.barra.e-PERDIDO{background:var(--mut)}
+.barra.e-NUEVO,.barra.e-PERDIDO,.barra.e-EN_PAUSA{background:var(--mut)}
 .chip{display:inline-flex;align-items:center;gap:7px;font-size:.85rem;font-weight:500;white-space:nowrap}
 .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c,var(--line2));border:1px solid var(--ink);flex:none}
 .chip.e-NUEVO::before{background:transparent}
-.chip.e-PERDIDO::before{border-color:var(--mut)}
+.chip.e-PERDIDO::before,.chip.e-EN_PAUSA::before{border-color:var(--mut)}
 .chip.e-NO_CONTACTAR{color:var(--warn)}.chip.e-NO_CONTACTAR::before{border-color:var(--warn)}
 .chip.e-CITA::before,.chip.e-CONTADOR::before,.chip.e-INFORME::before,.chip.e-PROPUESTA::before,.chip.e-GANADO::before{border-color:var(--acc)}
 .chip.e-CITA,.chip.e-GANADO{color:var(--acc)}
@@ -1011,7 +1013,7 @@ table.comp{width:100%;border-collapse:collapse}
 .m-svg .pt.e-NUEVO .f{fill:var(--bg)}
 .m-svg .pt.e-CITA .f,.m-svg .pt.e-CONTADOR .f,.m-svg .pt.e-INFORME .f,.m-svg .pt.e-PROPUESTA .f,.m-svg .pt.e-GANADO .f{stroke:var(--acc)}
 .m-svg .pt.e-NO_CONTACTAR .f{stroke:var(--warn)}
-.m-svg .pt.e-PERDIDO .f{stroke:var(--mut);stroke-dasharray:2 2}
+.m-svg .pt.e-PERDIDO .f,.m-svg .pt.e-EN_PAUSA .f{stroke:var(--mut);stroke-dasharray:2 2}
 .m-svg .pt.parada-p .f{fill:var(--ink);stroke:var(--bg);stroke-width:2}
 .m-svg .pt.parada-p.hecha .f{fill:var(--bg);stroke:var(--mut);stroke-width:1.6;stroke-dasharray:3 2}
 .m-svg .pt.parada-p.hecha .num-p{fill:var(--mut)}
@@ -1236,8 +1238,8 @@ dialog .fila{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 (function(){
 "use strict";
 var MODO=document.body.className.indexOf("foto")>=0?"foto":"vivo";
-var ESTADOS=["NUEVO","CONTACTADO","RESPONDIO","CITA","CONTADOR","INFORME","PROPUESTA","GANADO","PERDIDO","NO_CONTACTAR"];
-var NOM_ESTADO={NUEVO:"Nuevo",CONTACTADO:"Contactado",RESPONDIO:"Respondió",CITA:"Cita",CONTADOR:"Contador instalado",INFORME:"Informe entregado",PROPUESTA:"Propuesta",GANADO:"Ganado",PERDIDO:"Perdido",NO_CONTACTAR:"No contactar"};
+var ESTADOS=["NUEVO","CONTACTADO","RESPONDIO","CITA","CONTADOR","INFORME","PROPUESTA","GANADO","PERDIDO","NO_CONTACTAR","EN_PAUSA"];
+var NOM_ESTADO={NUEVO:"Nuevo",CONTACTADO:"Contactado",RESPONDIO:"Respondió",CITA:"Cita",CONTADOR:"Contador instalado",INFORME:"Informe entregado",PROPUESTA:"Propuesta",GANADO:"Ganado",PERDIDO:"Perdido",NO_CONTACTAR:"No contactar",EN_PAUSA:"En pausa"};
 /* Los dos pasos del contador de llamadas solo se enseñan a quien vende así: negocio.md lo dice ("contador": true)
    o ya hay algún negocio en ellos. Para los demás el panel queda como siempre. */
 var ESTADOS_CONTADOR=["CONTADOR","INFORME"];
@@ -1249,7 +1251,7 @@ function usaContador(){
   return false;
 }
 function estadosVisibles(){var u=usaContador();return ESTADOS.filter(function(e){return u||ESTADOS_CONTADOR.indexOf(e)<0;});}
-var NOM_CANAL={visita:"Visita",llamada:"Llamada",carta:"Carta",dm:"DM",email:"Email",whatsapp:"WhatsApp"};
+var NOM_CANAL={pausa:"Otra ronda de tres toques (en pausa)",visita:"Visita",llamada:"Llamada",carta:"Carta",dm:"DM",email:"Email",whatsapp:"WhatsApp"};
 var VERBO_CANAL={visita:"visitas",llamada:"llamadas",carta:"cartas",dm:"mensajes directos",email:"emails",whatsapp:"mensajes de WhatsApp"};
 var NOM_ORIGEN={panel:"panel",voz:"voz",cli:"cli",importado:"importado"};
 var TOKEN="";
@@ -1959,6 +1961,7 @@ var BOTONES=[
   {t:"Informe entregado",c:{estado:"INFORME",resultado:"informe"},contador:true},
   {t:"Propuesta",c:{estado:"PROPUESTA",resultado:"propuesta"}},
   {t:"Ganado",c:{estado:"GANADO",resultado:"ganado"},prim:true},
+  {t:"Ahora no",c:{estado:"EN_PAUSA",resultado:"ahora_no"}},
   {t:"No interesa",c:{estado:"PERDIDO",resultado:"no_interesa"}}
 ];
 function construirForm(f){
@@ -1976,9 +1979,9 @@ function construirForm(f){
   bl.appendChild(h("div",{id:"f-nc"}));
   bl.appendChild(h("label",{class:"etq",for:"f-nota"},"Nota rápida (opcional)"));
   bl.appendChild(h("textarea",{id:"f-nota",rows:"2",maxlength:"500",placeholder:"Lo que te dijeron, a qué hora volver…"}));
-  bl.appendChild(h("span",{class:"etq",id:"f-p-l"},"Próxima vez (opcional)"));
+  bl.appendChild(h("span",{class:"etq",id:"f-p-l"},"Próxima vez (opcional; con «Ahora no», hasta cuándo se pausa, y si no pones nada, 90 días)"));
   var chips=h("div",{class:"chips",role:"group","aria-labelledby":"f-p-l"});
-  [["Mañana",function(){return sumar(1);}],["En 3 días",function(){return sumar(3);}],["La semana que viene",lunesQueViene]].forEach(function(c){
+  [["Mañana",function(){return sumar(1);}],["En 3 días",function(){return sumar(3);}],["La semana que viene",lunesQueViene],["En 3 meses",function(){return sumar(90);}]].forEach(function(c){
     chips.appendChild(h("button",{class:"chipf",type:"button","aria-pressed":"false",onclick:function(ev){
       var v=c[1](),on=F.proxima!==v;F.proxima=on?v:"";$("f-fecha").value=F.proxima;marcarChips();}},c[0]));
   });

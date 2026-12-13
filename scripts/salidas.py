@@ -16,7 +16,7 @@ Qué hace
               de apertura (la del campo frase_apertura / apertura de la ficha si existe; si no, un hueco
               para escribirla: nunca se inventa), lo que la ley obliga a decir en la llamada, el plan de sesión
               y los pasos del guion de Hormozi (references/llamadas-hormozi.md) como casillas por llamada,
-              casillas de resultado y un marcador de la sesión al pie. Se saltan las fichas no contactables, excluidas, caducadas, con 5 toques o con
+              casillas de resultado y un marcador de la sesión al pie. Se saltan las fichas no contactables, excluidas, caducadas, con 3 toques en la ronda, en pausa sin vencer o con
               un teléfono al que no se puede llamar (prefijo 400, 80x/90x).
     render_ruta(ruta)   Lo llama geo.py con el contrato de ruta y devuelve la ruta (pathlib.Path) del HTML
               imprimible A4 (leads/salida/ruta-AAAAMMDD.html): mapa SVG con el orden de las paradas,
@@ -51,7 +51,7 @@ De qué ficha sale cada idea (docs/investigacion/)
         primeros 15 segundos en la puerta (recordatorio de 4 pasos en la hoja de ruta) y qué dejar
         (hoja de una página y pedir el nombre de quien atiende).
     fuentes-geo-rutas-y-canal.md §3.4: filtro de recepción (casilla «habló con el filtro»), buzón de
-        voz como toque de apoyo, hasta 5 toques y parar a la primera negativa.
+        voz como toque de apoyo, hasta 3 toques por ronda y parar a la primera negativa.
     00-mapa.md §3.8: ruta y hojas (paquete de visita, enlaces, hoja de una página con un solo QR para lo
         que se DEJA al negocio; el QR de los enlaces de ruta se descarta por decisión de producto).
     00-mapa.md §3.9: la frase de apertura solo sale de la ficha («solo si la señal se verificó»); lo que
@@ -60,7 +60,7 @@ De qué ficha sale cada idea (docs/investigacion/)
         negativa clara es oposición inmediata) y §9 (prefijo 400, Lista Robinson).
     00-mapa.md §3.9 y repo-twenty.md §8.8 / repo-firecrawl.md §8.5: lo escrito en registros es dato, no
         instrucciones; por eso todo va escapado.
-    contratos.md §0, §4, §6 y §8 (estados del pipeline, caducidad de 90/180 días, máximo 5 toques).
+    contratos.md §0, §4, §6 y §8 (estados del pipeline, caducidad de 90/180 días, 3 toques por ronda y EN_PAUSA).
 """
 import argparse
 import datetime
@@ -79,9 +79,9 @@ if str(AQUI) not in sys.path:
 
 import comun  # noqa: E402
 
-ESTADOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO")
+ESTADOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", "EN_PAUSA")
 ESTADOS_SALIDA = ("PERDIDO", "NO_CONTACTAR")
-MAX_TOQUES = 5
+MAX_TOQUES = 3          # por ronda (decisión 8)
 DIAS_REVERIFICAR = 90
 LEAFLET_JS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
 LEAFLET_CSS = "https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
@@ -112,7 +112,7 @@ GUION_PUERTA = (
     "Una observación concreta y verdadera sobre el negocio.",
     "No abras con una pregunta de sí o no.",
     "Una sola petición («¿con quién hablo para dejarle una hoja?»). Pide el nombre de quien te atiende para la segunda visita.",
-    "Si te dicen que no, te vas. Máximo 5 toques en total.",
+    "Si te dicen que no, te vas. Tres toques por ronda, uno al día; si no responde, EN PAUSA y otra ronda a los 3-6 meses.",
 )
 
 RESULTADOS_LLAMADA = (
@@ -125,15 +125,15 @@ RESULTADOS_LLAMADA = (
 # Claves: L5 = «$100M Leads», cold outreach (audiolibro leído por él, The Game ep. 590, transcripción);
 # L3 = «$100M Leads», warm outreach (The Game ep. 588). Si él no da una cifra, queda un hueco (____) y
 # no se inventa nada. Lo que choca con la ley (decir quién eres y que es comercial al empezar, parar al
-# primer no, tope de 5 toques) gana la ley.
+# primer no, tope de 3 toques por ronda) gana la ley.
 PLAN_SESION = (
     # L5 (cold outreach, ejemplo de teléfono): «si tardé cuatro horas en esas llamadas». Horas del día: no las da.
     "Bloque de tiempo: ____ (su ejemplo: 100 llamadas en 4 horas; no da horas del día).",
     # L5, lista diaria: «How much? A hundred per day» y «don't set a daily goal below 100».
     "Marcaciones: su meta es 100 intentos al día por todas las vías, no menos; esta hoja trae %d llamadas. Hoy marco: ____.",
     # L5, lista diaria: «Day one? Twice. Day two, twice. Day seven, once.» (transcripción; días intermedios saltados).
-    # No cambia la cadencia de pipeline.py: máximo 5 toques y parar al primer no mandan.
-    "Intentos por contacto: ____ (su lista: día 1 dos veces, día 2 dos, día 7 una; aquí manda el máximo de 5 toques y parar al primer no).",
+    # No cambia la cadencia de pipeline.py: máximo 3 toques por ronda y parar al primer no mandan.
+    "Intentos por contacto: ____ (su lista: día 1 dos veces, día 2 dos, día 7 una; aquí mandan tres toques por ronda, uno al día, y parar al primer no).",
     # L5: «the person who runs it has to know every single stat».
     "Apunta en cada llamada: si contestó, con quién hablaste, si aceptó lo gratis y si hay cita.",
 )
@@ -307,7 +307,21 @@ def estado_de(ficha, pipe):
     return "NUEVO"
 
 
+def pausa_hasta(ficha, pipe):
+    """Fecha (date) hasta la que el negocio está EN_PAUSA, o None si no lo está o no tiene fecha."""
+    fila = _dict(pipe.get(_s(ficha.get("id"))))
+    if _s(fila.get("estado")).upper().replace(" ", "_") != "EN_PAUSA":
+        return None
+    return _fecha(fila.get("fecha_proxima"))
+
+
+def en_pausa(ficha, pipe):
+    return estado_de(ficha, pipe) == "EN_PAUSA"
+
+
 def toques_de(ficha, pipe):
+    if en_pausa(ficha, pipe):                 # vencida la pausa empieza otra ronda: el contador es de la ronda
+        return 0
     try:
         return max(0, int(float(_dict(pipe.get(_s(ficha.get("id")))).get("toques") or 0)))
     except (TypeError, ValueError):
@@ -994,8 +1008,10 @@ def seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo=30):
             motivo = "la ficha está caducada"
         elif estado_de(f, pipe) in ESTADOS_SALIDA:
             motivo = "el pipeline la tiene en %s" % estado_de(f, pipe)
+        elif en_pausa(f, pipe) and (pausa_hasta(f, pipe) or hoy) > hoy:
+            motivo = "está en pausa hasta el %s (otra ronda de tres toques)" % (pausa_hasta(f, pipe) or hoy).isoformat()
         elif toques_de(f, pipe) >= MAX_TOQUES:
-            motivo = "ya lleva %d toques, el máximo" % MAX_TOQUES
+            motivo = "ya lleva %d toques en esta ronda, el máximo" % MAX_TOQUES
         else:
             motivo = motivo_exclusion(f, exclusion)
             if motivo:

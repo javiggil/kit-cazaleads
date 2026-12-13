@@ -14,7 +14,7 @@ Es un juego de números: cuanta más gente contactas, más «enganchados» (los 
 
 - **Meta suya:** 100 intentos al día por todas las vías, sin bajar de ahí ni parar antes de 100 días (L5). La hoja trae las llamadas que tocan hoy; apunta cuántas hiciste.
 - **Bloque de tiempo:** su ejemplo es 100 llamadas en 4 horas (L5). No da horas del día: el hueco lo pone el usuario, y la franja de cada negocio sale de su ficha.
-- **Intentos por contacto:** varios y por varias vías; su lista diaria dice día 1 dos veces, día 2 dos y día 7 una (transcripción de L5, con días saltados). **Aquí manda el tope de 5 toques y parar al primer no**; la cadencia de `pipeline.py` no cambia.
+- **Intentos por contacto:** varios y por varias vías; su lista diaria dice día 1 dos veces, día 2 dos y día 7 una (transcripción de L5, con días saltados). **Aquí mandan tres toques por ronda, uno al día en tres días laborables, y parar al primer no**; Hormozi dice hasta tres veces y una al día con un contacto caliente (*$100M Leads*, parte 3, 10:13-10:32). La cadencia es la de `pipeline.py`.
 - **Qué apuntar:** todas las cifras («every single stat»): marcaciones, quién contestó, quién aceptó lo gratis, citas y asistencias.
 - **Cifras de su ejemplo (L5):** de 100 llamadas contestan 20; de esos, 25 de cada 100 aceptan lo gratis; salen 4 enganchados, uno por hora. «Las cifras varían»: sirven de referencia, no de promesa. Va bien si el beneficio de un cliente es al menos tres veces lo que costó conseguirlo.
 
@@ -38,7 +38,7 @@ Cuida el tono y el énfasis: con un guion que ya funciona, el fallo suele ser c�
 
 - **Seguimiento:** cada intento nuevo cambia de vía con un motivo, p. ej. «te llamo por lo que te dejé». En España solo vías permitidas (visita, llamada, carta, mensaje manual); la cadencia es la de `pipeline.py`. *(L5, seguir más veces y por más vías)*
 - **Un «no» claro, o «no me llames»:** das las gracias, cuelgas y `cz pipeline baja`. Él lo dice igual: no volver a contactar. *(L5; por ley)*
-- **Reintentar a los 3-6 meses:** lo recomienda, **no entra**: el tope de 5 toques manda.
+- **Reintentar a los 3-6 meses:** lo recomienda (vídeo `jLy32GiE9lM`, 19:16-19:46) y **entra: EN PAUSA**. Sin respuesta al tercer toque, o con un «ahora no», el negocio pasa a EN_PAUSA y vuelve a «hoy toca» con su fecha (90 días por defecto) para otra ronda de tres toques. Un «no» claro sigue siendo PERDIDO y la baja, NO_CONTACTAR.
 
 ## Lo que Hormozi no dice (no verificado, no entra en el guion)
 

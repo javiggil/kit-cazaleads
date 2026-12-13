@@ -6,10 +6,11 @@ Qué hace
       pipeline alta      mete en el pipeline las fichas puntuadas, con su canal y una primera acción
                          con fecha (repartidas por días para que no te caigan 80 a la vez).
       pipeline estado    cambia el estado de un negocio (NUEVO, CONTACTADO, RESPONDIO, CITA, CONTADOR,
-                         INFORME, PROPUESTA, GANADO, PERDIDO, NO_CONTACTAR), suma un toque cuando contactas y propone el
-                         siguiente canal y la fecha. Cadencia: máximo 5 toques, cambiando de canal
-                         (visita, llamada, carta, DM...) y esperando 3, 4, 7 y 7 días entre toques.
-                         Se para a la primera negativa (PERDIDO) y a la primera petición de baja.
+                         INFORME, PROPUESTA, GANADO, PERDIDO, NO_CONTACTAR, EN_PAUSA), suma un toque cuando contactas y propone el
+                         siguiente canal y la fecha. Cadencia: tres toques por ronda, uno al día
+                         en tres días laborables seguidos, cada uno por otro canal (visita, llamada, carta,
+                         DM...). Sin respuesta al tercero, EN_PAUSA y otra ronda a los 90 días; «ahora no»
+                         también pausa, con la fecha que des (--fecha). Se para a la primera negativa (PERDIDO) y a la primera petición de baja.
       pipeline hoy       lo que toca hoy y lo atrasado, agrupado por canal.
       pipeline nota      añade una nota con fecha, sin contar como toque.
       pipeline baja      «no me llames / quítame de la lista»: apunta en leads/exclusion.csv (por ID,
@@ -50,7 +51,7 @@ Uso
     consentimiento (un correo o WhatsApp solo puede ser canal con base legal apuntada).
 
 De qué ficha sale cada idea (docs/investigacion/)
-    - contratos.md §6 y §8: órdenes, estados, máximo 5 toques, parar a la primera negativa,
+    - contratos.md §6 y §8: órdenes, estados, tres toques por ronda y EN_PAUSA, parar a la primera negativa,
       NO_CONTACTAR global, orden de canales de la decisión 7, decisión 1 (email en frío).
     - repo-openprospector.md §8.6: CSV de seguimiento con estado, fecha, canal, notas y siguiente
       contacto; fecha de próxima acción obligatoria; estados reales (nuevo ... no contactar).
@@ -93,17 +94,24 @@ COLUMNAS = ["corrida", "id", "nombre", "estado", "canal", "proxima_accion", "fec
 # perdidas (decisión 11): se instala una semana y se vuelve con el informe antes de la propuesta. Quien no
 # vende así no los usa: de CITA se pasa a PROPUESTA igual que siempre.
 ESTADOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", "PERDIDO",
-           "NO_CONTACTAR")
+           "NO_CONTACTAR", "EN_PAUSA")
 ESTADOS_ACTIVOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA")
 ESTADOS_DEL_CONTADOR = ("CONTADOR", "INFORME")
 ESTADOS_CERRADOS = ("GANADO", "PERDIDO", "NO_CONTACTAR")
+# EN_PAUSA (decisión 8): ni cerrado ni activo de la ronda. Tiene
+# fecha_proxima y sale en «hoy toca» cuando vence. No está en ESTADOS_ACTIVOS a propósito.
+ESTADO_PAUSA = "EN_PAUSA"
 
 ORDEN_CANALES = ("visita", "llamada", "carta", "dm", "email", "whatsapp")     # decisión 7
 CANALES_FRIOS = ("visita", "llamada", "carta", "dm")                           # los que valen en frío
-MAX_TOQUES = 5                                                                 # decisión 8
-# Días de espera tras el toque n hasta el siguiente (criterio propio; se ajusta a día laborable).
-CADENCIA_DIAS = {1: 3, 2: 4, 3: 7, 4: 7}
-DIAS_PARA_CERRAR = 7                                                           # tras el 5.º toque
+MAX_TOQUES = 3                                                                 # por ronda (decisión 8)
+# Días de espera tras el toque n hasta el siguiente: uno al día, tres días laborables seguidos
+# (se ajusta a día laborable).
+CADENCIA_DIAS = {1: 1, 2: 1}
+DIAS_PAUSA = 90                                                                # tras el 3.er toque sin respuesta
+ACCION_PAUSA = "Otra ronda de tres toques"
+DIAS_PARA_CERRAR = 7                                                           # sin canal que proponer
+PEDIR_NOMBRE = "¿A qué dueño conoces que vaya siempre a tope y no llegue al teléfono?"
 # Acción por defecto al cambiar a estados de avance: (texto, días).
 ACCION_ESTADO = {
     "RESPONDIO": ("Contestar y proponer una cita", 1),
@@ -116,6 +124,7 @@ NOMBRE_CANAL = {"visita": "Visita", "llamada": "Llamada", "carta": "Carta", "dm"
                 "email": "Email (bajo tu responsabilidad)", "whatsapp": "WhatsApp (bajo tu responsabilidad)"}
 
 # Resultados que cuentan como «no»: se cierra en PERDIDO (decisión 8: parar a la primera negativa).
+RESULTADOS_AHORA_NO = ("ahora_no", "mas_adelante", "pausa", "en_pausa")       # «ahora no»: EN_PAUSA, no PERDIDO
 RESULTADOS_NEGATIVOS = ("negativa", "no_interesa", "rechazo", "rechaza", "no", "no_interesado", "perdido")
 FRASES_NEGATIVA = (
     r"\bno (me )?interesa", r"\bno estoy interesad", r"\bno estamos interesad", r"\bno gracias\b",
@@ -252,7 +261,8 @@ def _norm_estado(s):
     t = re.sub(r"[\s\-]+", "_", t)
     alias = {"RESPONDIO": "RESPONDIO", "RESPONDE": "RESPONDIO", "CONTESTO": "RESPONDIO", "NOCONTACTAR": "NO_CONTACTAR",
              "BAJA": "NO_CONTACTAR", "CONTACTAR_NO": "NO_CONTACTAR", "CLIENTE": "GANADO", "NUEVA": "NUEVO",
-             "CONTADOR_INSTALADO": "CONTADOR", "INFORME_ENTREGADO": "INFORME"}
+             "CONTADOR_INSTALADO": "CONTADOR", "INFORME_ENTREGADO": "INFORME",
+             "PAUSA": "EN_PAUSA", "ENPAUSA": "EN_PAUSA", "AHORA_NO": "EN_PAUSA", "MAS_ADELANTE": "EN_PAUSA"}
     t = alias.get(t, t)
     return t if t in ESTADOS else None
 
@@ -420,14 +430,24 @@ def _base_legal(canal, fila, ficha):
     return escribio
 
 
-def _usados(notas):
-    """Canales ya usados, leídos del registro de toques en notas."""
-    return [m.group(1) for m in re.finditer(r"\[\d{4}-\d{2}-\d{2} (\w+) #\d+\]", str(notas or ""))]
+_RE_SELLO = re.compile(r"\[\d{4}-\d{2}-\d{2} (\w+) #\d+(?: r(\d+))?\]")
+
+
+def _usados(notas, ronda=None):
+    """Canales ya usados, leídos del registro de toques en notas. Con `ronda`, solo los de esa ronda
+    (los toques de la primera ronda no llevan «rN»: cuentan como ronda 1)."""
+    return [m.group(1) for m in _RE_SELLO.finditer(str(notas or ""))
+            if ronda is None or int(m.group(2) or 1) == ronda]
+
+
+def _ronda_de(notas):
+    """Ronda más alta apuntada en las notas (1 si no hay ninguna marcada)."""
+    return max([int(m.group(2) or 1) for m in _RE_SELLO.finditer(str(notas or ""))] or [1])
 
 
 def proponer_siguiente(fila, ficha, canal_usado, toques, hoy):
     """Siguiente canal y fecha según la cadencia. Devuelve {canal, accion, fecha} o None si ya no hay
-    nada que proponer (5 toques o ningún canal permitido). Cambia de canal mientras queden sin usar;
+    nada que proponer (3 toques o ningún canal permitido). Cambia de canal mientras queden sin usar;
     si ya se usaron todos, repite el menos usado distinto del último."""
     if toques >= MAX_TOQUES:
         return None
@@ -437,7 +457,7 @@ def proponer_siguiente(fila, ficha, canal_usado, toques, hoy):
     cands = [c for c in ORDEN_CANALES if c in disponibles and _base_legal(c, fila, ficha)]
     if not cands:
         return None
-    usados = _usados(fila.get("notas"))
+    usados = _usados(fila.get("notas"), _ronda_de(fila.get("notas")))     # se rota el canal en cada ronda
     sin_usar = [c for c in cands if c not in usados and c != canal_usado]
     if sin_usar:
         elegido = sin_usar[0]
@@ -475,10 +495,10 @@ def texto_accion(canal, ficha, fila=None):
 # Notas
 # ---------------------------------------------------------------------------
 
-def _anadir_nota(fila, texto, hoy, canal=None, n=None):
+def _anadir_nota(fila, texto, hoy, canal=None, n=None, ronda=1):
     texto = re.sub(r"\s*[\r\n|]+\s*", " ", str(texto or "")).strip()
     if canal and n:
-        sello = "[%s %s #%d]" % (hoy, canal, n)
+        sello = "[%s %s #%d%s]" % (hoy, canal, n, " r%d" % ronda if ronda > 1 else "")
     else:
         sello = "[%s]" % hoy
     pieza = (sello + " " + texto).strip() if (texto or canal) else ""
@@ -504,29 +524,43 @@ def cambiar_estado(fila, estado, ficha=None, hoy=None, nota="", resultado="", ca
     if frase_baja and est != "NO_CONTACTAR":
         est = "NO_CONTACTAR"
         avisos.append("Has escrito «%s»: lo trato como una petición de baja y lo paso a NO_CONTACTAR." % frase_baja)
-    if est in ("CONTACTADO", "RESPONDIO") and resultado and _es_resultado_negativo(resultado) and est != "NO_CONTACTAR":
+    if est in ("CONTACTADO", "RESPONDIO") and resultado and re.sub(r"[\s\-]+", "_", _plano(resultado)).strip("_") \
+            in RESULTADOS_AHORA_NO and est != "NO_CONTACTAR":
+        est = ESTADO_PAUSA
+        avisos.append("Dijo «ahora no»: no es un no, queda EN_PAUSA.")
+    elif est in ("CONTACTADO", "RESPONDIO") and resultado and _es_resultado_negativo(resultado) and est != "NO_CONTACTAR":
         est = "PERDIDO"
         avisos.append("Respondió que no: se para a la primera negativa (decisión 8) y queda en PERDIDO.")
     elif nota and detectar_negativa(nota) and est in ("CONTACTADO", "RESPONDIO"):
         avisos.append("En la nota parece una negativa («%s»). Si lo es, cierra con: pipeline estado %s PERDIDO."
                       % (detectar_negativa(nota), fila.get("id", "ID")))
+    if est == "PERDIDO":
+        avisos.append("Antes de irte, pídele un nombre: %s" % PEDIR_NOMBRE)
 
-    fila["estado"] = est
+    previo = str(fila.get("estado") or "").strip()
+    ronda = _ronda_de(fila.get("notas"))
     toques = int(fila.get("toques") or 0)
+    if previo == ESTADO_PAUSA and est == "CONTACTADO" and not sin_toque:
+        # vuelve a la acción tras la pausa: ronda nueva, contador a cero; las notas se conservan enteras
+        ronda += 1
+        toques = 0
+        fila["toques"] = "0"
+        avisos.append("Sale de EN_PAUSA: empieza la ronda %d y el contador de toques vuelve a 0." % ronda)
+    fila["estado"] = est
     toque = False
     canal_usado = _norm_canal(canal) or _norm_canal(fila.get("canal")) or ""
     if canal and not _norm_canal(canal):
         avisos.append("No conozco el canal «%s»; uso el del pipeline." % canal)
     if est == "CONTACTADO" and not sin_toque:
         if toques >= MAX_TOQUES:
-            avisos.append("Ya van %d toques, que es el máximo: no sumo otro. Lo razonable es cerrarlo." % MAX_TOQUES)
+            avisos.append("Ya van %d toques en esta ronda, que es el máximo: no sumo otro. Pasa a EN_PAUSA." % MAX_TOQUES)
         else:
             toques += 1
             toque = True
             fila["toques"] = str(toques)
-            _anadir_nota(fila, nota, hoy, canal_usado or "contacto", toques)
+            _anadir_nota(fila, nota, hoy, canal_usado or "contacto", toques, ronda)
             nota = ""
-    if est in ("CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO") \
+    if est in ("CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", ESTADO_PAUSA) \
             and (toque or est != "CONTACTADO" or sin_toque):
         fila["ultimo_contacto"] = hoy
     if est == "CONTACTADO" and toque:
@@ -539,26 +573,34 @@ def cambiar_estado(fila, estado, ficha=None, hoy=None, nota="", resultado="", ca
         fila["relacion_previa"] = "si"
 
     propuesta = None
-    if est == "CONTACTADO":
-        if toques >= MAX_TOQUES:
-            fila["proxima_accion"] = "Cerrar como PERDIDO: %d toques sin respuesta" % MAX_TOQUES
+    if est == "CONTACTADO" and toques >= MAX_TOQUES:
+        # tercer toque sin respuesta: EN_PAUSA solo, otra ronda a los 90 días
+        est = fila["estado"] = ESTADO_PAUSA
+        fila["proxima_accion"] = ACCION_PAUSA
+        fila["fecha_proxima"] = _sumar_dias(hoy, DIAS_PAUSA)
+        propuesta = {"canal": "", "accion": ACCION_PAUSA, "fecha": fila["fecha_proxima"]}
+        avisos.append("Con %d toques sin respuesta pasa a EN_PAUSA hasta el %s (%s). Si dice que no: pipeline estado %s PERDIDO."
+                      % (MAX_TOQUES, fila["fecha_proxima"], ACCION_PAUSA.lower(), fila.get("id", "ID")))
+    elif est == ESTADO_PAUSA:
+        fila["proxima_accion"] = ACCION_PAUSA
+        fila["fecha_proxima"] = _sumar_dias(hoy, DIAS_PAUSA)
+        propuesta = {"canal": "", "accion": ACCION_PAUSA, "fecha": fila["fecha_proxima"]}
+        if not fecha:
+            avisos.append("EN_PAUSA hasta el %s. Para otra fecha: --fecha AAAA-MM-DD (por ejemplo, «ahora no, vuelve en marzo»)."
+                          % fila["fecha_proxima"])
+    elif est == "CONTACTADO":
+        prop = proponer_siguiente(fila, ficha, canal_usado, toques, hoy)
+        if prop:
+            propuesta = prop
+            fila["canal"] = prop["canal"]
+            fila["proxima_accion"] = prop["accion"]
+            fila["fecha_proxima"] = prop["fecha"]
+        else:
+            fila["proxima_accion"] = "Sin más canales permitidos: valora cerrarlo (PERDIDO)"
             fila["fecha_proxima"] = _sumar_dias(hoy, DIAS_PARA_CERRAR)
             propuesta = {"canal": "", "accion": fila["proxima_accion"], "fecha": fila["fecha_proxima"]}
-            avisos.append("Con %d toques sin respuesta se cierra. Cuando pase la fecha: pipeline estado %s PERDIDO."
-                          % (MAX_TOQUES, fila.get("id", "ID")))
-        else:
-            prop = proponer_siguiente(fila, ficha, canal_usado, toques, hoy)
-            if prop:
-                propuesta = prop
-                fila["canal"] = prop["canal"]
-                fila["proxima_accion"] = prop["accion"]
-                fila["fecha_proxima"] = prop["fecha"]
-            else:
-                fila["proxima_accion"] = "Sin más canales permitidos: valora cerrarlo (PERDIDO)"
-                fila["fecha_proxima"] = _sumar_dias(hoy, DIAS_PARA_CERRAR)
-                propuesta = {"canal": "", "accion": fila["proxima_accion"], "fecha": fila["fecha_proxima"]}
-                avisos.append("No me queda ningún canal permitido distinto del último (email y WhatsApp en frío "
-                              "no se proponen, decisión 1).")
+            avisos.append("No me queda ningún canal permitido distinto del último (email y WhatsApp en frío "
+                          "no se proponen, decisión 1).")
     elif est in ACCION_ESTADO:
         texto, dias = ACCION_ESTADO[est]
         fila["proxima_accion"] = texto
@@ -977,7 +1019,7 @@ def _vencimientos(filas, hoy):
     h = _fecha(hoy)
     out = []
     for f in filas:
-        if f.get("estado") not in ESTADOS_ACTIVOS:
+        if f.get("estado") not in ESTADOS_ACTIVOS and f.get("estado") != ESTADO_PAUSA:
             continue
         d = _fecha(f.get("fecha_proxima"))
         if d and d <= h:
@@ -986,13 +1028,14 @@ def _vencimientos(filas, hoy):
 
 
 def agrupar_hoy(filas, hoy, fichas=None):
-    """{canal: [item]} con lo que toca hoy y lo atrasado; los 5 toques sin respuesta van a 'cerrar'."""
+    """{canal: [item]} con lo que toca hoy y lo atrasado; los EN_PAUSA vencidos van a 'pausa'
+    y los CONTACTADO que ya pasaron de 3 toques (pipeline empezado con la regla anterior, de cinco toques) a 'cerrar'."""
     idx = _indice_por_id(fichas or [])
     grupos = {}
     for fila, retraso in _vencimientos(filas, hoy):
         ficha = idx.get(fila.get("id")) or {}
         cerrar = int(fila.get("toques") or 0) >= MAX_TOQUES and fila.get("estado") == "CONTACTADO"
-        canal = "cerrar" if cerrar else (_norm_canal(fila.get("canal")) or "sin canal")
+        canal = "pausa" if fila.get("estado") == ESTADO_PAUSA else "cerrar" if cerrar else (_norm_canal(fila.get("canal")) or "sin canal")
         dato = ""
         if canal in ("llamada", "whatsapp"):
             dato = ficha.get("telefono") or ""
@@ -1023,13 +1066,14 @@ def cmd_hoy(args):
     grupos = agrupar_hoy(vivas, hoy, fichas)
     total = sum(len(g) for g in grupos.values())
     atras = sum(1 for g in grupos.values() for it in g if it["retraso_dias"] > 0)
-    orden = [c for c in list(ORDEN_CANALES) + ["sin canal", "cerrar"] if c in grupos]
+    orden = [c for c in list(ORDEN_CANALES) + ["sin canal", "cerrar", "pausa"] if c in grupos]
     lineas = ["Hoy (%s): %d cosas por hacer, %d de ellas atrasadas." % (hoy, total, atras)]
     if not total:
         lineas = ["Hoy (%s): nada pendiente. Próxima fecha: %s." % (hoy, min(
             [f["fecha_proxima"] for f in vivas if f.get("estado") in ESTADOS_ACTIVOS and f.get("fecha_proxima")] or ["—"]))]
     for c in orden:
-        titulo = "Cerrar (5 toques sin respuesta)" if c == "cerrar" else NOMBRE_CANAL.get(c, c.capitalize())
+        titulo = {"cerrar": "Pasar a EN_PAUSA (más de 3 toques sin respuesta)",
+                  "pausa": "Otra ronda de tres toques (EN_PAUSA vencidos)"}.get(c) or NOMBRE_CANAL.get(c, c.capitalize())
         lineas.append("")
         lineas.append("%s (%d)" % (titulo, len(grupos[c])))
         for it in grupos[c]:
@@ -1912,7 +1956,7 @@ def registrar(sub):
     raw = argparse.RawDescriptionHelpFormatter
     p = sub.add_parser("pipeline", help="seguimiento: alta, estado, hoy, nota, baja",
                        description="Seguimiento de contactos en leads/pipeline.csv y lista de exclusión.\n"
-                                   "Estados: " + ", ".join(ESTADOS) + ". Máximo %d toques, cambiando de canal." % MAX_TOQUES,
+                                   "Estados: " + ", ".join(ESTADOS) + ". Tres toques por ronda (uno al día, cambiando de canal); sin respuesta, EN_PAUSA y otra ronda a los 90 días.",
                        formatter_class=raw)
     _json(p)
     ps = p.add_subparsers(dest="accion", metavar="alta|estado|hoy|nota|baja")
@@ -1935,7 +1979,9 @@ def registrar(sub):
     e.add_argument("--resultado", help="sin_respuesta, negativa, interesado... (una negativa cierra en PERDIDO)")
     e.add_argument("--canal", help="canal que acabas de usar (por defecto el del pipeline)")
     e.add_argument("--accion", help="otra próxima acción distinta de la propuesta")
-    e.add_argument("--fecha", help="otra fecha para la próxima acción, AAAA-MM-DD")
+    e.add_argument("--fecha", "--hasta", dest="fecha",
+                   help="otra fecha para la próxima acción, AAAA-MM-DD; con EN_PAUSA («ahora no»), hasta cuándo se pausa "
+                        "(por defecto 90 días)")
     e.add_argument("--sin-toque", action="store_true", help="no sumar toque")
     _json(e)
     e.set_defaults(func=cmd_estado)
