@@ -195,6 +195,28 @@ class TestLlamadas(ConDir):
         self.assertIn("exclusión", texto)
         self.assertIn("caducada", texto)
 
+    def test_expediente_en_la_hoja(self):
+        # El mismo expediente que la orden diez: por dónde entrar, lo visto con su fuente, portales fuera
+        # y la web que ya no existe al final con su aviso.
+        fs = fichas()
+        tar, _ = salidas.seleccionar_llamadas(fs, {}, [], HOY)
+        self.assertTrue(all("dato" in t and "visto" in t for t in tar))
+        self.assertTrue(any(t["dato"] for t in tar))
+        primera = tar[0]["nombre"]
+        muerta = next(f for f in fs if f["nombre"] == primera)
+        muerta["senales"] = list(muerta.get("senales") or []) + [
+            {"senal": "web_caida", "valor": "no responde en dos comprobaciones: la dirección de la web ya no existe"}]
+        portal = dict(fs[0], id="cz_portal0001", nombre="Cerrajeros Madrid Centro", telefono="+34600111222",
+                      no_contactar=False, estado_ficha="activa", canal="llamada", municipio="Madrid")
+        tar2, desc2 = salidas.seleccionar_llamadas(fs + [portal], {}, [], HOY)
+        self.assertEqual(tar2[-1]["nombre"], primera)
+        self.assertIn("puede que haya cerrado", tar2[-1]["avisos"][0])
+        self.assertIn("portal", dict(desc2)["Cerrajeros Madrid Centro"])
+        md = salidas.render_llamadas_md(tar2, desc2, {}, HOY)
+        self.assertIn("Por dónde entrar", md)
+        self.assertIn("Lo que hemos visto", md)
+        self.assertIn("Por dónde entrar", salidas.render_llamadas_html(tar2, desc2, {}, HOY))
+
     def test_pipeline_cinco_toques_y_estado(self):
         fs = fichas()
         pipe = {fs[2]["id"]: {"id": fs[2]["id"], "estado": "CONTACTADO", "toques": "5"},
@@ -371,7 +393,8 @@ class TestRuta(ConDir):
             self.assertEqual(h.count(">%s<" % etiqueta), 4)
         self.assertEqual(h.count("Habló con quien manda"), 4)
         self.assertIn("Os busqué en Google y no encontré web propia.", h)      # frase de la ficha
-        self.assertIn("Dato previo: sin_web: solo ficha de mapas (2026-11-22)", h)
+        self.assertIn("No tiene web propia (su ficha pública)", h)
+        self.assertIn("Por dónde entrar", h)
         self.assertIn("Visita entre las 11:00 y las 12:30", h)
 
     def test_sin_qr_ni_imagenes_ni_scripts(self):

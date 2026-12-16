@@ -251,23 +251,26 @@ class TestSemana(Base):
     def test_los_seis_numeros_de_una_semana(self):
         self.sembrar()
         s = corridas.resumen_semana("2026-11-16", "2026-11-22")
-        self.assertEqual(s["numeros"], {"contactados": 4, "decisor": 2, "contadores": 2, "informes": 1,
-                                        "propuestas": 0, "clientes": 0})
+        self.assertEqual(s["numeros"], {"ofrecidos": 2, "contadores": 2, "demos_ofrecidas": 0, "demos_hechas": 0,
+                                        "informes": 1, "clientes": 0})
+        self.assertEqual(s["otros"], {"contactados": 4, "decisor": 2, "propuestas": 0})
         self.assertEqual(s["de_centralita"], 1)
         self.assertEqual((s["desde"], s["hasta"]), ("2026-11-16", "2026-11-22"))
 
     def test_la_semana_siguiente_no_repite_lo_anterior(self):
         self.sembrar()
         s = corridas.resumen_semana("2026-11-23", "2026-11-29")
-        self.assertEqual(s["numeros"], {"contactados": 2, "decisor": 2, "contadores": 0, "informes": 1,
-                                        "propuestas": 1, "clientes": 1})
+        self.assertEqual(s["numeros"], {"ofrecidos": 0, "contadores": 0, "demos_ofrecidas": 0, "demos_hechas": 0,
+                                        "informes": 1, "clientes": 1})
+        self.assertEqual(s["otros"], {"contactados": 2, "decisor": 2, "propuestas": 1})
         self.assertEqual(s["de_centralita"], 0)          # A ya tenía contador de la semana anterior
 
     def test_acumulado_hasta_la_fecha(self):
         self.sembrar()
         s = corridas.resumen_semana("2026-11-23", "2026-11-29")
-        self.assertEqual(s["acumulado"], {"contactados": 4, "decisor": 2, "contadores": 2, "informes": 2,
-                                          "propuestas": 1, "clientes": 1})
+        self.assertEqual(s["acumulado"], {"ofrecidos": 2, "contadores": 2, "demos_ofrecidas": 0, "demos_hechas": 0,
+                                          "informes": 2, "clientes": 1})
+        self.assertEqual(s["acumulado_otros"], {"contactados": 4, "decisor": 2, "propuestas": 1})
 
     def test_cuenta_negocios_no_toques(self):
         self.sembrar()
@@ -280,7 +283,8 @@ class TestSemana(Base):
         corridas.deshacer(A)
         s = corridas.resumen_semana("2026-11-01", "2099-12-31")
         self.assertEqual(s["numeros"]["contadores"], 0)
-        self.assertEqual(s["numeros"]["contactados"], 0)
+        self.assertEqual(s["numeros"]["ofrecidos"], 0)
+        self.assertEqual(s["otros"]["contactados"], 0)
 
     def test_notas_y_altas_no_son_contactos(self):
         self.pon_fichas()
@@ -288,7 +292,39 @@ class TestSemana(Base):
         self.evento(A, "2026-11-17", "NUEVO", tipo="nota")
         self.evento(B, "2026-11-17", "NO_CONTACTAR", tipo="baja")
         s = corridas.resumen_semana("2026-11-16", "2026-11-22")
-        self.assertEqual(sum(s["numeros"].values()), 0)
+        self.assertEqual(sum(s["numeros"].values()) + sum(s["otros"].values()), 0)
+
+    def test_ofertas_y_demos_se_apuntan_hablando(self):
+        self.pon_fichas()
+        r = corridas.aplicar({"id": A, "estado": "ofrecí el contador"}, "voz")
+        self.assertTrue(r["ok"])
+        self.assertEqual((self.fila(A)["estado"], self.fila(A)["resultado"], self.fila(A)["toques"]),
+                         ("CONTACTADO", "contador_ofrecido", "1"))
+        corridas.aplicar({"id": B, "estado": "contador"}, "voz")              # instalado sin apuntar la oferta
+        corridas.aplicar({"id": B, "estado": "ofrecí la demo"}, "voz")        # ya va más avanzado: no retrocede
+        self.assertEqual((self.fila(B)["estado"], self.fila(B)["resultado"]), ("CONTADOR", "demo_ofrecida"))
+        toques = self.fila(B)["toques"]
+        corridas.aplicar({"id": B, "estado": "demo hecha"}, "voz")
+        self.assertEqual((self.fila(B)["estado"], self.fila(B)["toques"]), ("CONTADOR", toques))   # una demo no gasta toque
+        corridas.aplicar({"id": C, "estado": "demo hecha"}, "voz")            # demo sin apuntar la oferta
+        self.assertEqual(self.fila(C)["estado"], "RESPONDIO")
+        s = corridas.resumen_semana("2026-11-01", "2099-12-31")
+        self.assertEqual(s["numeros"], {"ofrecidos": 2, "contadores": 1, "demos_ofrecidas": 2, "demos_hechas": 2,
+                                        "informes": 0, "clientes": 0})
+
+    def test_lo_ofrecido_una_semana_no_se_repite_al_instalar_la_siguiente(self):
+        self.pon_fichas()
+        self.evento(A, "2026-11-17", "CONTACTADO", tipo="toque", resultado="contador_ofrecido")
+        self.evento(A, "2026-11-24", "CONTADOR", de="CONTACTADO")
+        self.evento(A, "2026-11-25", "CONTADOR", de="CONTADOR", tipo="nota", resultado="demo_ofrecida")
+        self.evento(A, "2026-12-01", "INFORME", de="CONTADOR")
+        self.evento(A, "2026-12-01", "INFORME", de="INFORME", tipo="nota", resultado="demo_hecha")
+        n = lambda d, h: corridas.resumen_semana(d, h)["numeros"]
+        self.assertEqual((n("2026-11-16", "2026-11-22")["ofrecidos"], n("2026-11-16", "2026-11-22")["contadores"]), (1, 0))
+        self.assertEqual((n("2026-11-23", "2026-11-29")["ofrecidos"], n("2026-11-23", "2026-11-29")["contadores"]), (0, 1))
+        self.assertEqual((n("2026-11-23", "2026-11-29")["demos_ofrecidas"], n("2026-11-23", "2026-11-29")["demos_hechas"]), (1, 0))
+        dic = n("2026-11-30", "2026-12-06")
+        self.assertEqual((dic["demos_ofrecidas"], dic["demos_hechas"], dic["informes"]), (0, 1, 1))
 
     def test_contadores_a_la_espera_de_informe(self):
         self.pon_fichas()
@@ -308,8 +344,9 @@ class TestSemana(Base):
         t = corridas.texto_semana(corridas.resumen_semana("2026-11-16", "2026-11-22"))
         lineas = t.split("\n")
         self.assertEqual(lineas[0], "Semana del lunes 16 de noviembre al domingo 22 de noviembre de 2026")
-        self.assertEqual(lineas[2:8], ["Negocios contactados: 4", "Conversaciones con quien decide: 2",
-                                       "Contadores instalados: 2", "Reuniones de informe: 1", "Propuestas: 0", "Clientes: 0"])
+        self.assertEqual(lineas[2:8], ["Contadores ofrecidos: 2", "Contadores instalados: 2", "Demos ofrecidas: 0",
+                                       "Demos hechas: 0", "Reuniones del informe: 1", "Clientes: 0"])
+        self.assertIn("negocios contactados 4 · conversaciones con quien decide 2 · propuestas 0", t)
         self.assertIn("1 es un informe de centralita", t)
         self.assertIn("Acumulado hasta el domingo 22 de noviembre", t)
         self.assertIn("Cómo se cuenta", t)
@@ -553,7 +590,7 @@ class TestConocidos(Base):
         ana = next(f for f in comun.cargar_fichas() if f["nombre"] == "Peluquería Ana")
         corridas.aplicar({"id": ana["id"], "estado": "hablé con la dueña"}, "voz")
         s = corridas.resumen_semana("2026-01-01", "2099-12-31")
-        self.assertEqual((s["numeros"]["contactados"], s["numeros"]["decisor"]), (1, 1))
+        self.assertEqual((s["otros"]["contactados"], s["otros"]["decisor"]), (1, 1))
 
     def test_tras_el_primer_toque_propone_otro_canal(self):
         conocidos.alta(LISTA[1:2])                        # sin teléfono: fila sin canal

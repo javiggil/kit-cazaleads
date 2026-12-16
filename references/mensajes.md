@@ -4,7 +4,7 @@ Orígenes: `fuentes-geo-rutas-y-canal.md` §3 (puerta, llamada, hoja, cadencia),
 
 ## 1. Barandillas (valen para todas las piezas)
 
-1. **Todo hecho sobre el negocio sale de la ficha** (`leads/fichas.jsonl`: `senales`, `auditoria_web`, `categoria`, `horario`). Si no está, no se afirma; se escribe sin ese dato. Nada de «he visto que…» sin `evidencia_url`.
+1. **Todo hecho sobre el negocio sale de la ficha** (`leads/fichas.jsonl`: `senales`, `auditoria_web`, `categoria`, `horario`). Si no está, no se afirma; se escribe sin ese dato. Nada de «he visto que…» sin `evidencia_url`. Para elegir el hecho, empieza por «Por dónde entrar» de la hoja de llamadas o de la ruta (`scripts/expediente.py`): ya es el dato más fuerte de la ficha, con su fuente en «Lo que hemos visto».
 2. Señal con más de su caducidad (`caduca`) o sin verificar: no se usa. «Sin reserva online» leído de la home es pista para el humano, no argumento.
 3. **Topes de longitud:** puerta 45 palabras; llamada 60 en la apertura; DM 50; WhatsApp 50; email 70; carta 120; hoja de una página 90.
 4. **Una sola petición** por pieza. Una sola pregunta, y no de sí/no al abrir.
