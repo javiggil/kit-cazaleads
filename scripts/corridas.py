@@ -12,8 +12,9 @@ Qué hace
         de bajas y negativas, bajas a exclusion.csv) y añade siempre el evento al historial;
       - calcula las cifras de seguimiento por corrida o de todas (resumen);
       - saca los seis números de una semana, listos para pegar en un formulario (resumen_semana, orden
-        «semana»): negocios contactados, conversaciones con quien decide, contadores instalados, reuniones
-        de informe, propuestas y clientes. Cuenta negocios distintos en el historial y dice de qué fechas son.
+        «semana»): contadores ofrecidos, contadores instalados, demos ofrecidas, demos hechas, reuniones
+        del informe y clientes. Cuenta negocios distintos en el historial y dice de qué fechas son. Aparte
+        da los contactados, las conversaciones con quien decide y las propuestas.
     No envía nada, no toca la red.
 
 Uso
@@ -66,6 +67,15 @@ ETAPA = {"PERDIDO": 1, "CONTACTADO": 1, "RESPONDIO": 2, "CITA": 3, "CONTADOR": 4
 # Resultado que marca una conversación con quien decide (el dueño, el gerente). Es uno de los seis números
 # de la semana; también se marca con «decisor»: true en un cambio.
 RESULTADO_DECISOR = "decisor"
+# Los pasos del método que no son un estado: se apuntan como resultado de un toque y son tres de los seis
+# números de la semana (contadores ofrecidos, demos ofrecidas y demos hechas).
+RES_CONTADOR_OFRECIDO = "contador_ofrecido"
+RES_DEMO_OFRECIDA = "demo_ofrecida"
+RES_DEMO_HECHA = "demo_hecha"
+# Resultados que se apuntan sin hacer retroceder al negocio si ya iba más avanzado.
+RESULTADOS_DE_PASO = (RESULTADO_DECISOR, RES_CONTADOR_OFRECIDO, RES_DEMO_OFRECIDA, RES_DEMO_HECHA)
+# Una demo es una reunión, no un intento de contacto: no gasta ninguno de los tres toques de la ronda.
+RESULTADOS_SIN_TOQUE = (RES_DEMO_OFRECIDA, RES_DEMO_HECHA)
 # Estados a los que no se llega sin haber hablado con quien decide (hay que firmar una hoja o cerrar algo).
 ESTADOS_CON_DECISOR = ("CONTADOR", "INFORME", "PROPUESTA", "GANADO")
 # Lo que cuenta como «negocio contactado» en una semana: un toque o un paso a cualquiera de estos estados.
@@ -104,6 +114,15 @@ ESTADOS_LLANOS = {
     "hable con recepcion": ("CONTACTADO", False, "filtro"), "hable con la recepcionista": ("CONTACTADO", False, "filtro"),
     "me atendio recepcion": ("CONTACTADO", False, "filtro"),
     # método del contador de llamadas perdidas
+    "ofreci el contador": ("CONTACTADO", False, RES_CONTADOR_OFRECIDO),
+    "le ofreci el contador": ("CONTACTADO", False, RES_CONTADOR_OFRECIDO),
+    "he ofrecido el contador": ("CONTACTADO", False, RES_CONTADOR_OFRECIDO),
+    "contador ofrecido": ("CONTACTADO", False, RES_CONTADOR_OFRECIDO),
+    "ofreci la demo": ("RESPONDIO", False, RES_DEMO_OFRECIDA), "le ofreci la demo": ("RESPONDIO", False, RES_DEMO_OFRECIDA),
+    "he ofrecido la demo": ("RESPONDIO", False, RES_DEMO_OFRECIDA), "demo ofrecida": ("RESPONDIO", False, RES_DEMO_OFRECIDA),
+    "demo hecha": ("RESPONDIO", False, RES_DEMO_HECHA), "hice la demo": ("RESPONDIO", False, RES_DEMO_HECHA),
+    "le hice la demo": ("RESPONDIO", False, RES_DEMO_HECHA), "he hecho la demo": ("RESPONDIO", False, RES_DEMO_HECHA),
+    "le ensene la demo": ("RESPONDIO", False, RES_DEMO_HECHA),
     "contador": ("CONTADOR", False, "contador"), "contador instalado": ("CONTADOR", False, "contador"),
     "instale el contador": ("CONTADOR", False, "contador"), "he instalado el contador": ("CONTADOR", False, "contador"),
     "le puse el contador": ("CONTADOR", False, "contador"), "contador puesto": ("CONTADOR", False, "contador"),
@@ -715,8 +734,9 @@ def _aplicar(cambio, origen):
     if est and est != "NO_CONTACTAR" and not resultado:
         resultado = res_implicito
     con_decisor = bool(cambio.get("decisor")) or _plano(resultado) == RESULTADO_DECISOR
-    if res_implicito == RESULTADO_DECISOR and _etapa_de((fila or {}).get("estado")) >= ETAPA["RESPONDIO"]:
-        sin_cambio = True                                     # ya iba más avanzado: se apunta la conversación, no retrocede
+    if res_implicito in RESULTADOS_DE_PASO and _etapa_de((fila or {}).get("estado")) >= ETAPA.get(est, 99):
+        sin_cambio = True                                     # ya iba más avanzado: se apunta el paso, no retrocede
+    sin_toque = bool(cambio.get("sin_toque")) or resultado in RESULTADOS_SIN_TOQUE
     if con_decisor and not est and (fila or {}).get("estado") in (None, "", "NUEVO", "CONTACTADO"):
         est, sin_cambio = "RESPONDIO", False                  # hablar con quien decide ya es una respuesta
     proxima_txt = str(cambio.get("proxima") or "").strip()
@@ -761,13 +781,13 @@ def _aplicar(cambio, origen):
         if sin_cambio:                                        # «no estaba»: toque sin cambio de estado
             if de in ("NUEVO", "CONTACTADO", "EN_PAUSA"):
                 r = pipeline.cambiar_estado(fila, "CONTACTADO", ficha, hoy, nota, resultado or "no_estaba", canal,
-                                            cambio.get("accion"), fecha_para_estado, bool(cambio.get("sin_toque")))
+                                            cambio.get("accion"), fecha_para_estado, sin_toque)
                 if r["estado"] != "EN_PAUSA":          # el tercer toque sin respuesta sí pausa; si no, se queda como estaba
                     fila["estado"] = de if de != "EN_PAUSA" else "CONTACTADO"
                     r["estado"] = fila["estado"]
             else:                                             # ya avanzado: suma el toque y deja el estado
                 toques = int(fila.get("toques") or 0)
-                if toques < pipeline.MAX_TOQUES and not cambio.get("sin_toque"):
+                if toques < pipeline.MAX_TOQUES and not sin_toque:
                     toques += 1
                     fila["toques"] = str(toques)
                     r["toque"] = True
@@ -783,7 +803,7 @@ def _aplicar(cambio, origen):
             tipo = "toque" if r["toque"] else "nota"
         else:
             r = pipeline.cambiar_estado(fila, est, ficha, hoy, nota, resultado, canal, cambio.get("accion"),
-                                        fecha_para_estado, bool(cambio.get("sin_toque")))
+                                        fecha_para_estado, sin_toque)
             if r["toque"]:
                 tipo = "toque"
             elif r["estado"] == "NO_CONTACTAR":
@@ -1055,9 +1075,13 @@ def historial(id_=None, corrida=None, limite=200):
 # resumen de la semana: los seis números del resumen semanal
 # ---------------------------------------------------------------------------
 
-NUMEROS_SEMANA = (("contactados", "Negocios contactados"), ("decisor", "Conversaciones con quien decide"),
-                  ("contadores", "Contadores instalados"), ("informes", "Reuniones de informe"),
-                  ("propuestas", "Propuestas"), ("clientes", "Clientes"))
+# Los seis del método, en su orden: son los que se pegan donde lleves el seguimiento.
+NUMEROS_SEMANA = (("ofrecidos", "Contadores ofrecidos"), ("contadores", "Contadores instalados"),
+                  ("demos_ofrecidas", "Demos ofrecidas"), ("demos_hechas", "Demos hechas"),
+                  ("informes", "Reuniones del informe"), ("clientes", "Clientes"))
+# Lo que se sigue contando aparte, para quien quiera mirarlo: no va al formulario.
+OTROS_SEMANA = (("contactados", "Negocios contactados"), ("decisor", "Conversaciones con quien decide"),
+                ("propuestas", "Propuestas"))
 
 
 def semana_de(fecha=None, actual=False, hoy=None):
@@ -1075,18 +1099,29 @@ def semana_de(fecha=None, actual=False, hoy=None):
 
 
 def _contar_semana(eventos, ids, desde, hasta, antes_con_contador):
-    """Los seis números de los eventos (ya sin lo deshecho) de [desde, hasta] para los leads de `ids`.
-    -> {clave: conjunto de ids}, más «centralita» (informes sin contador previo)."""
-    c = {k: set() for k, _ in NUMEROS_SEMANA}
+    """Los seis números (y los tres de aparte) de los eventos (ya sin lo deshecho) de [desde, hasta] para los
+    leads de `ids`. -> {clave: conjunto de ids}, más «centralita» (informes sin contador previo).
+    Un contador instalado cuenta como ofrecido si no se había apuntado la oferta antes, y una demo hecha como
+    ofrecida: así ningún paso sale mayor que el anterior solo porque no se apuntó."""
+    c = {k: set() for k, _ in NUMEROS_SEMANA + OTROS_SEMANA}
     c["centralita"] = set()
     con_contador = set(antes_con_contador)
+    ofrecido, con_demo = set(antes_con_contador), set()
     for e in sorted(eventos, key=lambda x: str(x.get("ts"))):
         i, d = e.get("id"), str(e.get("ts") or "")[:10]
         if i not in ids or not d or d > hasta:
             continue
         a, de, tipo = e.get("a"), e.get("de"), e.get("tipo")
+        res = str(e.get("resultado") or "")
         dentro = d >= desde
         entra = a != de
+        if dentro and tipo != "baja":
+            if res == RES_CONTADOR_OFRECIDO or (entra and a == "CONTADOR" and i not in ofrecido):
+                c["ofrecidos"].add(i)
+            if res == RES_DEMO_OFRECIDA or (res == RES_DEMO_HECHA and i not in con_demo):
+                c["demos_ofrecidas"].add(i)
+            if res == RES_DEMO_HECHA:
+                c["demos_hechas"].add(i)
         if dentro:
             if tipo == "toque" or (tipo in ("estado", "cita") and entra and a in ESTADOS_DE_CONTACTO):
                 c["contactados"].add(i)
@@ -1099,12 +1134,19 @@ def _contar_semana(eventos, ids, desde, hasta, antes_con_contador):
                 if i not in con_contador:                     # informe sin contador: salió de su centralita
                     c["contadores"].add(i)
                     c["centralita"].add(i)
+                    if i not in ofrecido:
+                        c["ofrecidos"].add(i)
             if entra and a == "PROPUESTA":
                 c["propuestas"].add(i)
             if entra and a == "GANADO":
                 c["clientes"].add(i)
         if a == "CONTADOR":
             con_contador.add(i)
+        if tipo != "baja":
+            if res == RES_CONTADOR_OFRECIDO or a in ("CONTADOR", "INFORME"):
+                ofrecido.add(i)
+            if res in (RES_DEMO_OFRECIDA, RES_DEMO_HECHA):
+                con_demo.add(i)
     return c
 
 
@@ -1141,9 +1183,11 @@ def resumen_semana(desde=None, hasta=None, corrida=None, hoy=None):
     return {
         "desde": desde, "hasta": hasta, "corrida": cid or "todas", "nombre": c["nombre"] if c else "Todas las corridas",
         "numeros": {k: len(sem[k]) for k, _ in NUMEROS_SEMANA},
+        "otros": {k: len(sem[k]) for k, _ in OTROS_SEMANA},
         "de_centralita": len(sem["centralita"]),
         "acumulado": {k: len(acu[k]) for k, _ in NUMEROS_SEMANA},
-        "negocios": {k: sorted(nombres.get(i) or i for i in sem[k]) for k, _ in NUMEROS_SEMANA},
+        "acumulado_otros": {k: len(acu[k]) for k, _ in OTROS_SEMANA},
+        "negocios": {k: sorted(nombres.get(i) or i for i in sem[k]) for k, _ in NUMEROS_SEMANA + OTROS_SEMANA},
         "pendientes_de_informe": pendientes,
         "movimientos": sum(1 for e in eventos_v if e.get("id") in ids and desde <= str(e.get("ts") or "")[:10] <= hasta),
     }
@@ -1173,18 +1217,22 @@ def texto_semana(s, detalle=True):
     if s["de_centralita"]:
         L.append("De los contadores, %d %s de centralita (informe sin contador)." % (
             s["de_centralita"], "es un informe" if s["de_centralita"] == 1 else "son informes"))
-    a = s["acumulado"]
-    L.append("Acumulado hasta el %s: contactados %d · con quien decide %d · contadores %d · informes %d · "
-             "propuestas %d · clientes %d." % (_fecha_larga(s["hasta"], con_anio=False), a["contactados"], a["decisor"],
-                                               a["contadores"], a["informes"], a["propuestas"], a["clientes"]))
+    a, o = s["acumulado"], s["otros"]
+    L.append("Acumulado hasta el %s: contadores ofrecidos %d · instalados %d · demos ofrecidas %d · demos hechas %d · "
+             "reuniones del informe %d · clientes %d." % (
+                 _fecha_larga(s["hasta"], con_anio=False), a["ofrecidos"], a["contadores"], a["demos_ofrecidas"],
+                 a["demos_hechas"], a["informes"], a["clientes"]))
+    L.append("Aparte, esa semana: negocios contactados %d · conversaciones con quien decide %d · propuestas %d." % (
+        o["contactados"], o["decisor"], o["propuestas"]))
     if s["pendientes_de_informe"]:
         L.append("Contadores a la espera de informe: " + "; ".join(
             "%s%s" % (x["nombre"], " (informe el %s)" % x["informe_el"] if x["informe_el"] else "") for x in s["pendientes_de_informe"]) + ".")
     if not s["movimientos"]:
         L.append("No hay nada apuntado en esas fechas. Si hiciste contactos, apúntalos y vuelve a sacar el resumen.")
-    L.append("Cómo se cuenta: negocios distintos, según lo que apuntaste en esas fechas. «Contactado» es un toque o un "
-             "avance; «con quien decide», lo que apuntaste así más los contadores, informes, propuestas y cierres; un "
-             "informe de centralita cuenta también como contador.")
+    L.append("Cómo se cuenta: negocios distintos, según lo que apuntaste en esas fechas. Un contador instalado cuenta "
+             "también como ofrecido si no habías apuntado la oferta, y una demo hecha como ofrecida. Un informe de "
+             "centralita cuenta también como contador. Las ofertas y las demos se apuntan con «ofrecí el contador», "
+             "«ofrecí la demo» y «demo hecha».")
     return "\n".join(L)
 
 

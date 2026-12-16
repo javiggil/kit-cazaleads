@@ -22,7 +22,13 @@ Cada paso se puede pedir suelto. Por ejemplo: «solo búscame 50 clínicas denta
 
 ## Empezar
 
-Necesitas Claude Code instalado y cazaleads copiada en su carpeta de skills. La línea exacta para copiarla está en el [README](../README.md). Por detrás cazaleads usa Python 3.9 o superior, pero no tienes que tocarlo. No hace falta ninguna clave ni cuenta más.
+Necesitas Claude Code instalado y cazaleads en su carpeta de skills. Se baja con una línea en la terminal:
+
+```
+git clone https://github.com/javiggil/kit-cazaleads.git ~/.claude/skills/cazaleads
+```
+
+Si prefieres tenerla en otra carpeta y enlazarla, el [README](../README.md) dice cómo. Por detrás cazaleads usa Python 3.9 o superior, pero no tienes que tocarlo. No hace falta ninguna clave ni cuenta.
 
 Abre Claude Code en la carpeta donde quieras trabajar y escribe:
 
@@ -50,12 +56,13 @@ Claude cuenta primero cuántos negocios hay en tu zona. Si salen miles, te propo
 
 Esto es lo que verás en el panel al terminar:
 
-![Panel con las cifras de una búsqueda: 127 negocios, 4 contactados, 1 respondió, 1 cita, 0 ganados, y unas frases que lo resumen.](img/cifras.png)
-*Datos de una prueba: los negocios existen, pero las citas y los «no estaba» son inventados.*
+![Panel con las cifras de una búsqueda: 22 negocios, 5 contactados, 3 respondieron, 1 cita, 0 ganados, y unas frases que lo resumen.](img/cifras.png)
+*Datos de ejemplo. Los negocios de todas las capturas de esta guía son inventados: nombres, calles, teléfonos y webs. Las citas y los «no estaba» también.*
 
 Y esta es la lista, con los mejores primero:
 
-*Datos de una prueba. Los teléfonos están tapados.*
+![Lista de negocios del panel, ordenados por puntuación. Cada uno lleva su número de 0 a 100, el motivo, el estado, el canal y el siguiente paso.](img/lista.png)
+*Datos de ejemplo. Los teléfonos son inventados.*
 
 Cada negocio lleva un número de 0 a 100. Cuanto más alto, mejor encaja con lo que vendes y con lo que has contado de tu cliente ideal. Esa puntuación sale de reglas fijadas con criterio razonable, no de resultados de ventas comprobados: sirve para ordenar, no para prometer nada.
 
@@ -63,8 +70,8 @@ Cada negocio lleva un número de 0 a 100. Cuanto más alto, mejor encaja con lo 
 
 Al abrir un negocio, el panel dice por qué está en tu lista. Son frases sacadas de su ficha, por ejemplo «es de la categoría que buscas» o «no tiene reserva online». Debajo ves de dónde sale cada dato.
 
-![Ficha de un negocio en el panel: cómo contactarle, avisos legales, por qué él, señales y de dónde sale cada dato.](img/por-que-el.png)
-*Datos de una prueba.*
+![Ficha de un negocio en el panel: cómo contactarle, los avisos legales y la lista de «por qué él», que empieza por «Muchas reseñas (198): suele tener mucho teléfono».](img/por-que-el.png)
+*Datos de ejemplo.*
 
 Si un dato no se ha encontrado, la ficha dice «no encontrado» y qué fuentes se probaron. Que falte un dato no significa que el negocio no lo tenga.
 
@@ -88,11 +95,13 @@ Por defecto, «cerca» es una distancia que aguantas andando, unos 20 minutos. S
 
 Para los negocios que conviene visitar, Claude te monta una ruta de puerta a puerta: hasta 12 negocios a menos de 2 kilómetros de tu punto de salida, ordenados para andar lo menos posible. Dile: «monta la ruta de visitas de mañana».
 
-*Datos de una prueba. El mapa es de OpenStreetMap.*
+![Mapa con la ruta de diez paradas numeradas, 4 kilómetros y 53 minutos a pie, con los botones para abrirla en Google Maps, en Apple Maps o imprimir la hoja.](img/ruta-mapa.png)
+*Datos de ejemplo: las paradas son puntos inventados sobre un mapa real de OpenStreetMap.*
 
 Desde el panel puedes abrir la ruta en Google Maps o en Apple Maps, o sacar la **hoja para imprimir**. La hoja es una página con el dibujo de la ruta, una chuleta de qué decir al entrar y los enlaces de cada tramo.
 
-*Datos de una prueba.*
+![Hoja de la ruta: título, dibujo con las diez paradas unidas por una línea y una caja con qué decir al entrar.](img/hoja-ruta.png)
+*Datos de ejemplo.*
 
 Si vas a seguirla desde el móvil, pídele «la ruta para el móvil»: parte los enlaces de Google en tramos de tres paradas, que es lo que admite el teléfono. La hoja no lleva códigos QR; los enlaces van escritos para pulsarlos o teclearlos.
 
@@ -100,7 +109,8 @@ Si vas a seguirla desde el móvil, pídele «la ruta para el móvil»: parte los
 
 Para los negocios cuyo canal es llamar, Claude te prepara una **hoja de llamadas**: hasta 30 negocios, de mayor a menor puntuación, con su teléfono, la mejor franja para llamar según el tipo de negocio, una frase de apertura y unas casillas para apuntar cómo fue.
 
-*Datos de una prueba. El teléfono está tapado.*
+![Una llamada de la hoja: teléfono, franja recomendada, por dónde entrar, frase de apertura, avisos y casillas con los nueve pasos y con los resultados posibles.](img/hoja-llamadas.png)
+*Datos de ejemplo. El teléfono es inventado.*
 
 El guion de la llamada tiene nueve pasos. Lo basa en el método de llamada en frío de Alex Hormozi, y solo usa lo que se ha podido comprobar en sus propias fuentes:
 
@@ -127,7 +137,7 @@ En España, nada más empezar la llamada hay que decir:
 Cualquier negativa clara se respeta en el acto: cuelgas, lo apuntas y no vuelves a llamar. Antes de llamar a un autónomo conviene mirar la Lista Robinson (un registro de quien no quiere publicidad). Y desde el 17 de octubre de 2026 las llamadas comerciales deben salir de un número que empiece por 400. Si eres una empresa pequeña, no está claro que te obligue, pero pueden bloquearte la llamada: pregunta a tu operador. Todo esto sale también en la propia hoja, en un recuadro al principio:
 
 ![Recuadro de la hoja de llamadas con lo que la ley obliga a decir, una frase de arranque para adaptar y los avisos antes de empezar.](img/hoja-ley.png)
-*Datos de una prueba.*
+*Datos de ejemplo.*
 
 ## Apuntar lo que pasó
 
@@ -139,7 +149,8 @@ Después de visitar o llamar, cuéntaselo a Claude como se lo contarías a un co
 
 También puedes hacerlo con un toque en el panel. Al abrir un negocio salen estos botones:
 
-*Datos de una prueba. El teléfono y el email están tapados.*
+![Ficha de un negocio en el panel con los botones para apuntar: «No estaba», «Hablé», «Hablé con quien decide», «Cita», «Ofrecí el contador», «Contador instalado», «Ofrecí la demo», «Demo hecha», «Informe entregado», «Propuesta», «Ganado», «Ahora no» y «No interesa». Debajo, un cuadro para una nota, la fecha de la próxima vez y el botón «No contactar nunca más».](img/ficha-apuntar.png)
+*Datos de ejemplo. El teléfono y el email son inventados. Los botones del contador y de la demo solo salen si vendes con el contador de llamadas.*
 
 **Si te dicen «no me llames más».** Un «no me interesa» cierra ese contacto como perdido. Una petición de que no vuelvas a contactar es distinta: se apunta en una lista de exclusión y esa persona no vuelve a salir en nada, ni siquiera si repites la búsqueda o importas una lista nueva. Es lo único que no se puede deshacer. Todo lo demás queda en un historial y se puede deshacer.
 
@@ -156,7 +167,7 @@ El panel corre en tu ordenador. Pídele a Claude «ábreme el panel». Se actual
 
 ## Empieza por quien conoces
 
-Antes de ir a puerta fría, dile a Claude a quién conoces: «mi prima Ana tiene una peluquería en Getafe, mi cuñado Luis conoce al dueño del Taller Ruiz, y Pepe, el del gimnasio, dice que conoce a alguien con una clínica». Claude lo apunta en el mismo sitio que los negocios de las búsquedas, cada uno con quién te lleva hasta él y qué tienes que hacer primero («Hablar con Ana», «Pedir a Luis que te presente»).
+Antes de ir a negocios que no te conocen, dile a Claude a quién conoces: «mi prima Ana tiene una peluquería en Getafe, mi cuñado Luis conoce al dueño del Taller Ruiz, y Pepe, el del gimnasio, dice que conoce a alguien con una clínica». Claude lo apunta en el mismo sitio que los negocios de las búsquedas, cada uno con quién te lleva hasta él y qué tienes que hacer primero («Hablar con Ana», «Pedir a Luis que te presente»).
 
 No hace falta que sepas el nombre del negocio: se queda como «por concretar» y lo completas cuando lo sepas. Y si uno de tus conocidos resulta ser un negocio que ya había salido en una búsqueda, Claude los junta, para que no acabes llamando en frío a alguien al que podías entrar presentado.
 
@@ -164,9 +175,28 @@ Lo que le digas de tus conocidos se queda en tu ordenador.
 
 ## Si vendes con el contador de llamadas
 
-Cuando instales un contador en un negocio, díselo a Claude: «le he instalado el contador a la peluquería». Queda apuntado y la reunión de informe se pone sola a una semana. Cuando vuelvas con el informe, «ya le he entregado el informe al taller». Y cuando hables con el dueño y no con recepción, dilo así: «hablé con la dueña».
+Cuéntale a Claude cada paso, con tus palabras:
 
-**Los números del lunes.** Pídele «dame los números de la semana». Te da seis, con las fechas de las que son: negocios contactados, conversaciones con quien decide, contadores instalados, reuniones de informe, propuestas y clientes. Los copias y los pegas en el formulario. Claude no los envía. También están en el panel, con un botón de copiar.
+- Cuando le ofrezcas el contador a un negocio: «le ofrecí el contador al taller». Cuenta como uno de los tres toques de la ronda.
+- Cuando lo instales: «le he instalado el contador a la peluquería». Queda apuntado y la reunión de informe se pone sola a una semana.
+- Cuando le ofrezcas la demo: «le ofrecí la demo a la clínica». Y cuando la hagas: «le hice la demo a la clínica». Las demos no gastan ninguno de los tres toques.
+- Cuando vuelvas con el informe: «ya le he entregado el informe al taller».
+- Cuando hables con el dueño y no con recepción, dilo así: «hablé con la dueña».
+
+Si prefieres el panel, al abrir un negocio tienes un botón para cada uno: «Ofrecí el contador», «Contador instalado», «Ofrecí la demo», «Demo hecha» e «Informe entregado». Apuntar una oferta o una demo nunca hace retroceder a un negocio que ya iba más avanzado.
+
+**Los números del lunes.** Pídele «dame los números de la semana». Te da seis, con las fechas de las que son y en este orden:
+
+1. Contadores ofrecidos
+2. Contadores instalados
+3. Demos ofrecidas
+4. Demos hechas
+5. Reuniones del informe
+6. Clientes
+
+Los copias y los pegas en el formulario. Claude no los envía. También están en el panel, con un botón de copiar.
+
+Cada número cuenta negocios distintos. Si instalaste un contador sin haber apuntado antes que lo ofreciste, cuenta también como ofrecido, y una demo hecha cuenta también como ofrecida. Debajo de los seis, Claude te dice aparte cuántos negocios contactaste, con cuántos hablaste con quien decide y cuántas propuestas hiciste. Eso es para ti: no va al formulario.
 
 Salen de lo que has ido apuntando. Si un número te parece bajo, lo normal es que te falte apuntar algo: díselo y vuelve a pedirlos.
 
@@ -178,8 +208,8 @@ Desde fuera eso se ve poco, así que al principio casi todos salen con una nota 
 
 Es una pista de dónde cabe más, no una promesa de venta. Que el dueño confíe en ti pesa más que cualquier número.
 
-![Tabla del panel que compara búsquedas: negocios, contactados, citas, ganados y citas por contacto, con el canal y la fuente que más citas dan.](img/comparar.png)
-*Datos de una prueba.*
+![Tabla del panel que compara dos búsquedas: negocios, contactados, citas, ganados y citas por contacto, con el canal y la fuente que más citas dan.](img/comparar.png)
+*Datos de ejemplo.*
 
 También puedes preguntar «¿cómo va?» o «¿qué funciona?» y Claude te responde con esas mismas cifras. Y cuando pasen unos días, «qué hay de nuevo desde la última vez» repite tus búsquedas y te cuenta solo lo nuevo, lo cambiado y lo que ha desaparecido. Si has apuntado resultados, la puntuación puede ajustarse un poco con ellos, como máximo 15 puntos y de forma reversible.
 

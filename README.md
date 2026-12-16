@@ -43,16 +43,16 @@ cazaleads es una carpeta. No hay nada que instalar.
 
 Requisitos: Claude Code y Python 3.9 o superior. Los scripts usan solo la biblioteca estándar de Python.
 
-Clónala en `~/.claude/skills/cazaleads`:
+Clónala en la carpeta de skills de Claude Code:
 
 ```
 git clone https://github.com/javiggil/kit-cazaleads.git ~/.claude/skills/cazaleads
 ```
 
-O, si ya la tienes en otra carpeta, enlázala:
+Si prefieres tenerla en otra carpeta, bájala allí y enlázala:
 
 ```
-ln -s /ruta/donde/descargaste/cazaleads ~/.claude/skills/cazaleads
+ln -s /ruta/donde/la/bajaste/cazaleads ~/.claude/skills/cazaleads
 ```
 
 Para comprobar que funciona, desde la carpeta de la skill:
@@ -104,12 +104,13 @@ También hay `cache/` (respuestas guardadas para no repetir peticiones) y `vigia
 | Dices | Qué hace |
 |---|---|
 | «Búscame clientes» | Si no hay `negocio.md`, hace la entrevista. Después elige fuentes, mide, busca, junta, puntúa y te enseña los 10 mejores con su porqué y su canal. |
+| «Dame diez leads rápidos en Getafe» | `cz diez --zona Getafe`: en menos de un minuto, los diez mejores con teléfono de la zona, cada uno con por dónde entrar, lo que se ha visto en su web con su fuente y la franja para llamar. Sin entrevista ni seguimiento; con `--oferta` y `--precio` lo ajusta a lo que vendes. |
 | «Búscame 50 clínicas dentales en Málaga» | Mide cuántas hay, busca en al menos dos fuentes, las fusiona y te da cobertura de teléfono, web y email. |
 | «Monta la ruta de visitas de mañana» | Elige hasta 12 negocios a visitar dentro de 2 km del origen, los ordena para andar lo menos posible y deja una hoja imprimible con enlaces de Google y Apple Maps. |
 | «Vendo un agente de llamadas: dame los que más teléfono tienen» | Enciende el criterio de volumen, puntúa, te dice a cuáles les falta el número de reseñas y las mira contigo de una en una. Cada negocio sale con su porqué: «Muchas reseñas (412 en Google): suele tener mucho teléfono». |
 | «Hazme la hoja de llamadas» | Hasta 30 negocios cuyo canal es llamada, por puntuación, con teléfono, frase de apertura, lo que la ley obliga a decir y casillas de resultado. |
 | «Te digo a quién conozco: mi prima Ana tiene una peluquería, mi cuñado conoce al del taller…» | Apunta tu lista de cercanía en el mismo seguimiento, con quién te presenta a quién. Si uno de esos negocios ya había salido en una búsqueda, los une. |
-| «Le he instalado el contador a la peluquería» / «Dame los números de la semana» | Apunta «contador instalado» y deja la reunión de informe a una semana. `cz semana` saca los seis números del lunes, con sus fechas, para copiar y pegar. |
+| «Le he instalado el contador a la peluquería» / «Dame los números de la semana» | Apunta «contador instalado» y deja la reunión de informe a una semana. Igual se apuntan «le ofrecí el contador», «le ofrecí la demo» y «demo hecha». `cz semana` saca los seis números del lunes, con sus fechas, para copiar y pegar. |
 | «¿En cuáles puedo vender luego un proyecto más grande?» | Ordena los negocios por una segunda nota: tamaño, procesos que se repiten, base digital y si están invirtiendo. De cada uno dice qué falta por preguntar. Lo que veas dentro («son catorce, los presupuestos los hacen a mano») se apunta y la afina. |
 | «Ya sé quién es el dueño de la peluquería: su Instagram es @ana.pelu» | `cz redes ID --usuario ana.pelu`: busca ese usuario y el del negocio en una treintena de redes, dos veces, y te da los enlaces separados por confianza para que los mires. Tras `cz web`, `cz redes` hace lo mismo solo con los diez mejores que ya tienen dueño o algún perfil. |
 | «¿Qué toca hoy?» | Lista lo de hoy y lo atrasado del pipeline, agrupado por canal. |
@@ -139,8 +140,8 @@ Qué enseña y qué no: Overture da muchos más teléfonos que OpenStreetMap, y 
 
 - Cada búsqueda es una **corrida** con nombre; se comparan entre sí (qué corrida, qué canal y qué fuente dan citas y clientes).
 - **Tus conocidos también:** `cz conocidos` mete en el mismo seguimiento a la gente que conoces y el negocio al que te lleva (el dueño, alguien que le conoce, o alguien que conoce a alguien). No pasan por fuentes ni por la puntuación y quedan en su propia corrida, «Lista de cercanía».
-- **Si vendes con el contador de llamadas perdidas,** hay dos pasos más entre la cita y la propuesta: «contador instalado» e «informe entregado».
-- **Los números de la semana:** `cz semana` da seis números con sus fechas, listos para pegar en un formulario: negocios contactados, conversaciones con quien decide, contadores instalados, reuniones de informe, propuestas y clientes. No los envía: los copias tú.
+- **Si vendes con el contador de llamadas perdidas,** hay dos pasos más entre la cita y la propuesta: «contador instalado» e «informe entregado». Y tres cosas que se apuntan sin ser un paso, hablando o con su botón del panel: «ofrecí el contador» (cuenta como un toque), «ofrecí la demo» y «demo hecha» (las demos no gastan ninguno de los tres toques de la ronda). Ninguna hace retroceder a un negocio que ya iba más avanzado.
+- **Los números de la semana:** `cz semana` da seis números con sus fechas, listos para pegar en un formulario. Son los del método, en este orden: contadores ofrecidos, contadores instalados, demos ofrecidas, demos hechas, reuniones del informe y clientes. No los envía: los copias tú. Cuenta negocios distintos; un contador instalado cuenta también como ofrecido si no habías apuntado la oferta, y una demo hecha como ofrecida. Debajo, en una línea aparte que no va al formulario, siguen saliendo negocios contactados, conversaciones con quien decide y propuestas.
 - **Se apunta hablando:** «la primera no estaba, en la segunda me dan cita el jueves, la tercera no quiere nada». Si dos negocios se parecen, pregunta antes de tocar.
 - **Panel vivo:** `python3 scripts/cz.py panel --abrir`. Cifras, «hoy toca», mapa, historial de cada negocio y botones para apuntar con un toque. Se actualiza solo. Corre en tu ordenador; no sube nada a ningún sitio.
 - Todo cambio queda en el historial y se puede deshacer, salvo un «no me contactéis», que es para siempre.

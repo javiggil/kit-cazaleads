@@ -150,7 +150,7 @@ class TestImagenes(unittest.TestCase):
         self.assertIn('width="560" height="640"', h)          # medidas leídas de la propia SVG
 
     def test_captura_png_puede_sobresalir_y_svg_no(self):
-        self.assertIn('class="fig ancha"', conv("![c](img/cifras.png)", ruta=GUIA))
+        self.assertIn('class="fig ancha"', conv("![c](img/ruta-mapa.png)", ruta=GUIA))
         self.assertNotIn("ancha", conv("![c](img/por-cercania.svg)", ruta=GUIA))
 
     def test_pie_de_foto_si_la_linea_siguiente_es_cursiva(self):
@@ -184,7 +184,7 @@ class TestImagenes(unittest.TestCase):
         self.assertNotIn('onerror="', h)
 
     def test_nombres_de_imagen_y_lectura(self):
-        for ok in ("cifras.png", "cinco-pasos.svg", "cifras.png"):
+        for ok in ("cifras.png", "cinco-pasos.svg", "ruta-mapa.png"):
             datos = docs_web.leer_imagen(ok)
             self.assertIsNotNone(datos, ok)
         self.assertEqual(docs_web.leer_imagen("cinco-pasos.svg")[1], "image/svg+xml")
@@ -198,7 +198,7 @@ class TestImagenes(unittest.TestCase):
         h = docs_web.pagina_doc("guia", "tok")
         import re
         etiquetas = re.findall(r"<img [^>]*>", h)
-        self.assertGreaterEqual(len(etiquetas), 6)
+        self.assertGreaterEqual(len(etiquetas), 8)
         for e in etiquetas:
             self.assertRegex(e, r'alt="[^"]{20,}"')
             self.assertIn('loading="lazy"', e)

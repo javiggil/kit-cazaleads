@@ -77,7 +77,9 @@ AQUI = pathlib.Path(__file__).resolve().parent
 if str(AQUI) not in sys.path:
     sys.path.insert(0, str(AQUI))
 
-import comun  # noqa: E402
+import comun
+import expediente as _exp  # noqa: E402
+import perfil as _perfil  # noqa: E402
 
 ESTADOS = ("NUEVO", "CONTACTADO", "RESPONDIO", "CITA", "CONTADOR", "INFORME", "PROPUESTA", "GANADO", "EN_PAUSA")
 ESTADOS_SALIDA = ("PERDIDO", "NO_CONTACTAR")
@@ -753,9 +755,22 @@ def _tabla_procedencia(ficha):
     return filas
 
 
-def _detalle_ficha(f, canal_txt):
+def _ctx(negocio):
+    """Lo que vende el usuario, para contar el expediente a su medida: teléfono o no y las señales que le importan."""
+    n = negocio if isinstance(negocio, dict) else {}
+    return {"telefono": _perfil.es_telefono(n) if n else True, "importan": n.get("senales_que_importan") or []}
+
+
+def _detalle_ficha(f, canal_txt, indice=None, ctx=None):
     """HTML de la ficha desplegable. Todo lo que viene de la ficha va escapado."""
     p = []
+    ex = _exp.resumen(f, indice, max_senales=7, **(ctx or {}))
+    if ex["aviso"]:
+        p.append('<div class="aviso">%s</div>' % esc(ex["aviso"]))
+    if ex["dato"]:
+        p.append("<h4>Por dónde entrar</h4><p>%s</p>" % esc(ex["dato"]))
+    if ex["senales"]:
+        p.append("<h4>Lo que hemos visto</h4><ul>%s</ul>" % "".join("<li>%s</li>" % esc(x) for x in ex["senales"]))
     motivo = _s(f.get("canal_motivo"))
     if motivo:
         p.append("<h4>Canal recomendado: %s</h4><p>%s</p>" % (esc(canal_txt), esc(motivo)))
@@ -833,6 +848,8 @@ def render_tablero(fichas, pipe=None, negocio=None, hoy=None, atribuciones=None)
     fecha = _hoy(hoy).isoformat()
     cob = cobertura(fichas)
     emb = embudo(fichas, pipe)
+    indice = _exp.por_categoria(fichas)
+    ctx = _ctx(negocio)
     nombre_neg = _s(negocio.get("nombre"))
 
     orden = sorted(range(len(fichas)), key=lambda i: (-(_f(fichas[i].get("puntuacion")) if _f(fichas[i].get("puntuacion")) is not None else -1.0),
@@ -867,7 +884,7 @@ def render_tablero(fichas, pipe=None, negocio=None, hoy=None, atribuciones=None)
                 esc(canal_txt), esc(est.replace("_", " ").lower()),
                 esc(num_es(dist, 2) + " km" + (" · %d min a pie" % round(mins) if mins is not None else "")) if dist is not None else '<span class="mut">sin medir</span>',
                 esc(" · ".join(x for x in (_s(f.get("telefono")), _s(f.get("web"))) if x)) or '<span class="mut">sin contacto</span>',
-                n, n, _detalle_ficha(f, canal_txt)))
+                n, n, _detalle_ficha(f, canal_txt, indice, ctx)))
 
     base = None
     bl = _dict(negocio.get("base"))
@@ -993,10 +1010,21 @@ def _tel_llamable(ficha):
     return nacional, e164, ""
 
 
-def seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo=30):
+def _pesos_de(negocio):
+    try:
+        import puntuar as _p
+        return _p._pesos(negocio or {})
+    except Exception:
+        return None
+
+
+def seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo=30, negocio=None):
     """(tarjetas, descartadas). tarjetas = dicts listos para pintar, ordenadas por puntuación (desc) y,
-    a igualdad, por la hora de inicio de su franja; descartadas = [(nombre, motivo)]."""
+    a igualdad, por la hora de inicio de su franja; las de web que ya no existe, al final (puede haber cerrado);
+    descartadas = [(nombre, motivo)]. Cada tarjeta lleva su expediente corto (expediente.resumen)."""
     tarjetas, descartadas = [], []
+    indice = _exp.por_categoria(fichas)
+    ctx = _ctx(negocio)
     for f in fichas:
         if _s(f.get("canal")) != "llamada":
             continue
@@ -1019,12 +1047,17 @@ def seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo=30):
         tel, e164, sin_tel = _tel_llamable(f)
         if not motivo and sin_tel:
             motivo = sin_tel
+        if not motivo and (_exp.es_nombre_portal(f) or _exp.es_web_portal(f)):
+            motivo = "parece un portal que revende avisos, no el negocio"
         if motivo:
             descartadas.append((nombre, motivo))
             continue
         quien, es_dato = a_quien_preguntar(f)
+        ex = _exp.resumen(f, indice, **ctx)
         edad = antiguedad_dias(f, hoy)
         avisos = [_s(a) for a in _lista(f.get("avisos_legales")) if _s(a)]
+        if ex["aviso"]:
+            avisos.insert(0, ex["aviso"])
         if edad is not None and edad > DIAS_REVERIFICAR:
             avisos.append("El dato tiene %d días: confirma que el teléfono sigue siendo del negocio." % edad)
         tarjetas.append({
@@ -1034,8 +1067,9 @@ def seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo=30):
             "quien": quien, "quien_es_dato": es_dato, "franja": _s(f.get("franja_recomendada")),
             "horario": _s(f.get("horario")), "apertura": frase_apertura(f), "avisos": list(dict.fromkeys(avisos)),
             "autonomo": f.get("es_persona_fisica") is not False, "toques": toques_de(f, pipe),
-            "motivo_canal": _s(f.get("canal_motivo"))})
-    tarjetas.sort(key=lambda t: (-(t["puntuacion"] if t["puntuacion"] is not None else -1.0),
+            "motivo_canal": _s(f.get("canal_motivo")),
+            "dato": ex["dato"], "visto": ex["senales"], "dudosa": bool(ex["aviso"])})
+    tarjetas.sort(key=lambda t: (t["dudosa"], -(t["puntuacion"] if t["puntuacion"] is not None else -1.0),
                                  hora_inicio_franja(t["franja"]), t["nombre"].lower()))
     if maximo and maximo > 0:
         for t in tarjetas[maximo:]:
@@ -1054,7 +1088,7 @@ def _frase_ley(negocio):
 def render_llamadas_md(tarjetas, descartadas, negocio, hoy):
     fecha = _hoy(hoy).isoformat()
     L = ["# Hoja de llamadas · %s" % fecha, "",
-         "%d llamadas, de mayor a menor puntuación (a igualdad, por la hora en que empieza su franja). "
+         "%d llamadas, de mayor a menor puntuación (a igualdad, por la hora en que empieza su franja; las de web que ya no existe, al final). "
          "Esta hoja no llama ni envía nada: la llamada la haces tú." % len(tarjetas), "",
          "## Lo que la ley obliga a decir", ""]
     L += ["- %s" % x for x in LEY_LLAMADA]
@@ -1069,6 +1103,8 @@ def render_llamadas_md(tarjetas, descartadas, negocio, hoy):
               "- **Teléfono:** %s (%s) · %s" % (md_esc(t["telefono"]), md_esc(t["e164"]), md_esc(t["tipo_tel"])),
               "- **Negocio:** %s" % (md_esc(" · ".join(x for x in (t["categoria"], t["municipio"]) if x)) or "sin tipo"),
               "- **Pregunta por:** %s" % md_esc(t["quien"]),
+              "- **Por dónde entrar:** %s" % (md_esc(t["dato"]) or "sin dato"),
+              "- **Lo que hemos visto:** %s" % (md_esc("; ".join(t["visto"])) or "nada que destaque"),
               "- **Mejor franja:** %s" % (md_esc(t["franja"]) or "sin dato"),
               "- **Frase de apertura:** %s" % (md_esc(t["apertura"]) if t["apertura"] else "________________________________________"),
               "- **Toques hechos:** %d de %d" % (t["toques"], MAX_TOQUES)]
@@ -1106,6 +1142,7 @@ h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.05rem;margin:18px 0 6px}
 .res{margin-top:6px;display:flex;flex-wrap:wrap;gap:3px 14px;font-size:.88rem}
 .res span:before{content:"\\2610\\00a0";font-size:1.1em}
 .aviso{font-size:.85rem;margin:3px 0;padding-left:8px;border-left:3px solid var(--fg)}
+.caja-dato{margin:6px 0;font-size:.92rem;line-height:1.4}
 svg.mapa-svg{display:block;width:100%;height:auto;max-height:120mm;margin:6px 0}
 .mapa-svg .marco{fill:none;stroke:var(--mut)}
 .mapa-svg .trazo{fill:none;stroke:var(--fg);stroke-width:2.2}
@@ -1137,6 +1174,7 @@ def render_llamadas_html(tarjetas, descartadas, negocio, hoy):
             '<section class="tarj"><h3>%d. %s%s</h3><div class="meta"><div><strong>Teléfono:</strong> %s <span class="mut">(%s)</span> · %s</div>'
             '<div><strong>Negocio:</strong> %s</div><div><strong>Pregunta por:</strong> %s</div>'
             '<div><strong>Mejor franja:</strong> %s</div><div><strong>Toques hechos:</strong> %d de %d</div></div>'
+            '<div class="caja-dato"><strong>Por dónde entrar:</strong> %s<br><span class="mut"><strong>Lo que hemos visto:</strong> %s</span></div>'
             '<div class="linea"><span class="et">Frase de apertura</span>%s</div>%s'
             '<div class="res pasos">%s</div>'
             '<div class="linea"><span class="et">Contestó / aceptó lo gratis</span><span class="rel"></span></div>'
@@ -1146,7 +1184,8 @@ def render_llamadas_html(tarjetas, descartadas, negocio, hoy):
                 n, esc(t["nombre"]), " <span class='mut'>· %s puntos</span>" % esc("%g" % t["puntuacion"]) if t["puntuacion"] is not None else "",
                 esc(t["telefono"]), esc(t["e164"]), esc(t["tipo_tel"]),
                 esc(" · ".join(x for x in (t["categoria"], t["municipio"]) if x) or "sin tipo"), esc(t["quien"]),
-                esc(t["franja"] or "sin dato"), t["toques"], MAX_TOQUES, apertura, extra,
+                esc(t["franja"] or "sin dato"), t["toques"], MAX_TOQUES,
+                esc(t["dato"] or "sin dato"), esc("; ".join(t["visto"]) or "nada que destaque"), apertura, extra,
                 "".join("<span>%d %s</span>" % (i, esc(et)) for i, (et, _, _) in enumerate(PASOS_LLAMADA, 1)),
                 "".join("<span>%s</span>" % esc(x) for x in RESULTADOS_LLAMADA)))
     fuera = ""
@@ -1157,7 +1196,7 @@ def render_llamadas_html(tarjetas, descartadas, negocio, hoy):
 <meta name="color-scheme" content="light dark"><title>Hoja de llamadas %(fecha)s</title><style>%(css)s</style></head>
 <body><div class="hoja">
 <h1>Hoja de llamadas · %(fecha)s</h1>
-<p class="mut">%(n)d llamadas, de mayor a menor puntuación (a igualdad, por la hora en que empieza su franja). Esta hoja no llama ni envía nada.</p>
+<p class="mut">%(n)d llamadas, de mayor a menor puntuación (a igualdad, por la hora en que empieza su franja; las de web que ya no existe, al final). Esta hoja no llama ni envía nada.</p>
 <div class="caja"><strong>Lo que la ley obliga a decir</strong><ul>%(ley)s</ul>
 <p>Frase de arranque, para adaptar: «%(frase)s»</p>
 <strong>Antes de empezar</strong><ul>%(antes)s</ul></div>
@@ -1195,7 +1234,7 @@ def _linea(etiqueta, relleno_html=""):
     return '<div class="linea"><span class="et">%s</span><span class="rel">%s</span></div>' % (esc(etiqueta), relleno_html)
 
 
-def _html_parada(n, par, ficha, enlace_apple):
+def _html_parada(n, par, ficha, enlace_apple, indice=None, ctx=None):
     km, mn = _f(par.get("km_desde_anterior")), _f(par.get("min_desde_anterior"))
     nombre = _s(_dict(ficha).get("nombre")) or "(ficha no encontrada: %s)" % _s(par.get("id"))
     f = _dict(ficha)
@@ -1215,26 +1254,30 @@ def _html_parada(n, par, ficha, enlace_apple):
         if isinstance(s, dict) and _s(s.get("senal")):
             senales.append("%s%s%s" % (_s(s.get("senal")), ": " + _s(s.get("valor")) if _s(s.get("valor")) else "",
                                        " (%s)" % _s(s.get("fecha")) if _s(s.get("fecha")) else ""))
-    vi_html = '<small>Dato previo: %s</small>' % esc("; ".join(senales)) if senales else ""
+    ex = _exp.resumen(f, indice, **(ctx or {})) if f else {"dato": "", "senales": [], "aviso": "", "franja": ""}
+    if ex["senales"]:
+        senales = ex["senales"]
+    vi_html = '<small>%s</small>' % esc("; ".join(senales)) if senales else ""
+    dato_html = '<small>%s</small>' % esc(ex["dato"]) if ex["dato"] else ""
     apertura = frase_apertura(f)
     hora = " · ".join(x for x in (_s(f.get("franja_recomendada")), "horario publicado: %s" % _s(f.get("horario")) if _s(f.get("horario")) else "") if x)
     hora_html = '<small>%s</small>' % esc(hora) if hora else ""
-    avisos = "".join('<div class="aviso">%s</div>' % esc(_s(a)) for a in _lista(f.get("avisos_legales")) if _s(a))
+    avisos = "".join('<div class="aviso">%s</div>' % esc(_s(a)) for a in ([ex["aviso"]] if ex["aviso"] else []) + _lista(f.get("avisos_legales")) if _s(a))
     apple = ""
     if enlace_apple:
         seguro = url_segura(enlace_apple) if re.match(r"^https://maps\.apple\.com/", _s(enlace_apple)) else ""
         apple = '<div class="meta"><div><strong>Apple Maps, a esta parada:</strong> %s<br><span class="url">%s</span></div></div>' % (
             enlace(seguro, "abrir") if seguro else "", esc(_s(enlace_apple)))
     return ('<section class="tarj"><h3>%d. %s</h3><div class="meta">%s</div>%s'
-            '%s%s%s%s%s%s<div class="res">%s</div></section>' % (
+            '%s%s%s%s%s%s%s<div class="res">%s</div></section>' % (
                 n, esc(nombre), "".join(meta), apple,
-                _linea("Quién manda", quien_html), _linea("Qué he visto", vi_html),
+                _linea("Quién manda", quien_html), _linea("Qué he visto", vi_html), _linea("Por dónde entrar", dato_html),
                 _linea("Qué digo al entrar", esc(apertura) if apertura else ""), _linea("Qué dejo"),
                 _linea("Mejor hora", hora_html), avisos,
                 "".join("<span>%s</span>" % esc(x) for x in RESULTADOS_PARADA)))
 
 
-def render_ruta_html(ruta, fichas, pipe=None):
+def render_ruta_html(ruta, fichas, pipe=None, negocio=None):
     """HTML (str) de la hoja de ruta imprimible A4. Puro: recibe el contrato de ruta y las fichas."""
     ruta = _dict(ruta)
     fecha = _fecha(ruta.get("fecha")) or _fecha(comun.hoy()) or datetime.date.today()
@@ -1242,6 +1285,8 @@ def render_ruta_html(ruta, fichas, pipe=None):
     for f in fichas or []:
         if isinstance(f, dict) and _s(f.get("id")):
             por_id[_s(f.get("id"))] = f
+    indice = _exp.por_categoria(fichas)
+    ctx = _ctx(negocio)
     origen = _dict(ruta.get("origen"))
     paradas = [p for p in _lista(ruta.get("paradas")) if isinstance(p, dict)]
     puntos = []
@@ -1263,7 +1308,7 @@ def render_ruta_html(ruta, fichas, pipe=None):
     tarjetas = []
     for k, par in enumerate(paradas):
         f = por_id.get(_s(par.get("id")))
-        tarjetas.append(_html_parada(int(_f(par.get("orden")) or (k + 1)), par, f, _s(apple[k]) if k < len(apple) else ""))
+        tarjetas.append(_html_parada(int(_f(par.get("orden")) or (k + 1)), par, f, _s(apple[k]) if k < len(apple) else "", indice, ctx))
     tk, tm = _f(ruta.get("total_km")), _f(ruta.get("total_min"))
     return """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1299,7 +1344,7 @@ def render_ruta(ruta):
         fichas = comun.cargar_fichas()
     except Exception:
         fichas = []
-    texto = render_ruta_html(ruta, fichas, leer_pipeline())
+    texto = render_ruta_html(ruta, fichas, leer_pipeline(), comun.leer_negocio())
     destino = escribir_texto(comun.ruta("salida", "ruta-%s.html" % fecha), texto)
     comun.anotar_intento("salidas", "ruta", "hit", n=len(_lista(ruta.get("paradas"))))
     return destino
@@ -1357,7 +1402,7 @@ def cmd_tablero(args):
 
 def generar_llamadas(fichas, pipe, exclusion, negocio, hoy, maximo=30):
     """(md, html, n, descartadas) sin escribir a disco."""
-    tarjetas, descartadas = seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo)
+    tarjetas, descartadas = seleccionar_llamadas(fichas, pipe, exclusion, hoy, maximo, negocio)
     return (render_llamadas_md(tarjetas, descartadas, negocio, hoy), render_llamadas_html(tarjetas, descartadas, negocio, hoy),
             len(tarjetas), descartadas)
 

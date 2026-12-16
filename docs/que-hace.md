@@ -426,7 +426,11 @@ Reglas:
 - Una negativa (resultado `negativa`, `no_interesa`, `rechazo`, `no`...) cierra en PERDIDO. Se para a la primera.
 - Una petición de baja («no me llames», «dame de baja», «no quiero recibir publicidad»...), escrita en una nota o resultado, o `cz pipeline baja`, apunta al negocio en `exclusion.csv` (columnas `tipo, valor, motivo, fecha`; tipo `nif`, `telefono`, `dominio` o `nombre`) y lo marca NO_CONTACTAR. Sobrevive a reimportaciones y a volver a buscar, y es global.
 - Al pasar a RESPONDIO, CITA o PROPUESTA propone una acción con fecha (1, 2 y 5 días). Al pasar a CONTADOR deja la reunión de informe a 7 días; al pasar a INFORME, la propuesta a 2.
-- **Con quien decide.** Un contacto se puede marcar como conversación con quien decide (el dueño, el gerente): hablando («hablé con la dueña»), con `--decisor` o con el botón del panel. Queda en el historial y es uno de los seis números de la semana. Si el negocio ya iba más avanzado, se apunta la conversación sin hacerle retroceder. Hablar con recepción se apunta como contacto normal.
+- **Con quien decide.** Un contacto se puede marcar como conversación con quien decide (el dueño, el gerente): hablando («hablé con la dueña»), con `--decisor` o con el botón del panel. Queda en el historial y `cz semana` lo cuenta aparte de los seis números. Si el negocio ya iba más avanzado, se apunta la conversación sin hacerle retroceder. Hablar con recepción se apunta como contacto normal.
+- **Ofertas y demos.** Tres pasos del método no son un estado: se apuntan como resultado, hablando o con su botón del panel (que sale con `"contador": true` en `negocio.md`), y son tres de los seis números de la semana.
+  - «Ofrecí el contador» (resultado `contador_ofrecido`): es un toque, y si el negocio estaba en NUEVO pasa a CONTACTADO.
+  - «Ofrecí la demo» (`demo_ofrecida`) y «demo hecha» (`demo_hecha`): una demo es una reunión, no un intento de contacto, así que no gasta ninguno de los tres toques de la ronda. Si el negocio iba por NUEVO o CONTACTADO, pasa a RESPONDIO.
+  - Ninguno de los tres hace retroceder a un negocio que ya iba más avanzado: se apunta el paso y el estado se queda como estaba.
 
 ### La lista de cercanía (`cz conocidos`)
 
@@ -458,14 +462,24 @@ Sin argumentos es la última semana completa, de lunes a domingo, que es la que 
 
 | Número | Qué cuenta, en negocios distintos |
 |---|---|
-| Negocios contactados | Los que tuvieron un toque esa semana (también un «no estaba») o avanzaron de estado |
-| Conversaciones con quien decide | Los que apuntaste así, más los que esa semana llegaron a contador, informe, propuesta o cliente (a eso no se llega sin hablar con quien decide) |
+| Contadores ofrecidos | Los que apuntaste con «ofrecí el contador», más los contadores instalados esa semana (y los informes de centralita) sin oferta apuntada antes. Si la oferta se apuntó una semana anterior, la semana en que se instala no se repite como ofrecido |
 | Contadores instalados | Los que pasaron a «contador instalado», más los informes de centralita (un informe sin contador previo) |
-| Reuniones de informe | Los que pasaron a «informe entregado» |
-| Propuestas | Los que pasaron a propuesta |
+| Demos ofrecidas | Los que apuntaste con «ofrecí la demo», más las demos hechas esa semana sin oferta apuntada antes |
+| Demos hechas | Los que apuntaste con «demo hecha» |
+| Reuniones del informe | Los que pasaron a «informe entregado» |
 | Clientes | Los que pasaron a ganado |
 
-Debajo van el acumulado hasta esa fecha, los contadores que siguen a la espera de informe y cómo se ha contado. Lo que se deshizo no cuenta, ni las notas, las altas o las bajas. Son los números que salen de lo que se apuntó: si un contacto no se apuntó, no está. El panel enseña las mismas seis líneas, de la semana pasada y de la que está en curso, con un botón para copiarlas.
+Son los seis del método, en su orden. Así ningún paso sale mayor que el anterior solo porque no se apuntó la oferta.
+
+Debajo va una línea «Aparte, esa semana» con tres números que se siguen contando y no van al formulario:
+
+| Aparte | Qué cuenta, en negocios distintos |
+|---|---|
+| Negocios contactados | Los que tuvieron un toque esa semana (también un «no estaba») o avanzaron de estado |
+| Conversaciones con quien decide | Los que apuntaste así, más los que esa semana llegaron a contador, informe, propuesta o cliente (a eso no se llega sin hablar con quien decide) |
+| Propuestas | Los que pasaron a propuesta |
+
+Con ella van el acumulado de los seis hasta esa fecha, los contadores que siguen a la espera de informe y cómo se ha contado. El fichero `salida/semana-<lunes>.txt` lleva solo las seis líneas. Lo que se deshizo no cuenta, ni las notas, las altas o las bajas. Son los números que salen de lo que se apuntó: si un contacto no se apuntó, no está. El panel enseña las mismas seis líneas, de la semana pasada y de la que está en curso, con un botón para copiarlas.
 
 ## 12. Ruta
 

@@ -604,7 +604,7 @@ class TestDocsRutas(Base):
         self.assertEqual((st2, t2), (st, t))
 
     def test_imagen_de_la_lista_blanca_se_sirve_con_su_tipo(self):
-        st, t, r = self.pedir("GET", "/docs/img/cifras.png?t=" + self.tok, token=False)
+        st, t, r = self.pedir("GET", "/docs/img/ruta-mapa.png?t=" + self.tok, token=False)
         self.assertEqual(st, 200)
         self.assertEqual(r.getheader("Content-Type"), "image/png")
         self.assertTrue(t.startswith(b"\x89PNG"))

@@ -54,7 +54,7 @@ except Exception as _e:          # sin comun no hay nada que hacer
     raise
 
 MODULOS = ("web", "verificar_email", "fusionar", "geo", "canal", "puntuar", "pipeline", "corridas", "conocidos",
-           "linkedin", "redes", "panel", "salidas", "vigia", "check")
+           "linkedin", "redes", "panel", "salidas", "vigia", "check", "diez")
 
 # Qué módulo trae cada orden (para dar un mensaje claro si ese módulo no está).
 ORDEN_MODULO = {
@@ -64,7 +64,7 @@ ORDEN_MODULO = {
     "vigia": "vigia", "check": "check",
     "corrida": "corridas", "quien": "corridas", "apuntar": "corridas", "historial": "corridas",
     "deshacer": "corridas", "semana": "corridas", "panel": "panel",
-    "conocidos": "conocidos", "linkedin": "linkedin", "redes": "redes",
+    "conocidos": "conocidos", "linkedin": "linkedin", "redes": "redes", "diez": "diez",
 }
 
 ETAPAS_TRAS_FUSION = (
